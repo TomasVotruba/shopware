@@ -53,6 +53,7 @@ describe('module/sw-settings-system-health/component/sw-settings-system-health-c
         const wrapper = await createWrapper({
             name: 'MyCheck',
             category: 'EXTERNAL',
+            tags: [],
             result: { ...result, stale: true },
         });
 
