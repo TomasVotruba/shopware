@@ -18,6 +18,7 @@ use Shopware\Core\Framework\App\Lifecycle\Registration\AppRegistrationService;
 use Shopware\Core\Framework\App\Lifecycle\Registration\HandshakeFactory;
 use Shopware\Core\Framework\App\Manifest\Manifest;
 use Shopware\Core\Framework\App\Manifest\Xml\Permission\Permissions;
+use Shopware\Core\Framework\App\Recovery\AppSecretStore;
 use Shopware\Core\Framework\App\ShopId\FingerprintComparisonResult;
 use Shopware\Core\Framework\App\ShopId\ShopId;
 use Shopware\Core\Framework\App\ShopId\ShopIdProvider;
@@ -243,6 +244,7 @@ class AppRegistrationServiceTest extends TestCase
             new NativeClock(),
             new NullLogger(),
             static::getContainer()->get(AppUrlVerifier::class),
+            static::getContainer()->get(AppSecretStore::class),
         );
 
         static::expectException(AppRegistrationException::class);
