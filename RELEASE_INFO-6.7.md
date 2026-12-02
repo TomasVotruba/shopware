@@ -294,14 +294,15 @@ data.subscribe('sw-media-modal-delete__mediaIds', ({ data: mediaIds }) => {
 });
 ```
 
-### `position-identifiers.json` and `data-sets.json` are replaced by the public API snapshot
+### Position identifiers and data sets are part of the public API snapshot
 
-The Administration no longer ships `src/meta/position-identifiers.json` and `src/meta/data-sets.json`.
-The position identifiers and data set ids of the Extension SDK are now in `public-api/index.json`, under `positionIdentifiers` and `dataSets`, each with the components that offer it.
+`public-api/index.json` of the Administration now lists the position identifiers and data set ids of the Extension SDK, under `positionIdentifiers` and `dataSets`, each with the components that offer it.
 The `.api.md` report of a component lists them in the sections `position-ids` and `data-sets`.
 A position identifier that gets its value at runtime, such as `positionIdentifier + '__before'`, is a note in the report of its component and is not part of `index.json`.
+The format of the files in `public-api/` can still change while the snapshot is being built.
 
-Tools that read one of the two lists have to read `public-api/index.json` instead.
+The repository no longer contains `src/meta/position-identifiers.json` and `src/meta/data-sets.json`, which were never part of the Composer package.
+Tools that read one of them from the repository have to read `public-api/index.json` instead.
 Core contributors run `composer admin:generate-public-api` instead of `composer admin:generate-position-identifier-list` and `composer admin:generate-data-set-list`.
 
 ## Storefront
