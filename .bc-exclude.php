@@ -162,5 +162,10 @@ return [
         preg_quote('REMOVED: Class Shopware\Core\Checkout\Document\Extension\DocumentRouteExtension has been deleted', '/'),
         preg_quote('REMOVED: Method Shopware\Core\Framework\DataAbstractionLayer\Write\Validation\WriteOutcome#rows() was removed', '/'),
         preg_quote('REMOVED: Method Shopware\Core\Framework\DataAbstractionLayer\Write\Validation\OutcomeRow#isInPayload() was removed', '/'),
+
+        // Properties and their getter and setter methods missed nullable types
+        'CHANGED: The return type of .*Entity#.* changed from .* to .*|null',
+        'CHANGED: The parameter .* of .*Entity#.* changed from .* to',
+        'CHANGED: Property .*Entity#.* changed default value from',
     ],
 ];
