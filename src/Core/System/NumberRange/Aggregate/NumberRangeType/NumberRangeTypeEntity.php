@@ -56,7 +56,7 @@ class NumberRangeTypeEntity extends Entity
         return $this->numberRanges;
     }
 
-    public function setNumberRanges(?NumberRangeCollection $numberRanges): void
+    public function setNumberRanges(NumberRangeCollection $numberRanges): void
     {
         $this->numberRanges = $numberRanges;
     }
@@ -66,7 +66,7 @@ class NumberRangeTypeEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(?NumberRangeTypeTranslationCollection $translations): void
+    public function setTranslations(NumberRangeTypeTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -86,7 +86,7 @@ class NumberRangeTypeEntity extends Entity
         return $this->numberRangeSalesChannels;
     }
 
-    public function setNumberRangeSalesChannels(?NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
+    public function setNumberRangeSalesChannels(NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
     {
         $this->numberRangeSalesChannels = $numberRangeSalesChannels;
     }

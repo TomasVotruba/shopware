@@ -327,7 +327,7 @@ class SalesChannelEntity extends Entity
         return $this->currencies;
     }
 
-    public function setCurrencies(?CurrencyCollection $currencies): void
+    public function setCurrencies(CurrencyCollection $currencies): void
     {
         $this->currencies = $currencies;
     }
@@ -337,7 +337,7 @@ class SalesChannelEntity extends Entity
         return $this->languages;
     }
 
-    public function setLanguages(?LanguageCollection $languages): void
+    public function setLanguages(LanguageCollection $languages): void
     {
         $this->languages = $languages;
     }
@@ -480,7 +480,7 @@ class SalesChannelEntity extends Entity
         return $this->orders;
     }
 
-    public function setOrders(?OrderCollection $orders): void
+    public function setOrders(OrderCollection $orders): void
     {
         $this->orders = $orders;
     }
@@ -490,7 +490,7 @@ class SalesChannelEntity extends Entity
         return $this->customers;
     }
 
-    public function setCustomers(?CustomerCollection $customers): void
+    public function setCustomers(CustomerCollection $customers): void
     {
         $this->customers = $customers;
     }
@@ -520,7 +520,7 @@ class SalesChannelEntity extends Entity
         return $this->countries;
     }
 
-    public function setCountries(?CountryCollection $countries): void
+    public function setCountries(CountryCollection $countries): void
     {
         $this->countries = $countries;
     }
@@ -530,7 +530,7 @@ class SalesChannelEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(?SalesChannelTranslationCollection $translations): void
+    public function setTranslations(SalesChannelTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -540,7 +540,7 @@ class SalesChannelEntity extends Entity
         return $this->paymentMethods;
     }
 
-    public function setPaymentMethods(?PaymentMethodCollection $paymentMethods): void
+    public function setPaymentMethods(PaymentMethodCollection $paymentMethods): void
     {
         $this->paymentMethods = $paymentMethods;
     }
@@ -550,7 +550,7 @@ class SalesChannelEntity extends Entity
         return $this->shippingMethods;
     }
 
-    public function setShippingMethods(?ShippingMethodCollection $shippingMethods): void
+    public function setShippingMethods(ShippingMethodCollection $shippingMethods): void
     {
         $this->shippingMethods = $shippingMethods;
     }
@@ -560,7 +560,7 @@ class SalesChannelEntity extends Entity
         return $this->domains;
     }
 
-    public function setDomains(?SalesChannelDomainCollection $domains): void
+    public function setDomains(SalesChannelDomainCollection $domains): void
     {
         $this->domains = $domains;
     }
@@ -570,7 +570,7 @@ class SalesChannelEntity extends Entity
         return $this->systemConfigs;
     }
 
-    public function setSystemConfigs(?SystemConfigCollection $systemConfigs): void
+    public function setSystemConfigs(SystemConfigCollection $systemConfigs): void
     {
         $this->systemConfigs = $systemConfigs;
     }
@@ -686,7 +686,7 @@ class SalesChannelEntity extends Entity
         return $this->productVisibilities;
     }
 
-    public function setProductVisibilities(?ProductVisibilityCollection $productVisibilities): void
+    public function setProductVisibilities(ProductVisibilityCollection $productVisibilities): void
     {
         $this->productVisibilities = $productVisibilities;
     }
@@ -716,7 +716,7 @@ class SalesChannelEntity extends Entity
         return $this->newsletterRecipients;
     }
 
-    public function setNewsletterRecipients(?NewsletterRecipientCollection $newsletterRecipients): void
+    public function setNewsletterRecipients(NewsletterRecipientCollection $newsletterRecipients): void
     {
         $this->newsletterRecipients = $newsletterRecipients;
     }
@@ -726,7 +726,7 @@ class SalesChannelEntity extends Entity
         return $this->promotionSalesChannels;
     }
 
-    public function setPromotionSalesChannels(?PromotionSalesChannelCollection $promotionSalesChannels): void
+    public function setPromotionSalesChannels(PromotionSalesChannelCollection $promotionSalesChannels): void
     {
         $this->promotionSalesChannels = $promotionSalesChannels;
     }
@@ -736,7 +736,7 @@ class SalesChannelEntity extends Entity
         return $this->numberRangeSalesChannels;
     }
 
-    public function setNumberRangeSalesChannels(?NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
+    public function setNumberRangeSalesChannels(NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
     {
         $this->numberRangeSalesChannels = $numberRangeSalesChannels;
     }
@@ -786,7 +786,7 @@ class SalesChannelEntity extends Entity
         return $this->documentBaseConfigSalesChannels;
     }
 
-    public function setDocumentBaseConfigSalesChannels(?DocumentBaseConfigSalesChannelCollection $documentBaseConfigSalesChannels): void
+    public function setDocumentBaseConfigSalesChannels(DocumentBaseConfigSalesChannelCollection $documentBaseConfigSalesChannels): void
     {
         $this->documentBaseConfigSalesChannels = $documentBaseConfigSalesChannels;
     }
@@ -796,7 +796,7 @@ class SalesChannelEntity extends Entity
         return $this->productReviews;
     }
 
-    public function setProductReviews(?ProductReviewCollection $productReviews): void
+    public function setProductReviews(ProductReviewCollection $productReviews): void
     {
         $this->productReviews = $productReviews;
     }
@@ -806,7 +806,7 @@ class SalesChannelEntity extends Entity
         return $this->seoUrls;
     }
 
-    public function setSeoUrls(?SeoUrlCollection $seoUrls): void
+    public function setSeoUrls(SeoUrlCollection $seoUrls): void
     {
         $this->seoUrls = $seoUrls;
     }
@@ -816,7 +816,7 @@ class SalesChannelEntity extends Entity
         return $this->seoUrlTemplates;
     }
 
-    public function setSeoUrlTemplates(?SeoUrlTemplateCollection $seoUrlTemplates): void
+    public function setSeoUrlTemplates(SeoUrlTemplateCollection $seoUrlTemplates): void
     {
         $this->seoUrlTemplates = $seoUrlTemplates;
     }
@@ -826,7 +826,7 @@ class SalesChannelEntity extends Entity
         return $this->mainCategories;
     }
 
-    public function setMainCategories(?MainCategoryCollection $mainCategories): void
+    public function setMainCategories(MainCategoryCollection $mainCategories): void
     {
         $this->mainCategories = $mainCategories;
     }
@@ -852,7 +852,7 @@ class SalesChannelEntity extends Entity
         return $this->productExports;
     }
 
-    public function setProductExports(?ProductExportCollection $productExports): void
+    public function setProductExports(ProductExportCollection $productExports): void
     {
         $this->productExports = $productExports;
     }
@@ -862,7 +862,7 @@ class SalesChannelEntity extends Entity
         return $this->salesChannelFiles;
     }
 
-    public function setSalesChannelFiles(?SalesChannelFileCollection $salesChannelFiles): void
+    public function setSalesChannelFiles(SalesChannelFileCollection $salesChannelFiles): void
     {
         $this->salesChannelFiles = $salesChannelFiles;
     }
@@ -942,7 +942,7 @@ class SalesChannelEntity extends Entity
         return $this->customerGroupsRegistrations;
     }
 
-    public function setCustomerGroupsRegistrations(?CustomerGroupCollection $customerGroupsRegistrations): void
+    public function setCustomerGroupsRegistrations(CustomerGroupCollection $customerGroupsRegistrations): void
     {
         $this->customerGroupsRegistrations = $customerGroupsRegistrations;
     }
@@ -952,7 +952,7 @@ class SalesChannelEntity extends Entity
         return $this->boundCustomers;
     }
 
-    public function setBoundCustomers(?CustomerCollection $boundCustomers): void
+    public function setBoundCustomers(CustomerCollection $boundCustomers): void
     {
         $this->boundCustomers = $boundCustomers;
     }
@@ -972,7 +972,7 @@ class SalesChannelEntity extends Entity
         return $this->landingPages;
     }
 
-    public function setLandingPages(?LandingPageCollection $landingPages): void
+    public function setLandingPages(LandingPageCollection $landingPages): void
     {
         $this->landingPages = $landingPages;
     }

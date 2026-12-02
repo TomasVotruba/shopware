@@ -99,7 +99,7 @@ class UserEntity extends Entity
         return $this->stateMachineHistoryEntries;
     }
 
-    public function setStateMachineHistoryEntries(?StateMachineHistoryCollection $stateMachineHistoryEntries): void
+    public function setStateMachineHistoryEntries(StateMachineHistoryCollection $stateMachineHistoryEntries): void
     {
         $this->stateMachineHistoryEntries = $stateMachineHistoryEntries;
     }
@@ -109,7 +109,7 @@ class UserEntity extends Entity
         return $this->importExportLogEntries;
     }
 
-    public function setImportExportLogEntries(?ImportExportLogCollection $importExportLogEntries): void
+    public function setImportExportLogEntries(ImportExportLogCollection $importExportLogEntries): void
     {
         $this->importExportLogEntries = $importExportLogEntries;
     }
@@ -227,7 +227,7 @@ class UserEntity extends Entity
         return $this->media;
     }
 
-    public function setMedia(?MediaCollection $media): void
+    public function setMedia(MediaCollection $media): void
     {
         $this->media = $media;
     }
@@ -237,7 +237,7 @@ class UserEntity extends Entity
         return $this->accessKeys;
     }
 
-    public function setAccessKeys(?UserAccessKeyCollection $accessKeys): void
+    public function setAccessKeys(UserAccessKeyCollection $accessKeys): void
     {
         $this->accessKeys = $accessKeys;
     }
@@ -247,7 +247,7 @@ class UserEntity extends Entity
         return $this->configs;
     }
 
-    public function setConfigs(?UserConfigCollection $configs): void
+    public function setConfigs(UserConfigCollection $configs): void
     {
         $this->configs = $configs;
     }
@@ -321,7 +321,7 @@ class UserEntity extends Entity
         return $this->aclRoles;
     }
 
-    public function setAclRoles(?AclRoleCollection $aclRoles): void
+    public function setAclRoles(AclRoleCollection $aclRoles): void
     {
         $this->aclRoles = $aclRoles;
     }
@@ -341,7 +341,7 @@ class UserEntity extends Entity
         return $this->createdOrders;
     }
 
-    public function setCreatedOrders(?OrderCollection $createdOrders): void
+    public function setCreatedOrders(OrderCollection $createdOrders): void
     {
         $this->createdOrders = $createdOrders;
     }
@@ -351,7 +351,7 @@ class UserEntity extends Entity
         return $this->updatedOrders;
     }
 
-    public function setUpdatedOrders(?OrderCollection $updatedOrders): void
+    public function setUpdatedOrders(OrderCollection $updatedOrders): void
     {
         $this->updatedOrders = $updatedOrders;
     }
@@ -361,7 +361,7 @@ class UserEntity extends Entity
         return $this->createdCustomers;
     }
 
-    public function setCreatedCustomers(?CustomerCollection $createdCustomers): void
+    public function setCreatedCustomers(CustomerCollection $createdCustomers): void
     {
         $this->createdCustomers = $createdCustomers;
     }
@@ -371,7 +371,7 @@ class UserEntity extends Entity
         return $this->updatedCustomers;
     }
 
-    public function setUpdatedCustomers(?CustomerCollection $updatedCustomers): void
+    public function setUpdatedCustomers(CustomerCollection $updatedCustomers): void
     {
         $this->updatedCustomers = $updatedCustomers;
     }
@@ -409,7 +409,7 @@ class UserEntity extends Entity
     /**
      * @internal
      */
-    public function setWebhooks(?WebhookCollection $webhooks): void
+    public function setWebhooks(WebhookCollection $webhooks): void
     {
         $this->webhooks = $webhooks;
     }

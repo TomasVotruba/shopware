@@ -91,7 +91,7 @@ class CmsPageEntity extends Entity
         return $this->sections;
     }
 
-    public function setSections(?CmsSectionCollection $sections): void
+    public function setSections(CmsSectionCollection $sections): void
     {
         $this->sections = $sections;
     }
@@ -105,9 +105,9 @@ class CmsPageEntity extends Entity
     }
 
     /**
-     * @param EntityCollection<CmsPageTranslationEntity>|null $translations
+     * @param EntityCollection<CmsPageTranslationEntity> $translations
      */
-    public function setTranslations(?EntityCollection $translations): void
+    public function setTranslations(EntityCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -117,7 +117,7 @@ class CmsPageEntity extends Entity
         return $this->categories;
     }
 
-    public function setCategories(?CategoryCollection $categories): void
+    public function setCategories(CategoryCollection $categories): void
     {
         $this->categories = $categories;
     }
@@ -127,7 +127,7 @@ class CmsPageEntity extends Entity
         return $this->products;
     }
 
-    public function setProducts(?ProductCollection $products): void
+    public function setProducts(ProductCollection $products): void
     {
         $this->products = $products;
     }
@@ -200,7 +200,7 @@ class CmsPageEntity extends Entity
         return $this->landingPages;
     }
 
-    public function setLandingPages(?LandingPageCollection $landingPages): void
+    public function setLandingPages(LandingPageCollection $landingPages): void
     {
         $this->landingPages = $landingPages;
     }
@@ -210,7 +210,7 @@ class CmsPageEntity extends Entity
         return $this->homeSalesChannels;
     }
 
-    public function setHomeSalesChannels(?SalesChannelCollection $homeSalesChannels): void
+    public function setHomeSalesChannels(SalesChannelCollection $homeSalesChannels): void
     {
         $this->homeSalesChannels = $homeSalesChannels;
     }

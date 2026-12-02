@@ -188,7 +188,7 @@ class CountryEntity extends Entity
         return $this->states;
     }
 
-    public function setStates(?CountryStateCollection $states): void
+    public function setStates(CountryStateCollection $states): void
     {
         $this->states = $states;
     }
@@ -198,7 +198,7 @@ class CountryEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(?CountryTranslationCollection $translations): void
+    public function setTranslations(CountryTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -208,7 +208,7 @@ class CountryEntity extends Entity
         return $this->orderAddresses;
     }
 
-    public function setOrderAddresses(?OrderAddressCollection $orderAddresses): void
+    public function setOrderAddresses(OrderAddressCollection $orderAddresses): void
     {
         $this->orderAddresses = $orderAddresses;
     }
@@ -218,7 +218,7 @@ class CountryEntity extends Entity
         return $this->customerAddresses;
     }
 
-    public function setCustomerAddresses(?CustomerAddressCollection $customerAddresses): void
+    public function setCustomerAddresses(CustomerAddressCollection $customerAddresses): void
     {
         $this->customerAddresses = $customerAddresses;
     }
@@ -228,7 +228,7 @@ class CountryEntity extends Entity
         return $this->salesChannelDefaultAssignments;
     }
 
-    public function setSalesChannelDefaultAssignments(?SalesChannelCollection $salesChannelDefaultAssignments): void
+    public function setSalesChannelDefaultAssignments(SalesChannelCollection $salesChannelDefaultAssignments): void
     {
         $this->salesChannelDefaultAssignments = $salesChannelDefaultAssignments;
     }
@@ -238,7 +238,7 @@ class CountryEntity extends Entity
         return $this->salesChannels;
     }
 
-    public function setSalesChannels(?SalesChannelCollection $salesChannels): void
+    public function setSalesChannels(SalesChannelCollection $salesChannels): void
     {
         $this->salesChannels = $salesChannels;
     }
@@ -248,7 +248,7 @@ class CountryEntity extends Entity
         return $this->taxRules;
     }
 
-    public function setTaxRules(?TaxRuleCollection $taxRules): void
+    public function setTaxRules(TaxRuleCollection $taxRules): void
     {
         $this->taxRules = $taxRules;
     }
@@ -258,7 +258,7 @@ class CountryEntity extends Entity
         return $this->currencyCountryRoundings;
     }
 
-    public function setCurrencyCountryRoundings(?CurrencyCountryRoundingCollection $currencyCountryRoundings): void
+    public function setCurrencyCountryRoundings(CurrencyCountryRoundingCollection $currencyCountryRoundings): void
     {
         $this->currencyCountryRoundings = $currencyCountryRoundings;
     }

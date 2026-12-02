@@ -217,7 +217,7 @@ class LanguageEntity extends Entity
         return $this->mailHeaderFooterTranslations;
     }
 
-    public function setMailHeaderFooterTranslations(?MailHeaderFooterTranslationCollection $mailHeaderFooterTranslations): void
+    public function setMailHeaderFooterTranslations(MailHeaderFooterTranslationCollection $mailHeaderFooterTranslations): void
     {
         $this->mailHeaderFooterTranslations = $mailHeaderFooterTranslations;
     }
@@ -317,7 +317,7 @@ class LanguageEntity extends Entity
         return $this->children;
     }
 
-    public function setChildren(?LanguageCollection $children): void
+    public function setChildren(LanguageCollection $children): void
     {
         $this->children = $children;
     }
@@ -327,7 +327,7 @@ class LanguageEntity extends Entity
         return $this->categoryTranslations;
     }
 
-    public function setCategoryTranslations(?CategoryTranslationCollection $categoryTranslations): void
+    public function setCategoryTranslations(CategoryTranslationCollection $categoryTranslations): void
     {
         $this->categoryTranslations = $categoryTranslations;
     }
@@ -337,7 +337,7 @@ class LanguageEntity extends Entity
         return $this->countryStateTranslations;
     }
 
-    public function setCountryStateTranslations(?CountryStateTranslationCollection $countryStateTranslations): void
+    public function setCountryStateTranslations(CountryStateTranslationCollection $countryStateTranslations): void
     {
         $this->countryStateTranslations = $countryStateTranslations;
     }
@@ -347,7 +347,7 @@ class LanguageEntity extends Entity
         return $this->countryTranslations;
     }
 
-    public function setCountryTranslations(?CountryTranslationCollection $countryTranslations): void
+    public function setCountryTranslations(CountryTranslationCollection $countryTranslations): void
     {
         $this->countryTranslations = $countryTranslations;
     }
@@ -357,7 +357,7 @@ class LanguageEntity extends Entity
         return $this->currencyTranslations;
     }
 
-    public function setCurrencyTranslations(?CurrencyTranslationCollection $currencyTranslations): void
+    public function setCurrencyTranslations(CurrencyTranslationCollection $currencyTranslations): void
     {
         $this->currencyTranslations = $currencyTranslations;
     }
@@ -367,7 +367,7 @@ class LanguageEntity extends Entity
         return $this->customerGroupTranslations;
     }
 
-    public function setCustomerGroupTranslations(?CustomerGroupTranslationCollection $customerGroupTranslations): void
+    public function setCustomerGroupTranslations(CustomerGroupTranslationCollection $customerGroupTranslations): void
     {
         $this->customerGroupTranslations = $customerGroupTranslations;
     }
@@ -377,7 +377,7 @@ class LanguageEntity extends Entity
         return $this->localeTranslations;
     }
 
-    public function setLocaleTranslations(?LocaleTranslationCollection $localeTranslations): void
+    public function setLocaleTranslations(LocaleTranslationCollection $localeTranslations): void
     {
         $this->localeTranslations = $localeTranslations;
     }
@@ -387,7 +387,7 @@ class LanguageEntity extends Entity
         return $this->mediaTranslations;
     }
 
-    public function setMediaTranslations(?MediaTranslationCollection $mediaTranslations): void
+    public function setMediaTranslations(MediaTranslationCollection $mediaTranslations): void
     {
         $this->mediaTranslations = $mediaTranslations;
     }
@@ -397,7 +397,7 @@ class LanguageEntity extends Entity
         return $this->paymentMethodTranslations;
     }
 
-    public function setPaymentMethodTranslations(?PaymentMethodTranslationCollection $paymentMethodTranslations): void
+    public function setPaymentMethodTranslations(PaymentMethodTranslationCollection $paymentMethodTranslations): void
     {
         $this->paymentMethodTranslations = $paymentMethodTranslations;
     }
@@ -407,7 +407,7 @@ class LanguageEntity extends Entity
         return $this->productManufacturerTranslations;
     }
 
-    public function setProductManufacturerTranslations(?ProductManufacturerTranslationCollection $productManufacturerTranslations): void
+    public function setProductManufacturerTranslations(ProductManufacturerTranslationCollection $productManufacturerTranslations): void
     {
         $this->productManufacturerTranslations = $productManufacturerTranslations;
     }
@@ -417,7 +417,7 @@ class LanguageEntity extends Entity
         return $this->productTranslations;
     }
 
-    public function setProductTranslations(?ProductTranslationCollection $productTranslations): void
+    public function setProductTranslations(ProductTranslationCollection $productTranslations): void
     {
         $this->productTranslations = $productTranslations;
     }
@@ -427,7 +427,7 @@ class LanguageEntity extends Entity
         return $this->shippingMethodTranslations;
     }
 
-    public function setShippingMethodTranslations(?ShippingMethodTranslationCollection $shippingMethodTranslations): void
+    public function setShippingMethodTranslations(ShippingMethodTranslationCollection $shippingMethodTranslations): void
     {
         $this->shippingMethodTranslations = $shippingMethodTranslations;
     }
@@ -437,7 +437,7 @@ class LanguageEntity extends Entity
         return $this->unitTranslations;
     }
 
-    public function setUnitTranslations(?UnitTranslationCollection $unitTranslations): void
+    public function setUnitTranslations(UnitTranslationCollection $unitTranslations): void
     {
         $this->unitTranslations = $unitTranslations;
     }
@@ -447,7 +447,7 @@ class LanguageEntity extends Entity
         return $this->salesChannels;
     }
 
-    public function setSalesChannels(?SalesChannelCollection $salesChannels): void
+    public function setSalesChannels(SalesChannelCollection $salesChannels): void
     {
         $this->salesChannels = $salesChannels;
     }
@@ -462,12 +462,12 @@ class LanguageEntity extends Entity
         return $this->customers;
     }
 
-    public function setCustomers(?CustomerCollection $customers): void
+    public function setCustomers(CustomerCollection $customers): void
     {
         $this->customers = $customers;
     }
 
-    public function setSalesChannelDefaultAssignments(?SalesChannelCollection $salesChannelDefaultAssignments): void
+    public function setSalesChannelDefaultAssignments(SalesChannelCollection $salesChannelDefaultAssignments): void
     {
         $this->salesChannelDefaultAssignments = $salesChannelDefaultAssignments;
     }
@@ -477,7 +477,7 @@ class LanguageEntity extends Entity
         return $this->salutationTranslations;
     }
 
-    public function setSalutationTranslations(?SalutationTranslationCollection $salutationTranslations): void
+    public function setSalutationTranslations(SalutationTranslationCollection $salutationTranslations): void
     {
         $this->salutationTranslations = $salutationTranslations;
     }
@@ -487,7 +487,7 @@ class LanguageEntity extends Entity
         return $this->propertyGroupTranslations;
     }
 
-    public function setPropertyGroupTranslations(?PropertyGroupTranslationCollection $propertyGroupTranslations): void
+    public function setPropertyGroupTranslations(PropertyGroupTranslationCollection $propertyGroupTranslations): void
     {
         $this->propertyGroupTranslations = $propertyGroupTranslations;
     }
@@ -497,7 +497,7 @@ class LanguageEntity extends Entity
         return $this->propertyGroupOptionTranslations;
     }
 
-    public function setPropertyGroupOptionTranslations(?PropertyGroupOptionTranslationCollection $propertyGroupOptionTranslationCollection): void
+    public function setPropertyGroupOptionTranslations(PropertyGroupOptionTranslationCollection $propertyGroupOptionTranslationCollection): void
     {
         $this->propertyGroupOptionTranslations = $propertyGroupOptionTranslationCollection;
     }
@@ -507,7 +507,7 @@ class LanguageEntity extends Entity
         return $this->salesChannelTranslations;
     }
 
-    public function setSalesChannelTranslations(?SalesChannelTranslationCollection $salesChannelTranslations): void
+    public function setSalesChannelTranslations(SalesChannelTranslationCollection $salesChannelTranslations): void
     {
         $this->salesChannelTranslations = $salesChannelTranslations;
     }
@@ -517,7 +517,7 @@ class LanguageEntity extends Entity
         return $this->salesChannelTypeTranslations;
     }
 
-    public function setSalesChannelTypeTranslations(?SalesChannelTypeTranslationCollection $salesChannelTypeTranslations): void
+    public function setSalesChannelTypeTranslations(SalesChannelTypeTranslationCollection $salesChannelTypeTranslations): void
     {
         $this->salesChannelTypeTranslations = $salesChannelTypeTranslations;
     }
@@ -527,7 +527,7 @@ class LanguageEntity extends Entity
         return $this->salesChannelDomains;
     }
 
-    public function setSalesChannelDomains(?SalesChannelDomainCollection $salesChannelDomains): void
+    public function setSalesChannelDomains(SalesChannelDomainCollection $salesChannelDomains): void
     {
         $this->salesChannelDomains = $salesChannelDomains;
     }
@@ -537,7 +537,7 @@ class LanguageEntity extends Entity
         return $this->pluginTranslations;
     }
 
-    public function setPluginTranslations(?PluginTranslationCollection $pluginTranslations): void
+    public function setPluginTranslations(PluginTranslationCollection $pluginTranslations): void
     {
         $this->pluginTranslations = $pluginTranslations;
     }
@@ -547,7 +547,7 @@ class LanguageEntity extends Entity
         return $this->productStreamTranslations;
     }
 
-    public function setProductStreamTranslations(?ProductStreamTranslationCollection $productStreamTranslations): void
+    public function setProductStreamTranslations(ProductStreamTranslationCollection $productStreamTranslations): void
     {
         $this->productStreamTranslations = $productStreamTranslations;
     }
@@ -557,7 +557,7 @@ class LanguageEntity extends Entity
         return $this->stateMachineTranslations;
     }
 
-    public function setStateMachineTranslations(?StateMachineTranslationCollection $stateMachineTranslations): void
+    public function setStateMachineTranslations(StateMachineTranslationCollection $stateMachineTranslations): void
     {
         $this->stateMachineTranslations = $stateMachineTranslations;
     }
@@ -567,7 +567,7 @@ class LanguageEntity extends Entity
         return $this->stateMachineStateTranslations;
     }
 
-    public function setStateMachineStateTranslations(?StateMachineStateTranslationCollection $stateMachineStateTranslations): void
+    public function setStateMachineStateTranslations(StateMachineStateTranslationCollection $stateMachineStateTranslations): void
     {
         $this->stateMachineStateTranslations = $stateMachineStateTranslations;
     }
@@ -581,9 +581,9 @@ class LanguageEntity extends Entity
     }
 
     /**
-     * @param EntityCollection<CmsPageTranslationEntity>|null $cmsPageTranslations
+     * @param EntityCollection<CmsPageTranslationEntity> $cmsPageTranslations
      */
-    public function setCmsPageTranslations(?EntityCollection $cmsPageTranslations): void
+    public function setCmsPageTranslations(EntityCollection $cmsPageTranslations): void
     {
         $this->cmsPageTranslations = $cmsPageTranslations;
     }
@@ -597,9 +597,9 @@ class LanguageEntity extends Entity
     }
 
     /**
-     * @param EntityCollection<CmsSlotTranslationEntity>|null $cmsSlotTranslations
+     * @param EntityCollection<CmsSlotTranslationEntity> $cmsSlotTranslations
      */
-    public function setCmsSlotTranslations(?EntityCollection $cmsSlotTranslations): void
+    public function setCmsSlotTranslations(EntityCollection $cmsSlotTranslations): void
     {
         $this->cmsSlotTranslations = $cmsSlotTranslations;
     }
@@ -609,7 +609,7 @@ class LanguageEntity extends Entity
         return $this->mailTemplateTranslations;
     }
 
-    public function setMailTemplateTranslations(?MailTemplateTranslationCollection $mailTemplateTranslations): void
+    public function setMailTemplateTranslations(MailTemplateTranslationCollection $mailTemplateTranslations): void
     {
         $this->mailTemplateTranslations = $mailTemplateTranslations;
     }
@@ -619,7 +619,7 @@ class LanguageEntity extends Entity
         return $this->documentTypeTranslations;
     }
 
-    public function setDocumentTypeTranslations(?DocumentTypeTranslationCollection $documentTypeTranslations): void
+    public function setDocumentTypeTranslations(DocumentTypeTranslationCollection $documentTypeTranslations): void
     {
         $this->documentTypeTranslations = $documentTypeTranslations;
     }
@@ -629,7 +629,7 @@ class LanguageEntity extends Entity
         return $this->deliveryTimeTranslations;
     }
 
-    public function setDeliveryTimeTranslations(?DeliveryTimeTranslationCollection $deliveryTimeTranslations): void
+    public function setDeliveryTimeTranslations(DeliveryTimeTranslationCollection $deliveryTimeTranslations): void
     {
         $this->deliveryTimeTranslations = $deliveryTimeTranslations;
     }
@@ -639,7 +639,7 @@ class LanguageEntity extends Entity
         return $this->newsletterRecipients;
     }
 
-    public function setNewsletterRecipients(?NewsletterRecipientCollection $newsletterRecipients): void
+    public function setNewsletterRecipients(NewsletterRecipientCollection $newsletterRecipients): void
     {
         $this->newsletterRecipients = $newsletterRecipients;
     }
@@ -649,7 +649,7 @@ class LanguageEntity extends Entity
         return $this->orders;
     }
 
-    public function setOrders(?OrderCollection $orders): void
+    public function setOrders(OrderCollection $orders): void
     {
         $this->orders = $orders;
     }
@@ -659,7 +659,7 @@ class LanguageEntity extends Entity
         return $this->numberRangeTypeTranslations;
     }
 
-    public function setNumberRangeTypeTranslations(?NumberRangeTypeTranslationCollection $numberRangeTypeTranslations): void
+    public function setNumberRangeTypeTranslations(NumberRangeTypeTranslationCollection $numberRangeTypeTranslations): void
     {
         $this->numberRangeTypeTranslations = $numberRangeTypeTranslations;
     }
@@ -669,7 +669,7 @@ class LanguageEntity extends Entity
         return $this->mailTemplateTypeTranslations;
     }
 
-    public function setMailTemplateTypeTranslations(?MailTemplateTypeTranslationCollection $mailTemplateTypeTranslations): void
+    public function setMailTemplateTypeTranslations(MailTemplateTypeTranslationCollection $mailTemplateTypeTranslations): void
     {
         $this->mailTemplateTypeTranslations = $mailTemplateTypeTranslations;
     }
@@ -679,7 +679,7 @@ class LanguageEntity extends Entity
         return $this->productSearchKeywords;
     }
 
-    public function setProductSearchKeywords(?ProductSearchKeywordCollection $productSearchKeywords): void
+    public function setProductSearchKeywords(ProductSearchKeywordCollection $productSearchKeywords): void
     {
         $this->productSearchKeywords = $productSearchKeywords;
     }
@@ -689,7 +689,7 @@ class LanguageEntity extends Entity
         return $this->productKeywordDictionaries;
     }
 
-    public function setProductKeywordDictionaries(?ProductKeywordDictionaryCollection $productKeywordDictionaries): void
+    public function setProductKeywordDictionaries(ProductKeywordDictionaryCollection $productKeywordDictionaries): void
     {
         $this->productKeywordDictionaries = $productKeywordDictionaries;
     }
@@ -699,7 +699,7 @@ class LanguageEntity extends Entity
         return $this->promotionTranslations;
     }
 
-    public function setPromotionTranslations(?PromotionTranslationCollection $promotionTranslations): void
+    public function setPromotionTranslations(PromotionTranslationCollection $promotionTranslations): void
     {
         $this->promotionTranslations = $promotionTranslations;
     }
@@ -709,7 +709,7 @@ class LanguageEntity extends Entity
         return $this->numberRangeTranslations;
     }
 
-    public function setNumberRangeTranslations(?NumberRangeTranslationCollection $numberRangeTranslations): void
+    public function setNumberRangeTranslations(NumberRangeTranslationCollection $numberRangeTranslations): void
     {
         $this->numberRangeTranslations = $numberRangeTranslations;
     }
@@ -719,7 +719,7 @@ class LanguageEntity extends Entity
         return $this->productReviews;
     }
 
-    public function setProductReviews(?ProductReviewCollection $productReviews): void
+    public function setProductReviews(ProductReviewCollection $productReviews): void
     {
         $this->productReviews = $productReviews;
     }
@@ -729,7 +729,7 @@ class LanguageEntity extends Entity
         return $this->productDocumentTranslations;
     }
 
-    public function setProductDocumentTranslations(?ProductDocumentTranslationCollection $productDocumentTranslations): void
+    public function setProductDocumentTranslations(ProductDocumentTranslationCollection $productDocumentTranslations): void
     {
         $this->productDocumentTranslations = $productDocumentTranslations;
     }
@@ -739,7 +739,7 @@ class LanguageEntity extends Entity
         return $this->seoUrlTranslations;
     }
 
-    public function setSeoUrlTranslations(?SeoUrlCollection $seoUrlTranslations): void
+    public function setSeoUrlTranslations(SeoUrlCollection $seoUrlTranslations): void
     {
         $this->seoUrlTranslations = $seoUrlTranslations;
     }
@@ -749,7 +749,7 @@ class LanguageEntity extends Entity
         return $this->taxRuleTypeTranslations;
     }
 
-    public function setTaxRuleTypeTranslations(?TaxRuleTypeTranslationCollection $taxRuleTypeTranslations): void
+    public function setTaxRuleTypeTranslations(TaxRuleTypeTranslationCollection $taxRuleTypeTranslations): void
     {
         $this->taxRuleTypeTranslations = $taxRuleTypeTranslations;
     }
@@ -759,7 +759,7 @@ class LanguageEntity extends Entity
         return $this->productCrossSellingTranslations;
     }
 
-    public function setProductCrossSellingTranslations(?ProductCrossSellingTranslationCollection $productCrossSellingTranslations): void
+    public function setProductCrossSellingTranslations(ProductCrossSellingTranslationCollection $productCrossSellingTranslations): void
     {
         $this->productCrossSellingTranslations = $productCrossSellingTranslations;
     }
@@ -780,7 +780,7 @@ class LanguageEntity extends Entity
     /**
      * @deprecated tag:v6.8.0 - Will be removed
      */
-    public function setImportExportProfileTranslations(?ImportExportProfileTranslationCollection $importExportProfileTranslations): void
+    public function setImportExportProfileTranslations(ImportExportProfileTranslationCollection $importExportProfileTranslations): void
     {
         Feature::triggerDeprecationOrThrow(
             'v6.8.0.0',
@@ -795,7 +795,7 @@ class LanguageEntity extends Entity
         return $this->productFeatureSetTranslations;
     }
 
-    public function setProductFeatureSetTranslations(?ProductFeatureSetTranslationCollection $productFeatureSetTranslations): void
+    public function setProductFeatureSetTranslations(ProductFeatureSetTranslationCollection $productFeatureSetTranslations): void
     {
         $this->productFeatureSetTranslations = $productFeatureSetTranslations;
     }
@@ -805,7 +805,7 @@ class LanguageEntity extends Entity
         return $this->appTranslations;
     }
 
-    public function setAppTranslations(?AppTranslationCollection $appTranslations): void
+    public function setAppTranslations(AppTranslationCollection $appTranslations): void
     {
         $this->appTranslations = $appTranslations;
     }
@@ -815,7 +815,7 @@ class LanguageEntity extends Entity
         return $this->actionButtonTranslations;
     }
 
-    public function setActionButtonTranslations(?ActionButtonTranslationCollection $actionButtonTranslations): void
+    public function setActionButtonTranslations(ActionButtonTranslationCollection $actionButtonTranslations): void
     {
         $this->actionButtonTranslations = $actionButtonTranslations;
     }
@@ -825,7 +825,7 @@ class LanguageEntity extends Entity
         return $this->productSortingTranslations;
     }
 
-    public function setProductSortingTranslations(?ProductSortingTranslationCollection $productSortingTranslations): void
+    public function setProductSortingTranslations(ProductSortingTranslationCollection $productSortingTranslations): void
     {
         $this->productSortingTranslations = $productSortingTranslations;
     }
@@ -845,7 +845,7 @@ class LanguageEntity extends Entity
         return $this->landingPageTranslations;
     }
 
-    public function setLandingPageTranslations(?LandingPageTranslationCollection $landingPageTranslations): void
+    public function setLandingPageTranslations(LandingPageTranslationCollection $landingPageTranslations): void
     {
         $this->landingPageTranslations = $landingPageTranslations;
     }
@@ -855,7 +855,7 @@ class LanguageEntity extends Entity
         return $this->appCmsBlockTranslations;
     }
 
-    public function setAppCmsBlockTranslations(?AppCmsBlockTranslationCollection $appCmsBlockTranslations): void
+    public function setAppCmsBlockTranslations(AppCmsBlockTranslationCollection $appCmsBlockTranslations): void
     {
         $this->appCmsBlockTranslations = $appCmsBlockTranslations;
     }
@@ -865,7 +865,7 @@ class LanguageEntity extends Entity
         return $this->appScriptConditionTranslations;
     }
 
-    public function setAppScriptConditionTranslations(?AppScriptConditionTranslationCollection $appScriptConditionTranslations): void
+    public function setAppScriptConditionTranslations(AppScriptConditionTranslationCollection $appScriptConditionTranslations): void
     {
         $this->appScriptConditionTranslations = $appScriptConditionTranslations;
     }
@@ -875,7 +875,7 @@ class LanguageEntity extends Entity
         return $this->appFlowActionTranslations;
     }
 
-    public function setAppFlowActionTranslations(?AppFlowActionTranslationCollection $appFlowActionTranslations): void
+    public function setAppFlowActionTranslations(AppFlowActionTranslationCollection $appFlowActionTranslations): void
     {
         $this->appFlowActionTranslations = $appFlowActionTranslations;
     }
@@ -890,7 +890,7 @@ class LanguageEntity extends Entity
         return $this->taxProviderTranslations;
     }
 
-    public function setTaxProviderTranslations(?TaxProviderTranslationCollection $taxProviderTranslations): void
+    public function setTaxProviderTranslations(TaxProviderTranslationCollection $taxProviderTranslations): void
     {
         $this->taxProviderTranslations = $taxProviderTranslations;
     }
