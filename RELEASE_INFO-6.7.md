@@ -216,6 +216,12 @@ The system config key `core.app.shopId` is deprecated, read the shop ID from `co
 A top-level manifest section the shop's Shopware version doesn't know is now skipped and reported as a notice, instead of failing the install.
 Apps that need such a section should require that version in `<compatibility>`.
 
+### Recover app registrations a shop copy took over
+
+When a shop copy takes over production's app registrations, for example after "Move shop permanently", production can now take them back with `app:secret:recover`.
+Before a shop gets a new ShopId or removes its apps, it keeps its app secrets for 72 hours, so the copy can hand them to production.
+See [Recovering production after a shop copy took over](https://developer.shopware.com/docs/guides/plugins/apps/lifecycle/app-secret-recovery.html#recovering-production-after-a-shop-copy-took-over).
+
 ## Administration
 
 ### Meteor Component Library updated to 5.12.0
