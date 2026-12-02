@@ -359,7 +359,7 @@ class BaseSalesChannelContextFactory extends AbstractBaseSalesChannelContextFact
             return $salesChannelEntity->getDomains()->get($domainId)->getMeasurementUnits();
         }
 
-        return $salesChannelEntity->getMeasurementUnits();
+        return $salesChannelEntity->getMeasurementUnits() ?? MeasurementUnits::createDefaultUnits();
     }
 
     /**

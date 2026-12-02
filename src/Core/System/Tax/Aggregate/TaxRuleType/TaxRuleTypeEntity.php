@@ -16,7 +16,7 @@ class TaxRuleTypeEntity extends Entity
 {
     use EntityIdTrait;
 
-    protected string $typeName;
+    protected ?string $typeName = null;
 
     protected string $technicalName;
 
@@ -26,12 +26,12 @@ class TaxRuleTypeEntity extends Entity
 
     protected ?TaxRuleTypeTranslationCollection $translations = null;
 
-    public function getTypeName(): string
+    public function getTypeName(): ?string
     {
         return $this->typeName;
     }
 
-    public function setTypeName(string $typeName): void
+    public function setTypeName(?string $typeName): void
     {
         $this->typeName = $typeName;
     }
@@ -51,7 +51,7 @@ class TaxRuleTypeEntity extends Entity
         return $this->rules;
     }
 
-    public function setRules(TaxRuleCollection $rules): void
+    public function setRules(?TaxRuleCollection $rules): void
     {
         $this->rules = $rules;
     }
@@ -61,7 +61,7 @@ class TaxRuleTypeEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(TaxRuleTypeTranslationCollection $translations): void
+    public function setTranslations(?TaxRuleTypeTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }

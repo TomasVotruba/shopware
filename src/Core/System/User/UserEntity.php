@@ -45,9 +45,9 @@ class UserEntity extends Entity
 
     protected string $email;
 
-    protected bool $active;
+    protected bool $active = true;
 
-    protected bool $admin;
+    protected ?bool $admin = null;
 
     /**
      * @var array<string, mixed>|null
@@ -92,14 +92,14 @@ class UserEntity extends Entity
 
     protected ?CustomerCollection $updatedCustomers = null;
 
-    protected string $timeZone;
+    protected string $timeZone = 'UTC';
 
     public function getStateMachineHistoryEntries(): ?StateMachineHistoryCollection
     {
         return $this->stateMachineHistoryEntries;
     }
 
-    public function setStateMachineHistoryEntries(StateMachineHistoryCollection $stateMachineHistoryEntries): void
+    public function setStateMachineHistoryEntries(?StateMachineHistoryCollection $stateMachineHistoryEntries): void
     {
         $this->stateMachineHistoryEntries = $stateMachineHistoryEntries;
     }
@@ -109,7 +109,7 @@ class UserEntity extends Entity
         return $this->importExportLogEntries;
     }
 
-    public function setImportExportLogEntries(ImportExportLogCollection $importExportLogEntries): void
+    public function setImportExportLogEntries(?ImportExportLogCollection $importExportLogEntries): void
     {
         $this->importExportLogEntries = $importExportLogEntries;
     }
@@ -129,7 +129,7 @@ class UserEntity extends Entity
         return $this->avatarId;
     }
 
-    public function setAvatarId(string $avatarId): void
+    public function setAvatarId(?string $avatarId): void
     {
         $this->avatarId = $avatarId;
     }
@@ -207,7 +207,7 @@ class UserEntity extends Entity
         return $this->locale;
     }
 
-    public function setLocale(LocaleEntity $locale): void
+    public function setLocale(?LocaleEntity $locale): void
     {
         $this->locale = $locale;
     }
@@ -217,7 +217,7 @@ class UserEntity extends Entity
         return $this->avatarMedia;
     }
 
-    public function setAvatarMedia(MediaEntity $avatarMedia): void
+    public function setAvatarMedia(?MediaEntity $avatarMedia): void
     {
         $this->avatarMedia = $avatarMedia;
     }
@@ -227,7 +227,7 @@ class UserEntity extends Entity
         return $this->media;
     }
 
-    public function setMedia(MediaCollection $media): void
+    public function setMedia(?MediaCollection $media): void
     {
         $this->media = $media;
     }
@@ -237,7 +237,7 @@ class UserEntity extends Entity
         return $this->accessKeys;
     }
 
-    public function setAccessKeys(UserAccessKeyCollection $accessKeys): void
+    public function setAccessKeys(?UserAccessKeyCollection $accessKeys): void
     {
         $this->accessKeys = $accessKeys;
     }
@@ -247,7 +247,7 @@ class UserEntity extends Entity
         return $this->configs;
     }
 
-    public function setConfigs(UserConfigCollection $configs): void
+    public function setConfigs(?UserConfigCollection $configs): void
     {
         $this->configs = $configs;
     }
@@ -265,7 +265,7 @@ class UserEntity extends Entity
     /**
      * @deprecated tag:v6.8.0 - The recoveryUser association was removed.
      */
-    public function setRecoveryUser(UserRecoveryEntity $recoveryUser): void
+    public function setRecoveryUser(?UserRecoveryEntity $recoveryUser): void
     {
         Feature::triggerDeprecationOrThrow('v6.8.0.0', 'The recoveryUser association was removed.');
 
@@ -292,10 +292,10 @@ class UserEntity extends Entity
 
     public function isAdmin(): bool
     {
-        return $this->admin;
+        return $this->admin ?? false;
     }
 
-    public function setAdmin(bool $admin): void
+    public function setAdmin(?bool $admin): void
     {
         $this->admin = $admin;
     }
@@ -321,7 +321,7 @@ class UserEntity extends Entity
         return $this->aclRoles;
     }
 
-    public function setAclRoles(AclRoleCollection $aclRoles): void
+    public function setAclRoles(?AclRoleCollection $aclRoles): void
     {
         $this->aclRoles = $aclRoles;
     }
@@ -341,7 +341,7 @@ class UserEntity extends Entity
         return $this->createdOrders;
     }
 
-    public function setCreatedOrders(OrderCollection $createdOrders): void
+    public function setCreatedOrders(?OrderCollection $createdOrders): void
     {
         $this->createdOrders = $createdOrders;
     }
@@ -351,7 +351,7 @@ class UserEntity extends Entity
         return $this->updatedOrders;
     }
 
-    public function setUpdatedOrders(OrderCollection $updatedOrders): void
+    public function setUpdatedOrders(?OrderCollection $updatedOrders): void
     {
         $this->updatedOrders = $updatedOrders;
     }
@@ -361,7 +361,7 @@ class UserEntity extends Entity
         return $this->createdCustomers;
     }
 
-    public function setCreatedCustomers(CustomerCollection $createdCustomers): void
+    public function setCreatedCustomers(?CustomerCollection $createdCustomers): void
     {
         $this->createdCustomers = $createdCustomers;
     }
@@ -371,7 +371,7 @@ class UserEntity extends Entity
         return $this->updatedCustomers;
     }
 
-    public function setUpdatedCustomers(CustomerCollection $updatedCustomers): void
+    public function setUpdatedCustomers(?CustomerCollection $updatedCustomers): void
     {
         $this->updatedCustomers = $updatedCustomers;
     }
@@ -381,7 +381,7 @@ class UserEntity extends Entity
         return $this->lastUpdatedPasswordAt;
     }
 
-    public function setLastUpdatedPasswordAt(\DateTimeInterface $lastUpdatedPasswordAt): void
+    public function setLastUpdatedPasswordAt(?\DateTimeInterface $lastUpdatedPasswordAt): void
     {
         $this->lastUpdatedPasswordAt = $lastUpdatedPasswordAt;
     }
@@ -409,7 +409,7 @@ class UserEntity extends Entity
     /**
      * @internal
      */
-    public function setWebhooks(WebhookCollection $webhooks): void
+    public function setWebhooks(?WebhookCollection $webhooks): void
     {
         $this->webhooks = $webhooks;
     }

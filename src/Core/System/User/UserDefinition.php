@@ -73,6 +73,7 @@ class UserDefinition extends EntityDefinition
     public function getDefaults(): array
     {
         return [
+            'active' => true,
             'admin' => false,
             'timeZone' => 'UTC',
         ];
@@ -97,7 +98,7 @@ class UserDefinition extends EntityDefinition
             (new StringField('last_name', 'lastName'))->addFlags(new Required(), new SearchRanking(SearchRanking::HIGH_SEARCH_RANKING))->setDescription('Last name of the user.'),
             (new StringField('title', 'title'))->addFlags(new SearchRanking(SearchRanking::MIDDLE_SEARCH_RANKING))->setDescription('Title of the user.'),
             (new EmailField('email', 'email'))->addFlags(new Required(), new SearchRanking(SearchRanking::HIGH_SEARCH_RANKING))->setDescription('Email of the user.'),
-            (new BoolField('active', 'active'))->setDescription('When boolean value is `true`, the user is enabled.'),
+            (new BoolField('active', 'active'))->addFlags(new Required())->setDescription('When boolean value is `true`, the user is enabled.'),
             // The regular Admin API CRUD endpoint authorizes elevated admin changes in the controller; direct DAL writes remain write-protected.
             // @see \Shopware\Core\Framework\Api\Controller\UserController
             (new BoolField('admin', 'admin'))->addFlags((new WriteProtected(Context::SYSTEM_SCOPE))->allowWriteThroughAdminApi())->setDescription('Parameter that indicates if the user is an admin.'),

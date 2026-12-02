@@ -51,6 +51,11 @@ class CmsPageDefinition extends EntityDefinition
         return CmsPageCollection::class;
     }
 
+    public function getDefaults(): array
+    {
+        return ['locked' => false];
+    }
+
     public function since(): ?string
     {
         return '6.0.0.0';
@@ -70,7 +75,7 @@ class CmsPageDefinition extends EntityDefinition
             ]))->addFlags(new ApiAware())->setDescription('Background color of the CMS page.'),
             (new FkField('preview_media_id', 'previewMediaId', MediaDefinition::class))->addFlags(new ApiAware())->setDescription('Unique identity of media to be previewed.'),
             (new TranslatedField('customFields'))->addFlags(new ApiAware()),
-            new LockedField(),
+            (new LockedField())->addFlags(new Required()),
 
             (new OneToManyAssociationField('sections', CmsSectionDefinition::class, 'cms_page_id'))->addFlags(new ApiAware(), new CascadeDelete())->setDescription('Content sections within the CMS page (layout blocks containing slots)'),
             (new TranslationsAssociationField(CmsPageTranslationDefinition::class, 'cms_page_id'))->addFlags(new ApiAware()),

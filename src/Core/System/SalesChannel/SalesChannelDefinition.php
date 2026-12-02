@@ -94,6 +94,10 @@ class SalesChannelDefinition extends EntityDefinition
     public function getDefaults(): array
     {
         return [
+            'navigationCategoryDepth' => 2,
+            'active' => true,
+            'hreflangActive' => false,
+            'maintenance' => false,
             'taxCalculationType' => self::CALCULATION_TYPE_HORIZONTAL,
             'homeEnabled' => true,
         ];
@@ -106,7 +110,7 @@ class SalesChannelDefinition extends EntityDefinition
 
     protected function defineFields(): FieldCollection
     {
-        $fields = new FieldCollection([
+        return new FieldCollection([
             (new IdField('id', 'id'))->addFlags(new ApiAware(), new PrimaryKey(), new Required())->setDescription('Unique identity of sales channel.'),
             (new FkField('type_id', 'typeId', SalesChannelTypeDefinition::class))->addFlags(new Required())->setDescription('Unique identity of type.'),
             (new FkField('language_id', 'languageId', LanguageDefinition::class))->addFlags(new ApiAware(), new Required())->setDescription('Unique identity of language used.'),
@@ -119,7 +123,7 @@ class SalesChannelDefinition extends EntityDefinition
 
             (new FkField('navigation_category_id', 'navigationCategoryId', CategoryDefinition::class))->addFlags(new ApiAware(), new Required())->setDescription('Unique identity of navigation category.'),
             (new ReferenceVersionField(CategoryDefinition::class, 'navigation_category_version_id'))->addFlags(new ApiAware(), new Required()),
-            (new IntField('navigation_category_depth', 'navigationCategoryDepth', 1))->addFlags(new ApiAware())->setDescription('It determines the number of levels of subcategories in the storefront category menu.'),
+            (new IntField('navigation_category_depth', 'navigationCategoryDepth', 1))->addFlags(new ApiAware(), new Required())->setDescription('It determines the number of levels of subcategories in the storefront category menu.'),
             (new FkField('footer_category_id', 'footerCategoryId', CategoryDefinition::class))->addFlags(new ApiAware())->setDescription('Unique identity of footer category.'),
             (new ReferenceVersionField(CategoryDefinition::class, 'footer_category_version_id'))->addFlags(new ApiAware(), new Required()),
             (new FkField('service_category_id', 'serviceCategoryId', CategoryDefinition::class))->addFlags(new ApiAware())->setDescription('Unique identity of service category.'),
@@ -129,13 +133,13 @@ class SalesChannelDefinition extends EntityDefinition
             (new MeasurementUnitsField('measurement_units', 'measurementUnits'))->addFlags(new ApiAware(), new Since('6.7.1.0')),
             (new TimeZoneField('business_time_zone', 'businessTimeZone'))->addFlags(new ApiAware(), new Since('6.7.13.0'))->setDescription('Business timezone used for sales-channel-specific rendering.'),
             (new TranslatedField('name'))->addFlags(new ApiAware()),
-            (new StringField('short_name', 'shortName'))->addFlags(new ApiAware())->setDescription('A short name for sales channel.'),
-            (new StringField('tax_calculation_type', 'taxCalculationType'))->addFlags(new ApiAware())->setDescription('Tax calculation types are `horizontal` and `vertical`.'),
+            (new StringField('short_name', 'shortName', 45))->addFlags(new ApiAware())->setDescription('A short name for sales channel.'),
+            (new StringField('tax_calculation_type', 'taxCalculationType', 50))->addFlags(new ApiAware(), new Required())->setDescription('Tax calculation types are `horizontal` and `vertical`.'),
             (new StringField('access_key', 'accessKey'))->addFlags(new Required())->setDescription('Access key to store api.'),
             (new JsonField('configuration', 'configuration'))->addFlags(new ApiAware())->setDescription('Internal field.'),
-            (new BoolField('active', 'active'))->addFlags(new ApiAware())->setDescription('When boolean value is `true`, the sales channel is enabled.'),
+            (new BoolField('active', 'active'))->addFlags(new ApiAware(), new Required())->setDescription('When boolean value is `true`, the sales channel is enabled.'),
             (new BoolField('hreflang_active', 'hreflangActive'))->addFlags(new ApiAware())->setDescription('When set to true, the sales channel pages are available in different languages.'),
-            (new BoolField('maintenance', 'maintenance'))->addFlags(new ApiAware())->setDescription('When `true`, it indicates that the sales channel is undergoing maintenance, and shopping is temporarily unavailable during this period.'),
+            (new BoolField('maintenance', 'maintenance'))->addFlags(new ApiAware(), new Required())->setDescription('When `true`, it indicates that the sales channel is undergoing maintenance, and shopping is temporarily unavailable during this period.'),
             (new ListField('maintenance_ip_allowlist', 'maintenanceIpAllowlist', StringField::class))->setDescription('List of IP addresses allowed to access the sales channel while the maintenance mode is active.'),
             // @deprecated tag:v6.8.0 - Will be removed, use `maintenanceIpAllowlist` instead.
             (new ListField('maintenance_ip_whitelist', 'maintenanceIpWhitelist', StringField::class))->addFlags(new Deprecated('v6.7.13.0', 'v6.8.0.0', 'maintenanceIpAllowlist'))->setDescription('List of IP addresses used when the maintenance mode is active.'),
@@ -193,7 +197,5 @@ class SalesChannelDefinition extends EntityDefinition
             new OneToManyAssociationField('boundCustomers', CustomerDefinition::class, 'bound_sales_channel_id', 'id'),
             (new OneToManyAssociationField('wishlists', CustomerWishlistDefinition::class, 'sales_channel_id'))->addFlags(new CascadeDelete()),
         ]);
-
-        return $fields;
     }
 }

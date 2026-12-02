@@ -14,6 +14,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
 use Shopware\Core\Framework\Log\Package;
+use Shopware\Core\System\SalesChannel\SalesChannelCollection;
 
 #[Package('discovery')]
 class CmsPageEntity extends Entity
@@ -49,11 +50,11 @@ class CmsPageEntity extends Entity
 
     protected ?MediaEntity $previewMedia = null;
 
-    protected bool $locked;
+    protected bool $locked = false;
 
     protected ?LandingPageCollection $landingPages = null;
 
-    protected ?CmsPageCollection $homeSalesChannels = null;
+    protected ?SalesChannelCollection $homeSalesChannels = null;
 
     public function getName(): ?string
     {
@@ -90,7 +91,7 @@ class CmsPageEntity extends Entity
         return $this->sections;
     }
 
-    public function setSections(CmsSectionCollection $sections): void
+    public function setSections(?CmsSectionCollection $sections): void
     {
         $this->sections = $sections;
     }
@@ -104,9 +105,9 @@ class CmsPageEntity extends Entity
     }
 
     /**
-     * @param EntityCollection<CmsPageTranslationEntity> $translations
+     * @param EntityCollection<CmsPageTranslationEntity>|null $translations
      */
-    public function setTranslations(EntityCollection $translations): void
+    public function setTranslations(?EntityCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -116,7 +117,7 @@ class CmsPageEntity extends Entity
         return $this->categories;
     }
 
-    public function setCategories(CategoryCollection $categories): void
+    public function setCategories(?CategoryCollection $categories): void
     {
         $this->categories = $categories;
     }
@@ -126,7 +127,7 @@ class CmsPageEntity extends Entity
         return $this->products;
     }
 
-    public function setProducts(ProductCollection $products): void
+    public function setProducts(?ProductCollection $products): void
     {
         $this->products = $products;
     }
@@ -150,9 +151,9 @@ class CmsPageEntity extends Entity
     }
 
     /**
-     * @param array<string, array<string, mixed>> $config
+     * @param array<string, array<string, mixed>>|null $config
      */
-    public function setConfig(array $config): void
+    public function setConfig(?array $config): void
     {
         $this->config = $config;
     }
@@ -162,7 +163,7 @@ class CmsPageEntity extends Entity
         return $this->previewMediaId;
     }
 
-    public function setPreviewMediaId(string $previewMediaId): void
+    public function setPreviewMediaId(?string $previewMediaId): void
     {
         $this->previewMediaId = $previewMediaId;
     }
@@ -172,7 +173,7 @@ class CmsPageEntity extends Entity
         return $this->previewMedia;
     }
 
-    public function setPreviewMedia(MediaEntity $previewMedia): void
+    public function setPreviewMedia(?MediaEntity $previewMedia): void
     {
         $this->previewMedia = $previewMedia;
     }
@@ -199,17 +200,17 @@ class CmsPageEntity extends Entity
         return $this->landingPages;
     }
 
-    public function setLandingPages(LandingPageCollection $landingPages): void
+    public function setLandingPages(?LandingPageCollection $landingPages): void
     {
         $this->landingPages = $landingPages;
     }
 
-    public function getHomeSalesChannels(): ?CmsPageCollection
+    public function getHomeSalesChannels(): ?SalesChannelCollection
     {
         return $this->homeSalesChannels;
     }
 
-    public function setHomeSalesChannels(CmsPageCollection $homeSalesChannels): void
+    public function setHomeSalesChannels(?SalesChannelCollection $homeSalesChannels): void
     {
         $this->homeSalesChannels = $homeSalesChannels;
     }

@@ -6,7 +6,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
 use Shopware\Core\Framework\Log\Package;
-use Shopware\Core\System\NumberRange\Aggregate\NumberRangeSalesChannel\NumberRangeSalesChannelEntity;
+use Shopware\Core\System\NumberRange\Aggregate\NumberRangeSalesChannel\NumberRangeSalesChannelCollection;
 use Shopware\Core\System\NumberRange\Aggregate\NumberRangeTypeTranslation\NumberRangeTypeTranslationCollection;
 use Shopware\Core\System\NumberRange\NumberRangeCollection;
 
@@ -19,24 +19,24 @@ class NumberRangeTypeEntity extends Entity
     use EntityCustomFieldsTrait;
     use EntityIdTrait;
 
-    protected string $typeName;
+    protected ?string $typeName = null;
 
-    protected string $technicalName;
+    protected ?string $technicalName = null;
 
     protected bool $global;
 
     protected ?NumberRangeCollection $numberRanges = null;
 
-    protected ?NumberRangeSalesChannelEntity $numberRangeSalesChannels = null;
+    protected ?NumberRangeSalesChannelCollection $numberRangeSalesChannels = null;
 
     protected ?NumberRangeTypeTranslationCollection $translations = null;
 
-    public function getTypeName(): string
+    public function getTypeName(): ?string
     {
         return $this->typeName;
     }
 
-    public function setTypeName(string $typeName): void
+    public function setTypeName(?string $typeName): void
     {
         $this->typeName = $typeName;
     }
@@ -56,7 +56,7 @@ class NumberRangeTypeEntity extends Entity
         return $this->numberRanges;
     }
 
-    public function setNumberRanges(NumberRangeCollection $numberRanges): void
+    public function setNumberRanges(?NumberRangeCollection $numberRanges): void
     {
         $this->numberRanges = $numberRanges;
     }
@@ -66,27 +66,27 @@ class NumberRangeTypeEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(NumberRangeTypeTranslationCollection $translations): void
+    public function setTranslations(?NumberRangeTypeTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }
 
-    public function getTechnicalName(): string
+    public function getTechnicalName(): ?string
     {
         return $this->technicalName;
     }
 
-    public function setTechnicalName(string $technicalName): void
+    public function setTechnicalName(?string $technicalName): void
     {
         $this->technicalName = $technicalName;
     }
 
-    public function getNumberRangeSalesChannels(): ?NumberRangeSalesChannelEntity
+    public function getNumberRangeSalesChannels(): ?NumberRangeSalesChannelCollection
     {
         return $this->numberRangeSalesChannels;
     }
 
-    public function setNumberRangeSalesChannels(NumberRangeSalesChannelEntity $numberRangeSalesChannels): void
+    public function setNumberRangeSalesChannels(?NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
     {
         $this->numberRangeSalesChannels = $numberRangeSalesChannels;
     }

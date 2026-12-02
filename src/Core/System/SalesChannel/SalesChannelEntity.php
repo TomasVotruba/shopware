@@ -6,7 +6,7 @@ use Shopware\Core\Checkout\Customer\Aggregate\CustomerGroup\CustomerGroupCollect
 use Shopware\Core\Checkout\Customer\Aggregate\CustomerGroup\CustomerGroupEntity;
 use Shopware\Core\Checkout\Customer\Aggregate\CustomerWishlist\CustomerWishlistCollection;
 use Shopware\Core\Checkout\Customer\CustomerCollection;
-use Shopware\Core\Checkout\DocumentV2\Aggregate\DocumentBaseConfig\DocumentBaseConfigDefinition;
+use Shopware\Core\Checkout\DocumentV2\Aggregate\DocumentBaseConfigSalesChannel\DocumentBaseConfigSalesChannelCollection;
 use Shopware\Core\Checkout\Order\OrderCollection;
 use Shopware\Core\Checkout\Payment\PaymentMethodCollection;
 use Shopware\Core\Checkout\Payment\PaymentMethodEntity;
@@ -67,7 +67,7 @@ class SalesChannelEntity extends Entity
 
     protected string $navigationCategoryVersionId;
 
-    protected int $navigationCategoryDepth;
+    protected int $navigationCategoryDepth = 2;
 
     /**
      * @var array<string, mixed>|null
@@ -80,7 +80,7 @@ class SalesChannelEntity extends Entity
 
     protected ?CmsPageEntity $homeCmsPage = null;
 
-    protected bool $homeEnabled;
+    protected ?bool $homeEnabled = null;
 
     protected ?string $homeName = null;
 
@@ -113,9 +113,9 @@ class SalesChannelEntity extends Entity
      */
     protected ?array $configuration = null;
 
-    protected bool $active;
+    protected bool $active = true;
 
-    protected bool $maintenance;
+    protected bool $maintenance = false;
 
     /**
      * @var list<string>|null
@@ -129,7 +129,7 @@ class SalesChannelEntity extends Entity
      */
     protected ?array $maintenanceIpWhitelist = null;
 
-    protected string $taxCalculationType;
+    protected string $taxCalculationType = SalesChannelDefinition::CALCULATION_TYPE_HORIZONTAL;
 
     protected ?SalesChannelTypeEntity $type = null;
 
@@ -181,7 +181,7 @@ class SalesChannelEntity extends Entity
 
     protected ?PromotionSalesChannelCollection $promotionSalesChannels = null;
 
-    protected ?DocumentBaseConfigDefinition $documentBaseConfigSalesChannels = null;
+    protected ?DocumentBaseConfigSalesChannelCollection $documentBaseConfigSalesChannels = null;
 
     protected ?ProductReviewCollection $productReviews = null;
 
@@ -200,7 +200,7 @@ class SalesChannelEntity extends Entity
 
     protected ?SalesChannelFileCollection $salesChannelFiles = null;
 
-    protected bool $hreflangActive;
+    protected ?bool $hreflangActive = null;
 
     protected ?string $hreflangDefaultDomainId = null;
 
@@ -218,7 +218,7 @@ class SalesChannelEntity extends Entity
 
     protected ?LandingPageCollection $landingPages = null;
 
-    protected MeasurementUnits $measurementUnits;
+    protected ?MeasurementUnits $measurementUnits = null;
 
     protected ?string $businessTimeZone = null;
 
@@ -237,7 +237,7 @@ class SalesChannelEntity extends Entity
         return $this->mailHeaderFooterId;
     }
 
-    public function setMailHeaderFooterId(string $mailHeaderFooterId): void
+    public function setMailHeaderFooterId(?string $mailHeaderFooterId): void
     {
         $this->mailHeaderFooterId = $mailHeaderFooterId;
     }
@@ -327,7 +327,7 @@ class SalesChannelEntity extends Entity
         return $this->currencies;
     }
 
-    public function setCurrencies(CurrencyCollection $currencies): void
+    public function setCurrencies(?CurrencyCollection $currencies): void
     {
         $this->currencies = $currencies;
     }
@@ -337,7 +337,7 @@ class SalesChannelEntity extends Entity
         return $this->languages;
     }
 
-    public function setLanguages(LanguageCollection $languages): void
+    public function setLanguages(?LanguageCollection $languages): void
     {
         $this->languages = $languages;
     }
@@ -351,9 +351,9 @@ class SalesChannelEntity extends Entity
     }
 
     /**
-     * @param array<mixed> $configuration
+     * @param array<mixed>|null $configuration
      */
-    public function setConfiguration(array $configuration): void
+    public function setConfiguration(?array $configuration): void
     {
         $this->configuration = $configuration;
     }
@@ -430,7 +430,7 @@ class SalesChannelEntity extends Entity
         return $this->currency;
     }
 
-    public function setCurrency(CurrencyEntity $currency): void
+    public function setCurrency(?CurrencyEntity $currency): void
     {
         $this->currency = $currency;
     }
@@ -440,7 +440,7 @@ class SalesChannelEntity extends Entity
         return $this->language;
     }
 
-    public function setLanguage(LanguageEntity $language): void
+    public function setLanguage(?LanguageEntity $language): void
     {
         $this->language = $language;
     }
@@ -450,7 +450,7 @@ class SalesChannelEntity extends Entity
         return $this->paymentMethod;
     }
 
-    public function setPaymentMethod(PaymentMethodEntity $paymentMethod): void
+    public function setPaymentMethod(?PaymentMethodEntity $paymentMethod): void
     {
         $this->paymentMethod = $paymentMethod;
     }
@@ -460,7 +460,7 @@ class SalesChannelEntity extends Entity
         return $this->shippingMethod;
     }
 
-    public function setShippingMethod(ShippingMethodEntity $shippingMethod): void
+    public function setShippingMethod(?ShippingMethodEntity $shippingMethod): void
     {
         $this->shippingMethod = $shippingMethod;
     }
@@ -470,7 +470,7 @@ class SalesChannelEntity extends Entity
         return $this->country;
     }
 
-    public function setCountry(CountryEntity $country): void
+    public function setCountry(?CountryEntity $country): void
     {
         $this->country = $country;
     }
@@ -480,7 +480,7 @@ class SalesChannelEntity extends Entity
         return $this->orders;
     }
 
-    public function setOrders(OrderCollection $orders): void
+    public function setOrders(?OrderCollection $orders): void
     {
         $this->orders = $orders;
     }
@@ -490,7 +490,7 @@ class SalesChannelEntity extends Entity
         return $this->customers;
     }
 
-    public function setCustomers(CustomerCollection $customers): void
+    public function setCustomers(?CustomerCollection $customers): void
     {
         $this->customers = $customers;
     }
@@ -510,7 +510,7 @@ class SalesChannelEntity extends Entity
         return $this->type;
     }
 
-    public function setType(SalesChannelTypeEntity $type): void
+    public function setType(?SalesChannelTypeEntity $type): void
     {
         $this->type = $type;
     }
@@ -520,7 +520,7 @@ class SalesChannelEntity extends Entity
         return $this->countries;
     }
 
-    public function setCountries(CountryCollection $countries): void
+    public function setCountries(?CountryCollection $countries): void
     {
         $this->countries = $countries;
     }
@@ -530,7 +530,7 @@ class SalesChannelEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(SalesChannelTranslationCollection $translations): void
+    public function setTranslations(?SalesChannelTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -540,7 +540,7 @@ class SalesChannelEntity extends Entity
         return $this->paymentMethods;
     }
 
-    public function setPaymentMethods(PaymentMethodCollection $paymentMethods): void
+    public function setPaymentMethods(?PaymentMethodCollection $paymentMethods): void
     {
         $this->paymentMethods = $paymentMethods;
     }
@@ -550,7 +550,7 @@ class SalesChannelEntity extends Entity
         return $this->shippingMethods;
     }
 
-    public function setShippingMethods(ShippingMethodCollection $shippingMethods): void
+    public function setShippingMethods(?ShippingMethodCollection $shippingMethods): void
     {
         $this->shippingMethods = $shippingMethods;
     }
@@ -560,7 +560,7 @@ class SalesChannelEntity extends Entity
         return $this->domains;
     }
 
-    public function setDomains(SalesChannelDomainCollection $domains): void
+    public function setDomains(?SalesChannelDomainCollection $domains): void
     {
         $this->domains = $domains;
     }
@@ -570,7 +570,7 @@ class SalesChannelEntity extends Entity
         return $this->systemConfigs;
     }
 
-    public function setSystemConfigs(SystemConfigCollection $systemConfigs): void
+    public function setSystemConfigs(?SystemConfigCollection $systemConfigs): void
     {
         $this->systemConfigs = $systemConfigs;
     }
@@ -590,7 +590,7 @@ class SalesChannelEntity extends Entity
         return $this->navigationCategory;
     }
 
-    public function setNavigationCategory(CategoryEntity $navigationCategory): void
+    public function setNavigationCategory(?CategoryEntity $navigationCategory): void
     {
         $this->navigationCategory = $navigationCategory;
     }
@@ -633,10 +633,10 @@ class SalesChannelEntity extends Entity
 
     public function getHomeEnabled(): bool
     {
-        return $this->homeEnabled;
+        return $this->homeEnabled ?? true;
     }
 
-    public function setHomeEnabled(bool $homeEnabled): void
+    public function setHomeEnabled(?bool $homeEnabled): void
     {
         $this->homeEnabled = $homeEnabled;
     }
@@ -686,7 +686,7 @@ class SalesChannelEntity extends Entity
         return $this->productVisibilities;
     }
 
-    public function setProductVisibilities(ProductVisibilityCollection $productVisibilities): void
+    public function setProductVisibilities(?ProductVisibilityCollection $productVisibilities): void
     {
         $this->productVisibilities = $productVisibilities;
     }
@@ -706,7 +706,7 @@ class SalesChannelEntity extends Entity
         return $this->customerGroup;
     }
 
-    public function setCustomerGroup(CustomerGroupEntity $customerGroup): void
+    public function setCustomerGroup(?CustomerGroupEntity $customerGroup): void
     {
         $this->customerGroup = $customerGroup;
     }
@@ -716,7 +716,7 @@ class SalesChannelEntity extends Entity
         return $this->newsletterRecipients;
     }
 
-    public function setNewsletterRecipients(NewsletterRecipientCollection $newsletterRecipients): void
+    public function setNewsletterRecipients(?NewsletterRecipientCollection $newsletterRecipients): void
     {
         $this->newsletterRecipients = $newsletterRecipients;
     }
@@ -726,7 +726,7 @@ class SalesChannelEntity extends Entity
         return $this->promotionSalesChannels;
     }
 
-    public function setPromotionSalesChannels(PromotionSalesChannelCollection $promotionSalesChannels): void
+    public function setPromotionSalesChannels(?PromotionSalesChannelCollection $promotionSalesChannels): void
     {
         $this->promotionSalesChannels = $promotionSalesChannels;
     }
@@ -736,7 +736,7 @@ class SalesChannelEntity extends Entity
         return $this->numberRangeSalesChannels;
     }
 
-    public function setNumberRangeSalesChannels(NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
+    public function setNumberRangeSalesChannels(?NumberRangeSalesChannelCollection $numberRangeSalesChannels): void
     {
         $this->numberRangeSalesChannels = $numberRangeSalesChannels;
     }
@@ -746,7 +746,7 @@ class SalesChannelEntity extends Entity
         return $this->footerCategoryId;
     }
 
-    public function setFooterCategoryId(string $footerCategoryId): void
+    public function setFooterCategoryId(?string $footerCategoryId): void
     {
         $this->footerCategoryId = $footerCategoryId;
     }
@@ -756,7 +756,7 @@ class SalesChannelEntity extends Entity
         return $this->serviceCategoryId;
     }
 
-    public function setServiceCategoryId(string $serviceCategoryId): void
+    public function setServiceCategoryId(?string $serviceCategoryId): void
     {
         $this->serviceCategoryId = $serviceCategoryId;
     }
@@ -766,7 +766,7 @@ class SalesChannelEntity extends Entity
         return $this->footerCategory;
     }
 
-    public function setFooterCategory(CategoryEntity $footerCategory): void
+    public function setFooterCategory(?CategoryEntity $footerCategory): void
     {
         $this->footerCategory = $footerCategory;
     }
@@ -776,17 +776,17 @@ class SalesChannelEntity extends Entity
         return $this->serviceCategory;
     }
 
-    public function setServiceCategory(CategoryEntity $serviceCategory): void
+    public function setServiceCategory(?CategoryEntity $serviceCategory): void
     {
         $this->serviceCategory = $serviceCategory;
     }
 
-    public function getDocumentBaseConfigSalesChannels(): ?DocumentBaseConfigDefinition
+    public function getDocumentBaseConfigSalesChannels(): ?DocumentBaseConfigSalesChannelCollection
     {
         return $this->documentBaseConfigSalesChannels;
     }
 
-    public function setDocumentBaseConfigSalesChannels(DocumentBaseConfigDefinition $documentBaseConfigSalesChannels): void
+    public function setDocumentBaseConfigSalesChannels(?DocumentBaseConfigSalesChannelCollection $documentBaseConfigSalesChannels): void
     {
         $this->documentBaseConfigSalesChannels = $documentBaseConfigSalesChannels;
     }
@@ -796,7 +796,7 @@ class SalesChannelEntity extends Entity
         return $this->productReviews;
     }
 
-    public function setProductReviews(ProductReviewCollection $productReviews): void
+    public function setProductReviews(?ProductReviewCollection $productReviews): void
     {
         $this->productReviews = $productReviews;
     }
@@ -806,7 +806,7 @@ class SalesChannelEntity extends Entity
         return $this->seoUrls;
     }
 
-    public function setSeoUrls(SeoUrlCollection $seoUrls): void
+    public function setSeoUrls(?SeoUrlCollection $seoUrls): void
     {
         $this->seoUrls = $seoUrls;
     }
@@ -816,7 +816,7 @@ class SalesChannelEntity extends Entity
         return $this->seoUrlTemplates;
     }
 
-    public function setSeoUrlTemplates(SeoUrlTemplateCollection $seoUrlTemplates): void
+    public function setSeoUrlTemplates(?SeoUrlTemplateCollection $seoUrlTemplates): void
     {
         $this->seoUrlTemplates = $seoUrlTemplates;
     }
@@ -826,7 +826,7 @@ class SalesChannelEntity extends Entity
         return $this->mainCategories;
     }
 
-    public function setMainCategories(MainCategoryCollection $mainCategories): void
+    public function setMainCategories(?MainCategoryCollection $mainCategories): void
     {
         $this->mainCategories = $mainCategories;
     }
@@ -840,9 +840,9 @@ class SalesChannelEntity extends Entity
     }
 
     /**
-     * @param list<string> $paymentMethodIds
+     * @param list<string>|null $paymentMethodIds
      */
-    public function setPaymentMethodIds(array $paymentMethodIds): void
+    public function setPaymentMethodIds(?array $paymentMethodIds): void
     {
         $this->paymentMethodIds = $paymentMethodIds;
     }
@@ -852,7 +852,7 @@ class SalesChannelEntity extends Entity
         return $this->productExports;
     }
 
-    public function setProductExports(ProductExportCollection $productExports): void
+    public function setProductExports(?ProductExportCollection $productExports): void
     {
         $this->productExports = $productExports;
     }
@@ -862,7 +862,7 @@ class SalesChannelEntity extends Entity
         return $this->salesChannelFiles;
     }
 
-    public function setSalesChannelFiles(SalesChannelFileCollection $salesChannelFiles): void
+    public function setSalesChannelFiles(?SalesChannelFileCollection $salesChannelFiles): void
     {
         $this->salesChannelFiles = $salesChannelFiles;
     }
@@ -879,10 +879,10 @@ class SalesChannelEntity extends Entity
 
     public function isHreflangActive(): bool
     {
-        return $this->hreflangActive;
+        return $this->hreflangActive ?? false;
     }
 
-    public function setHreflangActive(bool $hreflangActive): void
+    public function setHreflangActive(?bool $hreflangActive): void
     {
         $this->hreflangActive = $hreflangActive;
     }
@@ -942,7 +942,7 @@ class SalesChannelEntity extends Entity
         return $this->customerGroupsRegistrations;
     }
 
-    public function setCustomerGroupsRegistrations(CustomerGroupCollection $customerGroupsRegistrations): void
+    public function setCustomerGroupsRegistrations(?CustomerGroupCollection $customerGroupsRegistrations): void
     {
         $this->customerGroupsRegistrations = $customerGroupsRegistrations;
     }
@@ -952,7 +952,7 @@ class SalesChannelEntity extends Entity
         return $this->boundCustomers;
     }
 
-    public function setBoundCustomers(CustomerCollection $boundCustomers): void
+    public function setBoundCustomers(?CustomerCollection $boundCustomers): void
     {
         $this->boundCustomers = $boundCustomers;
     }
@@ -962,7 +962,7 @@ class SalesChannelEntity extends Entity
         return $this->wishlists;
     }
 
-    public function setWishlists(CustomerWishlistCollection $wishlists): void
+    public function setWishlists(?CustomerWishlistCollection $wishlists): void
     {
         $this->wishlists = $wishlists;
     }
@@ -972,7 +972,7 @@ class SalesChannelEntity extends Entity
         return $this->landingPages;
     }
 
-    public function setLandingPages(LandingPageCollection $landingPages): void
+    public function setLandingPages(?LandingPageCollection $landingPages): void
     {
         $this->landingPages = $landingPages;
     }
@@ -1017,12 +1017,12 @@ class SalesChannelEntity extends Entity
         $this->serviceCategoryVersionId = $serviceCategoryVersionId;
     }
 
-    public function getMeasurementUnits(): MeasurementUnits
+    public function getMeasurementUnits(): ?MeasurementUnits
     {
         return $this->measurementUnits;
     }
 
-    public function setMeasurementUnits(MeasurementUnits $measurementUnits): void
+    public function setMeasurementUnits(?MeasurementUnits $measurementUnits): void
     {
         $this->measurementUnits = $measurementUnits;
     }

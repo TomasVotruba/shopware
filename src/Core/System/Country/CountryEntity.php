@@ -28,27 +28,27 @@ class CountryEntity extends Entity
 
     protected ?string $iso = null;
 
-    protected int $position;
+    protected int $position = 1;
 
-    protected bool $active;
+    protected bool $active = true;
 
-    protected bool $shippingAvailable;
+    protected bool $shippingAvailable = true;
 
     protected ?string $iso3 = null;
 
-    protected bool $displayStateInRegistration;
+    protected bool $displayStateInRegistration = false;
 
-    protected bool $forceStateInRegistration;
+    protected bool $forceStateInRegistration = false;
 
-    protected bool $checkVatIdPattern;
+    protected bool $checkVatIdPattern = false;
 
     protected ?string $vatIdPattern = null;
 
-    protected ?bool $vatIdRequired = null;
+    protected bool $vatIdRequired = false;
 
-    protected TaxFreeConfig $customerTax;
+    protected ?TaxFreeConfig $customerTax = null;
 
-    protected TaxFreeConfig $companyTax;
+    protected ?TaxFreeConfig $companyTax = null;
 
     protected ?CountryStateCollection $states = null;
 
@@ -66,22 +66,22 @@ class CountryEntity extends Entity
 
     protected ?CurrencyCountryRoundingCollection $currencyCountryRoundings = null;
 
-    protected bool $postalCodeRequired;
+    protected bool $postalCodeRequired = false;
 
-    protected bool $isEu;
+    protected bool $isEu = false;
 
-    protected bool $checkPostalCodePattern;
+    protected bool $checkPostalCodePattern = false;
 
-    protected bool $checkAdvancedPostalCodePattern;
+    protected bool $checkAdvancedPostalCodePattern = false;
 
     protected ?string $advancedPostalCodePattern = null;
 
     protected ?string $defaultPostalCodePattern = null;
 
     /**
-     * @var list<list<string>>
+     * @var list<list<string>>|null
      */
-    protected array $addressFormat;
+    protected ?array $addressFormat = null;
 
     public function getName(): ?string
     {
@@ -188,7 +188,7 @@ class CountryEntity extends Entity
         return $this->states;
     }
 
-    public function setStates(CountryStateCollection $states): void
+    public function setStates(?CountryStateCollection $states): void
     {
         $this->states = $states;
     }
@@ -198,7 +198,7 @@ class CountryEntity extends Entity
         return $this->translations;
     }
 
-    public function setTranslations(CountryTranslationCollection $translations): void
+    public function setTranslations(?CountryTranslationCollection $translations): void
     {
         $this->translations = $translations;
     }
@@ -208,7 +208,7 @@ class CountryEntity extends Entity
         return $this->orderAddresses;
     }
 
-    public function setOrderAddresses(OrderAddressCollection $orderAddresses): void
+    public function setOrderAddresses(?OrderAddressCollection $orderAddresses): void
     {
         $this->orderAddresses = $orderAddresses;
     }
@@ -218,7 +218,7 @@ class CountryEntity extends Entity
         return $this->customerAddresses;
     }
 
-    public function setCustomerAddresses(CustomerAddressCollection $customerAddresses): void
+    public function setCustomerAddresses(?CustomerAddressCollection $customerAddresses): void
     {
         $this->customerAddresses = $customerAddresses;
     }
@@ -228,7 +228,7 @@ class CountryEntity extends Entity
         return $this->salesChannelDefaultAssignments;
     }
 
-    public function setSalesChannelDefaultAssignments(SalesChannelCollection $salesChannelDefaultAssignments): void
+    public function setSalesChannelDefaultAssignments(?SalesChannelCollection $salesChannelDefaultAssignments): void
     {
         $this->salesChannelDefaultAssignments = $salesChannelDefaultAssignments;
     }
@@ -238,7 +238,7 @@ class CountryEntity extends Entity
         return $this->salesChannels;
     }
 
-    public function setSalesChannels(SalesChannelCollection $salesChannels): void
+    public function setSalesChannels(?SalesChannelCollection $salesChannels): void
     {
         $this->salesChannels = $salesChannels;
     }
@@ -248,7 +248,7 @@ class CountryEntity extends Entity
         return $this->taxRules;
     }
 
-    public function setTaxRules(TaxRuleCollection $taxRules): void
+    public function setTaxRules(?TaxRuleCollection $taxRules): void
     {
         $this->taxRules = $taxRules;
     }
@@ -258,14 +258,14 @@ class CountryEntity extends Entity
         return $this->currencyCountryRoundings;
     }
 
-    public function setCurrencyCountryRoundings(CurrencyCountryRoundingCollection $currencyCountryRoundings): void
+    public function setCurrencyCountryRoundings(?CurrencyCountryRoundingCollection $currencyCountryRoundings): void
     {
         $this->currencyCountryRoundings = $currencyCountryRoundings;
     }
 
     public function getVatIdRequired(): bool
     {
-        return (bool) $this->vatIdRequired;
+        return $this->vatIdRequired;
     }
 
     public function setVatIdRequired(bool $vatIdRequired): void
@@ -275,20 +275,20 @@ class CountryEntity extends Entity
 
     public function getCustomerTax(): TaxFreeConfig
     {
-        return $this->customerTax;
+        return $this->customerTax ?? new TaxFreeConfig();
     }
 
-    public function setCustomerTax(TaxFreeConfig $customerTax): void
+    public function setCustomerTax(?TaxFreeConfig $customerTax): void
     {
         $this->customerTax = $customerTax;
     }
 
     public function getCompanyTax(): TaxFreeConfig
     {
-        return $this->companyTax;
+        return $this->companyTax ?? new TaxFreeConfig();
     }
 
-    public function setCompanyTax(TaxFreeConfig $companyTax): void
+    public function setCompanyTax(?TaxFreeConfig $companyTax): void
     {
         $this->companyTax = $companyTax;
     }
@@ -334,17 +334,17 @@ class CountryEntity extends Entity
     }
 
     /**
-     * @return list<list<string>>
+     * @return list<list<string>>|null
      */
-    public function getAddressFormat(): array
+    public function getAddressFormat(): ?array
     {
         return $this->addressFormat;
     }
 
     /**
-     * @param list<list<string>> $addressFormat
+     * @param list<list<string>>|null $addressFormat
      */
-    public function setAddressFormat(array $addressFormat): void
+    public function setAddressFormat(?array $addressFormat): void
     {
         $this->addressFormat = $addressFormat;
     }

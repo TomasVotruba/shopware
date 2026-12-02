@@ -24,7 +24,7 @@ class SalesChannelTranslationEntity extends TranslationEntity
      */
     protected ?array $homeSlotConfig = null;
 
-    protected bool $homeEnabled;
+    protected bool $homeEnabled = true;
 
     protected ?string $homeName = null;
 
@@ -72,7 +72,7 @@ class SalesChannelTranslationEntity extends TranslationEntity
         $this->homeSlotConfig = $homeSlotConfig;
     }
 
-    public function getHomeEnabled(): ?bool
+    public function getHomeEnabled(): bool
     {
         return $this->homeEnabled;
     }
@@ -127,7 +127,7 @@ class SalesChannelTranslationEntity extends TranslationEntity
         return $this->salesChannel;
     }
 
-    public function setSalesChannel(SalesChannelEntity $salesChannel): void
+    public function setSalesChannel(?SalesChannelEntity $salesChannel): void
     {
         $this->salesChannel = $salesChannel;
     }
