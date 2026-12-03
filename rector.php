@@ -9,6 +9,10 @@ use Rector\CodeQuality\Rector\Ternary\TernaryEmptyArrayArrayDimFetchToCoalesceRe
 use Rector\CodingStyle\Rector\FuncCall\CountArrayToEmptyArrayComparisonRector;
 use Rector\Config\RectorConfig;
 use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
+use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
+use Rector\Php70\Rector\Ternary\TernaryToNullCoalescingRector;
+use Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector;
+use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Strict\Rector\Empty_\DisallowedEmptyRuleFixerRector;
 
 return RectorConfig::configure()
@@ -24,12 +28,21 @@ return RectorConfig::configure()
     ->withFileExtensions(['php'])
     // bigger chunks keep the workers busy with actual analysis instead of per-chunk overhead
     ->withParallel(jobSize: 128)
+    ->withPhpSets(php80: true)
     ->withSkip([
         __DIR__ . '/src/Core/Framework/Script/ServiceStubs.php',
 
         '**/vendor/*',
         '**/node_modules/*',
         '**/Resources/*',
+
+        // turns class alias strings kept for backwards compatibility into class constants
+        StringClassNameToClassConstantRector::class,
+        // renames constructor parameters to the property name
+        ClassPropertyAssignToConstructorPromotionRector::class,
+        // changes uninitialized properties to null
+        RestoreDefaultNullToNullableTypePropertyRector::class,
+        TernaryToNullCoalescingRector::class,
 
         // BC test deliberately covering the deprecated delegations until their removal
         EntitySearchResultGetEntitiesRector::class => [
