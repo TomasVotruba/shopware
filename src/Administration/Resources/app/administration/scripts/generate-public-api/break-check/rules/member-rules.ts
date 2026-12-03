@@ -20,6 +20,7 @@ import {
     memberId,
     namePath,
     parameterId,
+    PLURAL_COUNT_PLACEHOLDERS,
     positionKind,
     propType,
 } from '../../model/members';
@@ -165,7 +166,6 @@ function label(kind: MemberKind): string {
     return MEMBER_KINDS[kind].label;
 }
 
-/** What a finding about a removed member says, besides what a plugin notices of it, and what announces it. */
 /** A member that is gone, and the new member that probably replaces it. */
 interface Removed {
     kind: MemberKind;
@@ -173,6 +173,7 @@ interface Removed {
     rename: string | undefined;
 }
 
+/** What a finding about a removed member says, besides what a plugin notices of it, and what announces it. */
 interface RemovalPolicy {
     markers: (member: Pick<Member, 'kind' | 'name'>, facts: UnitFacts) => Marker[];
     /** How the finding says that the member is gone. */
@@ -1178,12 +1179,6 @@ const routeComponentChanged = keptMemberRule('route', {
     }),
 });
 
-/** vue-i18n fills `{count}` and `{n}` of a text with plural forms from the count that `$tc` gets. */
-const COUNT_PLACEHOLDERS = [
-    'count',
-    'n',
-];
-
 /** How a text names the placeholders, and how it refers back to them. */
 function placeholderWords(placeholders: string[]): { list: string; them: string } {
     const written = placeholders.map((placeholder) => `{${placeholder}}`).join(', ');
@@ -1193,12 +1188,20 @@ function placeholderWords(placeholders: string[]): { list: string; them: string 
         : { list: `the placeholders ${written}`, them: 'them' };
 }
 
-/** A placeholder of the text at the head that callers have to pass a value for, which they did not before. */
+/** Callers of a key cannot follow a change to what they pass or get, so the text moves to a new key. */
+function newKeyFix(name: string, flags: FlagContext): string {
+    return `pattern "Rename". Keep ${name} as it was, add the new text under a new key, and add ${IN_SNIPPET_FOLDER.marker({ kind: 'snippet', name, rename: '<new key>' }, flags)} to ${MARKER_FILE}.`;
+}
+
+/**
+ * A placeholder of the text at the head that callers have to pass a value for, which they did not before. Callers
+ * pass a plural count already when the text had plural forms, which fills `{count}` and `{n}`.
+ */
 const snippetParamAdded = keptMemberRule('snippet', {
     id: 'snippet_param_added',
     group: 'Break',
     change: (was, now) => {
-        const known = new Set([...was.placeholders, ...(now.forms > 1 ? COUNT_PLACEHOLDERS : [])]);
+        const known = new Set([...was.placeholders, ...(was.forms > 1 ? PLURAL_COUNT_PLACEHOLDERS : [])]);
         const added = now.placeholders.filter((placeholder) => !known.has(placeholder));
 
         return added.length === 0 ? null : { added };
@@ -1209,9 +1212,23 @@ const snippetParamAdded = keptMemberRule('snippet', {
         return {
             headline: `The snippet key ${name} has ${list} now`,
             explanation: `The English text of ${name} now has ${list}, so plugin code that translates ${name} passes no value for ${them} and shows the text with a gap.`,
-            fix: `pattern "Rename". Keep ${name} as it was, add the new text under a new key, and add ${IN_SNIPPET_FOLDER.marker({ kind: 'snippet', name, rename: '<new key>' }, flags)} to ${MARKER_FILE}.`,
+            fix: newKeyFix(name, flags),
         };
     },
+});
+
+/** `$t` shows the key of a list instead of a text, and `$tm` returns a text instead of a list. */
+const snippetListChanged = keptMemberRule('snippet', {
+    id: 'snippet_list_changed',
+    group: 'Break',
+    change: (was, now) => (was.list === now.list ? null : { list: now.list }),
+    texts: ({ name, list }, { flags }) => ({
+        headline: `The snippet key ${name} is ${list ? 'a list of texts' : 'a single text'} now`,
+        explanation: list
+            ? `The English text of ${name} is a list of texts now, so plugin code that translates ${name} with $t shows the key instead of a text.`
+            : `The English list of ${name} is a single text now, so plugin code that reads ${name} with $tm gets a text instead of a list.`,
+        fix: newKeyFix(name, flags),
+    }),
 });
 
 /** Callers pass a value that the text ignores, which only matters to plugin texts that override the key. */
@@ -1237,13 +1254,21 @@ function formsChangeText(from: number, to: number): string {
     return `${to === 1 ? 'no plural forms' : `${to} plural forms`} instead of ${from === 1 ? 'none' : from}`;
 }
 
-/** vue-i18n picks the form by the count whatever their number is, so callers are not affected. */
+/**
+ * vue-i18n picks a form by the plural count whatever their number is. Callers of a text that had no plural forms
+ * pass no count, so they get its first form.
+ */
 const snippetPluralFormsChanged = keptMemberRule('snippet', {
     id: 'snippet_plural_forms_changed',
     group: 'Info',
     change: (was, now) => (was.forms === now.forms ? null : { from: was.forms, to: now.forms }),
     texts: ({ name, from, to }) => ({
-        explanation: `The English text of ${name} now has ${formsChangeText(from, to)}, so a count can select another form than before, and plugin texts that override ${name} no longer have the same forms.`,
+        explanation:
+            `The English text of ${name} now has ${formsChangeText(from, to)}, ` +
+            (from === 1
+                ? `so plugin code that translates ${name} without a plural count shows its first form`
+                : 'so a count can select another form than before') +
+            `, and plugin texts that override ${name} no longer have the same forms.`,
     }),
 });
 
@@ -1317,6 +1342,7 @@ export const MEMBER_RULES: readonly Rule[] = [
     routePathChanged,
     routeComponentChanged,
     snippetParamAdded,
+    snippetListChanged,
     snippetParamMissing,
     snippetPluralFormsChanged,
     markerAdded('deprecation_added', 'deprecated', 'its removal'),
