@@ -159,7 +159,7 @@ class Migration1728040169AddPrimaryOrderDeliveryTest extends TestCase
 
         try {
             $connection->executeStatement($sql);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
         }
     }
 }

@@ -399,7 +399,7 @@ class UpdateCommandStub extends UpdateCommand
 {
     public function __construct(array $payload, array $primaryKey, ?EntityDefinition $definition = null)
     {
-        $definition = $definition ?? new CountryDefinition();
+        $definition ??= new CountryDefinition();
 
         parent::__construct(
             definition: $definition,

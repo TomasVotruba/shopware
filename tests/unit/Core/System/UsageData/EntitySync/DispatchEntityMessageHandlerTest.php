@@ -116,9 +116,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
         $usageDataAllowListService->method('isEntityAllowed')
             ->willReturn(true);
         $usageDataAllowListService->method('getFieldsToSelectFromDefinition')
-            ->willReturnCallback(static function (EntityDefinition $definition) {
-                return new FieldCollection($definition->getFields());
-            });
+            ->willReturnCallback(static fn (EntityDefinition $definition) => new FieldCollection($definition->getFields()));
 
         $shopIdProvider = static::createStub(ShopIdProvider::class);
         $shopIdProvider->method('getShopId')->willReturn('current-shop-id');
@@ -170,9 +168,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
         $usageDataAllowListService->method('isEntityAllowed')
             ->willReturn(true);
         $usageDataAllowListService->method('getFieldsToSelectFromDefinition')
-            ->willReturnCallback(static function (EntityDefinition $definition) {
-                return new FieldCollection($definition->getFields());
-            });
+            ->willReturnCallback(static fn (EntityDefinition $definition) => new FieldCollection($definition->getFields()));
 
         $shopIdProvider = static::createStub(ShopIdProvider::class);
         $shopIdProvider->method('getShopId')->willReturn('current-shop-id');
@@ -255,9 +251,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
         $usageDataAllowListService->method('isEntityAllowed')
             ->willReturn(true);
         $usageDataAllowListService->method('getFieldsToSelectFromDefinition')
-            ->willReturnCallback(static function (EntityDefinition $definition) {
-                return new FieldCollection($definition->getFields());
-            });
+            ->willReturnCallback(static fn (EntityDefinition $definition) => new FieldCollection($definition->getFields()));
 
         $shopIdProvider = static::createStub(ShopIdProvider::class);
         $shopIdProvider->method('getShopId')->willReturn('current-shop-id');
@@ -365,9 +359,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
                 $fields = $definition->getFields()->getElements();
 
                 // filter out all VersionFields
-                $fields = array_filter($fields, static function (Field $field) {
-                    return !$field instanceof VersionField;
-                });
+                $fields = array_filter($fields, static fn (Field $field) => !$field instanceof VersionField);
 
                 return new FieldCollection($fields);
             });
@@ -440,9 +432,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
         $usageDataAllowListService->method('isEntityAllowed')
             ->willReturn(true);
         $usageDataAllowListService->method('getFieldsToSelectFromDefinition')
-            ->willReturnCallback(static function (EntityDefinition $definition) {
-                return new FieldCollection($definition->getFields());
-            });
+            ->willReturnCallback(static fn (EntityDefinition $definition) => new FieldCollection($definition->getFields()));
 
         $shopIdProvider = static::createStub(ShopIdProvider::class);
         $shopIdProvider->method('getShopId')->willReturn('current-shop-id');
@@ -538,9 +528,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
         $manyToManyAssociationService = $this->createMock(ManyToManyAssociationService::class);
         $manyToManyAssociationService->expects($this->once())
             ->method('getMappingIdsForAssociationFields')
-            ->with(static::callback(static function (array $associationFields) {
-                return $associationFields[0] === 'missing';
-            }))
+            ->with(static::callback(static fn (array $associationFields) => $associationFields[0] === 'missing'))
             ->willReturn(['associationName' => ['primaryKeyValue' => 'associationValue']]);
 
         $createdAndUpdatedAt = new \DateTimeImmutable('2023-07-31');
@@ -593,9 +581,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
         $usageDataAllowListService->method('isEntityAllowed')
             ->willReturn(true);
         $usageDataAllowListService->method('getFieldsToSelectFromDefinition')
-            ->willReturnCallback(static function (EntityDefinition $definition) {
-                return new FieldCollection($definition->getFields());
-            });
+            ->willReturnCallback(static fn (EntityDefinition $definition) => new FieldCollection($definition->getFields()));
 
         $shopIdProvider = static::createStub(ShopIdProvider::class);
         $shopIdProvider->method('getShopId')->willReturn('current-shop-id');
@@ -699,9 +685,7 @@ class DispatchEntityMessageHandlerTest extends TestCase
                 $fields = $definition->getFields()->getElements();
 
                 // filter out all VersionFields
-                $fields = array_filter($fields, static function (Field $field) {
-                    return !$field instanceof VersionField;
-                });
+                $fields = array_filter($fields, static fn (Field $field) => !$field instanceof VersionField);
 
                 return new FieldCollection($fields);
             });

@@ -66,9 +66,7 @@ class PermissionsServiceTest extends TestCase
         static::assertSame($revision, $storedDate->format('Y-m-d'));
 
         $calledListeners = $this->eventDispatcher->getCalledListeners();
-        $permissionsGrantedEvents = array_filter($calledListeners, function ($listener) {
-            return $listener['event'] === PermissionsGrantedEvent::class;
-        });
+        $permissionsGrantedEvents = array_filter($calledListeners, fn ($listener) => $listener['event'] === PermissionsGrantedEvent::class);
 
         static::assertNotCount(0, $permissionsGrantedEvents, 'PermissionsGrantedEvent should have been dispatched');
 
@@ -97,9 +95,7 @@ class PermissionsServiceTest extends TestCase
         static::assertSame('', $storedRevision);
 
         $calledListeners = $this->eventDispatcher->getCalledListeners();
-        $permissionsRevokedEvents = array_filter($calledListeners, static function ($listener) {
-            return $listener['event'] === PermissionsRevokedEvent::class;
-        });
+        $permissionsRevokedEvents = array_filter($calledListeners, static fn ($listener) => $listener['event'] === PermissionsRevokedEvent::class);
 
         static::assertNotCount(0, $permissionsRevokedEvents, 'PermissionsRevokedEvent should have been dispatched');
 

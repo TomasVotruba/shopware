@@ -151,9 +151,7 @@ class EntitySearchToolTest extends TestCase
         $criteriaBuilder->expects($this->once())
             ->method('fromArray')
             ->with(
-                static::callback(function (array $payload): bool {
-                    return $payload['limit'] === 5 && $payload['page'] === 2 && $payload['term'] === 'shirt';
-                }),
+                static::callback(fn (array $payload): bool => $payload['limit'] === 5 && $payload['page'] === 2 && $payload['term'] === 'shirt'),
                 static::anything(),
                 static::anything(),
                 static::anything(),
@@ -195,9 +193,7 @@ class EntitySearchToolTest extends TestCase
         $criteriaBuilder->expects($this->once())
             ->method('fromArray')
             ->with(
-                static::callback(function (array $payload): bool {
-                    return isset($payload['limit']) && $payload['limit'] === 25;
-                }),
+                static::callback(fn (array $payload): bool => isset($payload['limit']) && $payload['limit'] === 25),
                 static::anything(),
                 static::anything(),
                 static::anything(),
@@ -237,9 +233,7 @@ class EntitySearchToolTest extends TestCase
         $criteriaBuilder->expects($this->once())
             ->method('fromArray')
             ->with(
-                static::callback(function (array $payload): bool {
-                    return $payload['limit'] === 50;
-                }),
+                static::callback(fn (array $payload): bool => $payload['limit'] === 50),
                 static::anything(),
                 static::anything(),
                 static::anything(),

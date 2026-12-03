@@ -149,16 +149,14 @@ class ScriptLoader implements EventSubscriberInterface, ResetInterface
             if (!isset($appIncludes[$scriptByAppId])) {
                 $includes = array_filter($scripts, static fn (array $include): bool => $include['hook'] === 'include' && $include['app_id'] === $scriptByAppId);
 
-                $appIncludes[$scriptByAppId] = array_map(function (array $include): Script {
-                    return new Script(
-                        $include['scriptName'],
-                        $include['script'],
-                        new \DateTimeImmutable($include['lastModified']),
-                        $this->getAppInfo($include),
-                        [],
-                        (bool) $include['active'],
-                    );
-                }, $includes);
+                $appIncludes[$scriptByAppId] = array_map(fn (array $include): Script => new Script(
+                    $include['scriptName'],
+                    $include['script'],
+                    new \DateTimeImmutable($include['lastModified']),
+                    $this->getAppInfo($include),
+                    [],
+                    (bool) $include['active'],
+                ), $includes);
             }
 
             $includes = $appIncludes[$scriptByAppId];

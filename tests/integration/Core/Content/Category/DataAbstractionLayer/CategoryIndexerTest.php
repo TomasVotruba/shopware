@@ -85,9 +85,7 @@ class CategoryIndexerTest extends TestCase
         static::assertInstanceOf(TraceableMessageBus::class, $this->messageBus);
         $messages = $this->messageBus->getDispatchedMessages();
 
-        $messagesDispatchedInCategoryIndexer = array_filter($messages, static function ($message) {
-            return $message['caller']['name'] === 'CategoryIndexer.php';
-        });
+        $messagesDispatchedInCategoryIndexer = array_filter($messages, static fn ($message) => $message['caller']['name'] === 'CategoryIndexer.php');
 
         // Round down because one chunk is returned by the method and not sent in the CategoryIndexer directly
         $expectedAmountOfMessages = (int) floor(self::AMOUNT_OF_UUIDS_NEEDED_TO_TRIGGER_MESSAGE_SIZE_RESTRICTION / self::UPDATE_IDS_CHUNK_SIZE_OF_INDEXER);
@@ -113,9 +111,7 @@ class CategoryIndexerTest extends TestCase
         static::assertInstanceOf(TraceableMessageBus::class, $this->messageBus);
         $messages = $this->messageBus->getDispatchedMessages();
 
-        $messagesDispatchedInCategoryIndexer = array_filter($messages, static function ($message) {
-            return $message['caller']['name'] === 'CategoryIndexer.php';
-        });
+        $messagesDispatchedInCategoryIndexer = array_filter($messages, static fn ($message) => $message['caller']['name'] === 'CategoryIndexer.php');
 
         static::assertCount($expectedCountOfMessagesDispatchedInCategoryIndexer, $messagesDispatchedInCategoryIndexer);
     }

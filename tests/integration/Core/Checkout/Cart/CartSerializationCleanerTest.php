@@ -62,7 +62,7 @@ class CartSerializationCleanerTest extends TestCase
         }
 
         $delivery = $cart->getDeliveries()->first();
-        $deliveryItems = $delivery !== null ? $delivery->getPositions()->getLineItems()->getFlat() : [];
+        $deliveryItems = $delivery?->getPositions()->getLineItems()->getFlat() ?? [];
 
         foreach ($deliveryItems as $item) {
             static::assertArrayHasKey($item->getId(), $payloads);

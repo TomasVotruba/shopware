@@ -58,9 +58,7 @@ class CartOrderEventSubscriberTest extends TestCase
         $contextSwitchRoute->expects($this->once())
             ->method('switchContext')
             ->with(
-                static::callback(static function (RequestDataBag $dataBag) use ($expectedDataBag) {
-                    return $dataBag->all() === $expectedDataBag->all();
-                }),
+                static::callback(static fn (RequestDataBag $dataBag) => $dataBag->all() === $expectedDataBag->all()),
                 static::equalTo($salesChannelContext)
             );
 
@@ -82,9 +80,7 @@ class CartOrderEventSubscriberTest extends TestCase
         $contextSwitchRoute->expects($this->once())
             ->method('switchContext')
             ->with(
-                static::callback(static function (RequestDataBag $dataBag) use ($expectedDataBag) {
-                    return $dataBag->all() === $expectedDataBag->all();
-                }),
+                static::callback(static fn (RequestDataBag $dataBag) => $dataBag->all() === $expectedDataBag->all()),
                 static::equalTo($salesChannelContext)
             );
 

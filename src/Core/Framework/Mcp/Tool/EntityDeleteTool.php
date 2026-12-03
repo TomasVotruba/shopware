@@ -75,9 +75,7 @@ class EntityDeleteTool extends McpToolResponse
         $repository = $this->registry->getRepository($entity);
 
         if ($dryRun) {
-            return $this->executeWithDryRunResult($this->connection, $context, function () use ($repository, $deletePayload, $context) {
-                return $this->result($repository->delete($deletePayload, $context), \count($deletePayload), true);
-            });
+            return $this->executeWithDryRunResult($this->connection, $context, fn () => $this->result($repository->delete($deletePayload, $context), \count($deletePayload), true));
         }
 
         return $this->result($repository->delete($deletePayload, $context), \count($deletePayload), false);

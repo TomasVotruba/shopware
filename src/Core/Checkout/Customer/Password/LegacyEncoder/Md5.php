@@ -15,7 +15,7 @@ class Md5 implements LegacyEncoderInterface
 
     public function isPasswordValid(#[\SensitiveParameter] string $password, string $hash): bool
     {
-        if (mb_strpos($hash, ':') === false) {
+        if (!str_contains($hash, ':')) {
             return hash_equals($hash, Hasher::hash($password, 'md5'));
         }
         [$md5, $salt] = explode(':', $hash);

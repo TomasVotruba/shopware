@@ -46,7 +46,7 @@ final class ReviewFormEvent extends Event implements SalesChannelAware, MailAwar
         $this->reviewFormData = $reviewFormData->all();
 
         if ($product === null) {
-            Feature::triggerDeprecationOrThrow('v6.8.0.0', 'Not passing $product to ' . static::class . ' is deprecated and will be required in v6.8.0.');
+            Feature::triggerDeprecationOrThrow('v6.8.0.0', 'Not passing $product to ' . self::class . ' is deprecated and will be required in v6.8.0.');
         }
     }
 

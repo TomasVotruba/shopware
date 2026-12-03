@@ -57,9 +57,7 @@ trait AppSystemTestBehaviour
         $this->appSystemBehaviourAppsInstalledInThisTest = \array_values(\array_diff($after, $before));
 
         if ($fails !== []) {
-            $errors = \array_map(static function (array $fail): string {
-                return \sprintf('%s: %s', $fail['manifest']->getMetadata()->getName(), $fail['exception']->getMessage());
-            }, $fails);
+            $errors = \array_map(static fn (array $fail): string => \sprintf('%s: %s', $fail['manifest']->getMetadata()->getName(), $fail['exception']->getMessage()), $fails);
 
             static::fail('App synchronisation failed: ' . \print_r($errors, true));
         }

@@ -72,9 +72,7 @@ class MissingIntegrationTestInSplitSuite
                 $filePath = self::ROOT . '/' . current($filePath);
             }
 
-            $matches = array_filter($nodes, function ($item) use ($filePath) {
-                return str_contains($filePath, (string) $item);
-            });
+            $matches = array_filter($nodes, fn ($item) => str_contains($filePath, (string) $item));
             if ($matches === []) {
                 $missing[] = htmlentities('<' . $nodeType . '>' . $filePath . '</' . $nodeType . '>');
             }

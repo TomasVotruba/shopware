@@ -41,9 +41,7 @@ class SalesChannelMaintenanceEnableCommandTest extends TestCase
         $repository->expects($this->once())
             ->method('searchIds')
             ->with(
-                static::callback(static function (Criteria $criteria): bool {
-                    return $criteria->getIds() === ['sales-channel-id'];
-                }),
+                static::callback(static fn (Criteria $criteria): bool => $criteria->getIds() === ['sales-channel-id']),
                 static::isInstanceOf(Context::class),
             )
             ->willReturn(IdSearchResult::fromIds(['sales-channel-id'], new Criteria(), Context::createCLIContext()));
@@ -66,9 +64,7 @@ class SalesChannelMaintenanceEnableCommandTest extends TestCase
         $repository->expects($this->once())
             ->method('searchIds')
             ->with(
-                static::callback(static function (Criteria $criteria): bool {
-                    return $criteria->getIds() === [];
-                }),
+                static::callback(static fn (Criteria $criteria): bool => $criteria->getIds() === []),
                 static::isInstanceOf(Context::class),
             )
             ->willReturn(IdSearchResult::fromIds(['first-id', 'second-id'], new Criteria(), Context::createCLIContext()));

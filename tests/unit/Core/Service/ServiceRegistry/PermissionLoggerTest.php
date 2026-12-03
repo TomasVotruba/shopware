@@ -62,9 +62,7 @@ class PermissionLoggerTest extends TestCase
         $this->messageBus
             ->expects($this->once())
             ->method('dispatch')
-            ->with(static::callback(static function (LogPermissionToRegistryMessage $message) use ($consent) {
-                return $message->permissionsConsent === $consent && $message->consentState === ConsentState::GRANTED;
-            }))
+            ->with(static::callback(static fn (LogPermissionToRegistryMessage $message) => $message->permissionsConsent === $consent && $message->consentState === ConsentState::GRANTED))
             ->willReturn(new Envelope(new \stdClass()));
 
         $this->client->expects($this->never())->method('saveConsent');
@@ -100,14 +98,12 @@ class PermissionLoggerTest extends TestCase
         $this->client
             ->expects($this->once())
             ->method('saveConsent')
-            ->with(static::callback(static function (SaveConsentRequest $request) use ($consent, $shopId, $licenseHost) {
-                return $request->identifier === $consent->identifier
-                    && $request->consentingUserId === $consent->consentingUserId
-                    && $request->shopIdentifier === $shopId->id
-                    && $request->consentDate === $consent->grantedAt->format(\DateTime::ATOM)
-                    && $request->consentRevision === $consent->revision
-                    && $request->licenseHost === $licenseHost;
-            }));
+            ->with(static::callback(static fn (SaveConsentRequest $request) => $request->identifier === $consent->identifier
+                && $request->consentingUserId === $consent->consentingUserId
+                && $request->shopIdentifier === $shopId->id
+                && $request->consentDate === $consent->grantedAt->format(\DateTime::ATOM)
+                && $request->consentRevision === $consent->revision
+                && $request->licenseHost === $licenseHost));
 
         $this->messageBus->expects($this->never())->method('dispatch');
 
@@ -166,14 +162,12 @@ class PermissionLoggerTest extends TestCase
         $this->client
             ->expects($this->once())
             ->method('saveConsent')
-            ->with(static::callback(static function (SaveConsentRequest $request) use ($consent, $shopId) {
-                return $request->identifier === $consent->identifier
-                    && $request->consentingUserId === $consent->consentingUserId
-                    && $request->shopIdentifier === $shopId->id
-                    && $request->consentDate === $consent->grantedAt->format(\DateTime::ATOM)
-                    && $request->consentRevision === $consent->revision
-                    && $request->licenseHost === '';
-            }));
+            ->with(static::callback(static fn (SaveConsentRequest $request) => $request->identifier === $consent->identifier
+                && $request->consentingUserId === $consent->consentingUserId
+                && $request->shopIdentifier === $shopId->id
+                && $request->consentDate === $consent->grantedAt->format(\DateTime::ATOM)
+                && $request->consentRevision === $consent->revision
+                && $request->licenseHost === ''));
 
         $this->messageBus->expects($this->never())->method('dispatch');
 
@@ -192,9 +186,7 @@ class PermissionLoggerTest extends TestCase
         $this->messageBus
             ->expects($this->once())
             ->method('dispatch')
-            ->with(static::callback(static function (LogPermissionToRegistryMessage $message) use ($consent) {
-                return $message->permissionsConsent === $consent && $message->consentState === ConsentState::REVOKED;
-            }))
+            ->with(static::callback(static fn (LogPermissionToRegistryMessage $message) => $message->permissionsConsent === $consent && $message->consentState === ConsentState::REVOKED))
             ->willReturn(new Envelope(new \stdClass()));
 
         $this->client->expects($this->never())->method('saveConsent');

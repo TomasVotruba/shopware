@@ -94,7 +94,7 @@ final class DocumentMerger
             $renderedDocument = new RenderedDocument(name: $fileName);
 
             return $this->mergeWithFpdi($documents, $context, $renderedDocument);
-        } catch (FpdiException $e) {
+        } catch (FpdiException) {
             return $this->createDocumentsZip($documents, $context);
         }
     }
@@ -259,9 +259,7 @@ final class DocumentMerger
                 continue;
             }
 
-            $fileContent = $context->scope(Context::SYSTEM_SCOPE, function (Context $context) use ($documentMediaId) {
-                return $this->mediaService->loadFile($documentMediaId, $context);
-            });
+            $fileContent = $context->scope(Context::SYSTEM_SCOPE, fn (Context $context) => $this->mediaService->loadFile($documentMediaId, $context));
 
             $orderNumber = $document->getOrder()?->getOrderNumber() ?? $document->getOrderId();
             $documentNumber = $document->getDocumentNumber() ?? $document->getId();

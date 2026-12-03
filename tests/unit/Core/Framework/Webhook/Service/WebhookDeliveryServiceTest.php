@@ -373,13 +373,11 @@ class WebhookDeliveryServiceTest extends TestCase
         $this->logger->expects($this->once())->method('error')
             ->with(
                 'Webhook delivery result handling failed for event {eventId}',
-                static::callback(function (array $context) use ($msg1): bool {
-                    return $context['eventId'] === $msg1->getWebhookEventId()
-                        && $context['webhookId'] === $msg1->getWebhookId()
-                        && $context['partitionKey'] === $msg1->getPartitionKey()
-                        && $context['batchIndex'] === 0
-                        && $context['exception'] instanceof DBALException;
-                })
+                static::callback(fn (array $context): bool => $context['eventId'] === $msg1->getWebhookEventId()
+                    && $context['webhookId'] === $msg1->getWebhookId()
+                    && $context['partitionKey'] === $msg1->getPartitionKey()
+                    && $context['batchIndex'] === 0
+                    && $context['exception'] instanceof DBALException)
             );
 
         $this->webhookHealthService->expects($this->once())->method('resetErrorCount')
@@ -413,14 +411,12 @@ class WebhookDeliveryServiceTest extends TestCase
                 static::anything(),
                 static::anything(),
                 static::anything(),
-                static::callback(static function (array $headers) use ($msg): bool {
-                    return $headers[WebhookDeliveryService::HEADER_EVENT_ID] === $msg->getWebhookEventId()
-                        && $headers[WebhookDeliveryService::HEADER_SEQUENCE] === '42'
-                        && $headers[WebhookDeliveryService::HEADER_ATTEMPT] === '2'
-                        && $headers['X-Custom'] === 'value'
-                        && !isset($headers['x-shopware-event-id'])
-                        && !isset($headers['X-SHOPWARE-ATTEMPT']);
-                })
+                static::callback(static fn (array $headers): bool => $headers[WebhookDeliveryService::HEADER_EVENT_ID] === $msg->getWebhookEventId()
+                    && $headers[WebhookDeliveryService::HEADER_SEQUENCE] === '42'
+                    && $headers[WebhookDeliveryService::HEADER_ATTEMPT] === '2'
+                    && $headers['X-Custom'] === 'value'
+                    && !isset($headers['x-shopware-event-id'])
+                    && !isset($headers['X-SHOPWARE-ATTEMPT']))
             )
             ->willReturn($this->createWebhookRequest());
 
@@ -451,11 +447,9 @@ class WebhookDeliveryServiceTest extends TestCase
         $this->logger->expects($this->once())->method('error')
             ->with(
                 'Webhook delivery persistence failed for event {eventId}',
-                static::callback(function (array $context) use ($msg): bool {
-                    return $context['eventId'] === $msg->getWebhookEventId()
-                        && $context['webhookId'] === $msg->getWebhookId()
-                        && $context['exception'] instanceof DBALException;
-                })
+                static::callback(fn (array $context): bool => $context['eventId'] === $msg->getWebhookEventId()
+                    && $context['webhookId'] === $msg->getWebhookId()
+                    && $context['exception'] instanceof DBALException)
             );
 
         $service = $this->createService();

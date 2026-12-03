@@ -72,15 +72,11 @@ class DispatchEntitiesQueryBuilder
                 $condition = \sprintf('%s = :pk_%s', EntityDefinitionQueryHelper::escape($column), (string) $pkCount);
                 $this->queryBuilder->setParameter(\sprintf('pk_%s', (string) $pkCount), Uuid::fromHexToBytes($id));
 
-                $combinedKeyCondition = $combinedKeyCondition === null
-                    ? CompositeExpression::and($condition)
-                    : $combinedKeyCondition->with($condition);
+                $combinedKeyCondition = $combinedKeyCondition?->with($condition) ?? CompositeExpression::and($condition);
             }
 
             if ($combinedKeyCondition) {
-                $primaryKeyConditions = $primaryKeyConditions === null
-                    ? CompositeExpression::or($combinedKeyCondition)
-                    : $primaryKeyConditions->with($combinedKeyCondition);
+                $primaryKeyConditions = $primaryKeyConditions?->with($combinedKeyCondition) ?? CompositeExpression::or($combinedKeyCondition);
             }
         }
 

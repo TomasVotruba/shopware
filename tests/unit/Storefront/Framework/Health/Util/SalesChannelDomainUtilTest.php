@@ -59,13 +59,11 @@ class SalesChannelDomainUtilTest extends TestCase
 
         $util = $this->getUtil();
 
-        $result = $util->runAsSalesChannelRequest(static function () {
-            return new Result(
-                'test',
-                Status::OK,
-                'Test completed successfully'
-            );
-        });
+        $result = $util->runAsSalesChannelRequest(static fn () => new Result(
+            'test',
+            Status::OK,
+            'Test completed successfully'
+        ));
 
         static::assertSame('test', $result->name);
         static::assertSame(Status::OK, $result->status);
@@ -79,13 +77,11 @@ class SalesChannelDomainUtilTest extends TestCase
     {
         $util = $this->getUtil();
 
-        $result = $util->runAsSalesChannelRequest(static function () {
-            return new Result(
-                'test',
-                Status::OK,
-                'Test completed successfully'
-            );
-        });
+        $result = $util->runAsSalesChannelRequest(static fn () => new Result(
+            'test',
+            Status::OK,
+            'Test completed successfully'
+        ));
 
         static::assertSame('test', $result->name);
         static::assertSame(Status::OK, $result->status);

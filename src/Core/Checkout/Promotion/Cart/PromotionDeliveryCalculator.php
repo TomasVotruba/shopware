@@ -64,9 +64,7 @@ class PromotionDeliveryCalculator
      */
     public function calculate(LineItemCollection $discountLineItems, Cart $original, Cart $toCalculate, SalesChannelContext $context): void
     {
-        $discountLineItems->sort(static function (LineItem $a, LineItem $b) {
-            return $b->getPayloadValue('priority') <=> $a->getPayloadValue('priority');
-        });
+        $discountLineItems->sort(static fn (LineItem $a, LineItem $b) => $b->getPayloadValue('priority') <=> $a->getPayloadValue('priority'));
 
         $notDiscountedDeliveriesValue = $toCalculate->getDeliveries()->getShippingCosts()->getTotalPriceAmount();
 

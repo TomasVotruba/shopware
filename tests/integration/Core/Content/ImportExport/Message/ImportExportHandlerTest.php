@@ -29,9 +29,7 @@ class ImportExportHandlerTest extends AbstractImportExportTestCase
         static::assertInstanceOf(TraceableMessageBus::class, $messageBus);
 
         $importExportMessageCount = \count(
-            \array_filter($messageBus->getDispatchedMessages(), static function ($message): bool {
-                return $message['message'] instanceof ImportExportMessage;
-            })
+            \array_filter($messageBus->getDispatchedMessages(), static fn ($message): bool => $message['message'] instanceof ImportExportMessage)
         );
 
         $factory = static::getContainer()->get(ImportExportFactory::class);
@@ -58,9 +56,7 @@ class ImportExportHandlerTest extends AbstractImportExportTestCase
 
         $importExportHandler->__invoke($importExportMessage);
 
-        $messages = \array_filter($messageBus->getDispatchedMessages(), static function ($message): bool {
-            return $message['message'] instanceof ImportExportMessage;
-        });
+        $messages = \array_filter($messageBus->getDispatchedMessages(), static fn ($message): bool => $message['message'] instanceof ImportExportMessage);
 
         static::assertCount($importExportMessageCount + 1, $messages);
 
@@ -85,9 +81,7 @@ class ImportExportHandlerTest extends AbstractImportExportTestCase
 
         $importExportMessageCount
             = \count(
-                \array_filter($messageBus->getDispatchedMessages(), static function ($message): bool {
-                    return $message['message'] instanceof ImportExportMessage;
-                })
+                \array_filter($messageBus->getDispatchedMessages(), static fn ($message): bool => $message['message'] instanceof ImportExportMessage)
             );
 
         $factory = static::getContainer()->get(ImportExportFactory::class);
@@ -120,9 +114,7 @@ class ImportExportHandlerTest extends AbstractImportExportTestCase
 
         $importExportHandler->__invoke($importExportMessage);
 
-        $messages = \array_filter($messageBus->getDispatchedMessages(), static function ($message): bool {
-            return $message['message'] instanceof ImportExportMessage;
-        });
+        $messages = \array_filter($messageBus->getDispatchedMessages(), static fn ($message): bool => $message['message'] instanceof ImportExportMessage);
 
         static::assertCount($importExportMessageCount, $messages);
         static::assertCount(1, $events);

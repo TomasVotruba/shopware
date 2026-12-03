@@ -34,9 +34,7 @@ class SitemapListerTest extends TestCase
         ]));
 
         $package = static::createStub(Package::class);
-        $package->method('getUrl')->willReturnCallback(static function (string $path) {
-            return $path;
-        });
+        $package->method('getUrl')->willReturnCallback(static fn (string $path) => $path);
 
         $sitemapLister = new SitemapLister($filesystem, $package, new NativeClock());
 
@@ -79,9 +77,7 @@ class SitemapListerTest extends TestCase
         ]));
 
         $package = static::createStub(Package::class);
-        $package->method('getUrl')->willReturnCallback(static function (string $path) {
-            return $path;
-        });
+        $package->method('getUrl')->willReturnCallback(static fn (string $path) => $path);
 
         $sitemapLister = new SitemapLister($filesystem, $package, new NativeClock());
 
@@ -118,9 +114,7 @@ class SitemapListerTest extends TestCase
         ]));
 
         $package = static::createStub(Package::class);
-        $package->method('getUrl')->willReturnCallback(static function (string $path) {
-            return 'https://shop.example/' . $path;
-        });
+        $package->method('getUrl')->willReturnCallback(static fn (string $path) => 'https://shop.example/' . $path);
 
         $sitemapLister = new SitemapLister($filesystem, $package, new NativeClock());
 

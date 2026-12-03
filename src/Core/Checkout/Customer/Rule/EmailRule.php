@@ -40,7 +40,7 @@ class EmailRule extends Rule
             return RuleComparison::isNegativeOperator($this->operator);
         }
 
-        if ($this->email && mb_strpos($this->email, '*') !== false) {
+        if ($this->email && str_contains($this->email, '*')) {
             return $this->matchPartially($customer);
         }
 

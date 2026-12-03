@@ -124,9 +124,7 @@ class EntityWriteResultFactory
     {
         foreach ($parents as $entity => $primaryKeys) {
             $primaryKeys = array_unique($primaryKeys);
-            if (!isset($writeResults[$entity])) {
-                $writeResults[$entity] = [];
-            }
+            $writeResults[$entity] ??= [];
 
             foreach ($primaryKeys as $primaryKey) {
                 if ($this->hasResult($entity, $primaryKey, $writeResults)) {

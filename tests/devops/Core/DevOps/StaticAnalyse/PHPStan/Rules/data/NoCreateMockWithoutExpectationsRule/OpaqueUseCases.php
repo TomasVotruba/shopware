@@ -135,7 +135,7 @@ class SelfDefaultingParamCases extends TestCase
 
     private function createSut(?OpaqueDependency $dependency = null): OpaqueSut
     {
-        $dependency = $dependency ?? static::createStub(OpaqueDependency::class);
+        $dependency ??= static::createStub(OpaqueDependency::class);
 
         return new OpaqueSut($dependency);
     }

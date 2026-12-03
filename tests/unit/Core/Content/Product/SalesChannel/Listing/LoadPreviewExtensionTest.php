@@ -33,9 +33,7 @@ class LoadPreviewExtensionTest extends TestCase
         $result = (new ExtensionDispatcher($dispatcher))->publish(
             name: LoadPreviewExtension::NAME,
             extension: $extension,
-            function: static function (array $ids, SalesChannelContext $context, array $postFilters): array {
-                return array_combine($ids, $ids);
-            }
+            function: static fn (array $ids, SalesChannelContext $context, array $postFilters): array => array_combine($ids, $ids)
         );
 
         static::assertIsArray($result);

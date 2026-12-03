@@ -64,9 +64,7 @@ class ConsumeMessagesControllerTest extends TestCase
             ->willReturn($lock);
 
         $controller = new ConsumeMessagesController(
-            new ServiceLocator(['async' => static function (): \ArrayObject {
-                return new \ArrayObject();
-            }]),
+            new ServiceLocator(['async' => static fn (): \ArrayObject => new \ArrayObject()]),
             static::createStub(MessageBusInterface::class),
             static::createStub(StopWorkerOnRestartSignalListener::class),
             static::createStub(EarlyReturnMessagesListener::class),

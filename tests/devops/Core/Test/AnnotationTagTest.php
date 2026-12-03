@@ -215,12 +215,10 @@ class AnnotationTagTest extends TestCase
 
     private function getDeprecationTagTester(): AnnotationTagTester
     {
-        if ($this->deprecationTagTester === null) {
-            $this->deprecationTagTester = new AnnotationTagTester(
-                $this->getShopwareVersion(),
-                $this->getManifestVersion()
-            );
-        }
+        $this->deprecationTagTester ??= new AnnotationTagTester(
+            $this->getShopwareVersion(),
+            $this->getManifestVersion()
+        );
 
         return $this->deprecationTagTester;
     }
@@ -309,10 +307,7 @@ class AnnotationTagTest extends TestCase
 
         $matches = [];
         preg_match("/@package\s*(?<area>\S*)/", $content, $matches);
-        if (isset($matches['area'])) {
-            return $matches['area'];
-        }
 
-        return null;
+        return $matches['area'] ?? null;
     }
 }

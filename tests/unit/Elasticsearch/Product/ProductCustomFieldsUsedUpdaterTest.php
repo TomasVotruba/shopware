@@ -130,9 +130,7 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['test_field']) && $fields['test_field']['type'] === 'long';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['test_field']) && $fields['test_field']['type'] === 'long'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -221,9 +219,7 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['stream_field']) && $fields['stream_field']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['stream_field']) && $fields['stream_field']['type'] === 'keyword'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -414,10 +410,8 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['field1']) && $fields['field1']['type'] === 'long'
-                    && isset($fields['field2']) && $fields['field2']['type'] === 'boolean';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['field1']) && $fields['field1']['type'] === 'long'
+                && isset($fields['field2']) && $fields['field2']['type'] === 'boolean'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -485,9 +479,7 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['updated_field']) && $fields['updated_field']['type'] === 'double';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['updated_field']) && $fields['updated_field']['type'] === 'double'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -591,10 +583,8 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['new_filter_field'])
-                    && $fields['new_filter_field']['type'] === 'date';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['new_filter_field'])
+                && $fields['new_filter_field']['type'] === 'date'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -752,9 +742,7 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return \count($fields) === 1 && isset($fields['same_field']);
-            }));
+            ->with(static::callback(static fn (array $fields) => \count($fields) === 1 && isset($fields['same_field'])));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -811,9 +799,7 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['combined_field']) && $fields['combined_field']['type'] === 'boolean';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['combined_field']) && $fields['combined_field']['type'] === 'boolean'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -982,13 +968,11 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['int_field']) && $fields['int_field']['type'] === 'long'
-                    && isset($fields['float_field']) && $fields['float_field']['type'] === 'double'
-                    && isset($fields['bool_field']) && $fields['bool_field']['type'] === 'boolean'
-                    && isset($fields['datetime_field']) && $fields['datetime_field']['type'] === 'date'
-                    && isset($fields['json_field']) && $fields['json_field']['type'] === 'object';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['int_field']) && $fields['int_field']['type'] === 'long'
+                && isset($fields['float_field']) && $fields['float_field']['type'] === 'double'
+                && isset($fields['bool_field']) && $fields['bool_field']['type'] === 'boolean'
+                && isset($fields['datetime_field']) && $fields['datetime_field']['type'] === 'date'
+                && isset($fields['json_field']) && $fields['json_field']['type'] === 'object'));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,
@@ -1215,9 +1199,7 @@ class ProductCustomFieldsUsedUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return \count($fields) === 1 && isset($fields['valid_field']);
-            }));
+            ->with(static::callback(static fn (array $fields) => \count($fields) === 1 && isset($fields['valid_field'])));
 
         $updater = new ProductCustomFieldsUsedUpdater(
             $elasticsearchHelper,

@@ -110,8 +110,6 @@ readonly class SystemLanguageChangedSubscriber implements EventSubscriberInterfa
         string $appId,
         string $localeId
     ): ?AppAdministrationSnippetEntity {
-        return $snippets->filter(static function (AppAdministrationSnippetEntity $snippet) use ($appId, $localeId) {
-            return $appId === $snippet->getAppId() && $snippet->getLocaleId() === $localeId;
-        })->first();
+        return $snippets->filter(static fn (AppAdministrationSnippetEntity $snippet) => $appId === $snippet->getAppId() && $snippet->getLocaleId() === $localeId)->first();
     }
 }

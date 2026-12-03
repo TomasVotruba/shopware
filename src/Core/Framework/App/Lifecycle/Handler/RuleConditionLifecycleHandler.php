@@ -97,7 +97,7 @@ class RuleConditionLifecycleHandler extends AbstractLifecycleHandler
         \assert($existingRuleConditions !== null);
 
         $ruleConditions = $context->manifest->getRuleConditions();
-        $ruleConditions = $ruleConditions !== null ? $ruleConditions->getRuleConditions() : [];
+        $ruleConditions = $ruleConditions?->getRuleConditions() ?? [];
 
         $upserts = [];
 

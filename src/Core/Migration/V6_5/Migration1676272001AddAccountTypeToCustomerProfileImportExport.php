@@ -38,9 +38,7 @@ class Migration1676272001AddAccountTypeToCustomerProfileImportExport extends Mig
         }
 
         $mapping = $this->getCustomerProfileMapping($profile['mapping']);
-        $mappingFilterAccountType = array_filter($mapping, static function ($mapping) {
-            return $mapping['key'] === 'accountType';
-        });
+        $mappingFilterAccountType = array_filter($mapping, static fn ($mapping) => $mapping['key'] === 'accountType');
         if ($mappingFilterAccountType !== []) {
             return;
         }

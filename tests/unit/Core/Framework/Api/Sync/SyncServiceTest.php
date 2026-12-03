@@ -278,9 +278,7 @@ class SyncServiceTest extends TestCase
 
                 static::assertCount(4, $operation->getPayload());
 
-                $map = \array_map(static function (array $payload) {
-                    return $payload['productId'] . '-' . $payload['categoryId'];
-                }, $operation->getPayload());
+                $map = \array_map(static fn (array $payload) => $payload['productId'] . '-' . $payload['categoryId'], $operation->getPayload());
 
                 static::assertContains('product-1-category-1', $map);
                 static::assertContains('product-1-category-2', $map);

@@ -56,12 +56,10 @@ class UnusedMediaSubscriberTest extends TestCase
         ];
 
         $themeRepository = StaticEntityRepository::of(ThemeCollection::class, [
-            static function (Criteria $criteria, Context $context) use ($themeId1, $themeId2) {
-                return new IdSearchResult(2, [
-                    $themeId1 => ['primaryKey' => $themeId1, 'data' => []],
-                    $themeId2 => ['primaryKey' => $themeId2, 'data' => []],
-                ], $criteria, $context);
-            },
+            static fn (Criteria $criteria, Context $context) => new IdSearchResult(2, [
+                $themeId1 => ['primaryKey' => $themeId1, 'data' => []],
+                $themeId2 => ['primaryKey' => $themeId2, 'data' => []],
+            ], $criteria, $context),
         ]);
 
         $themeConfigMap = [
@@ -71,9 +69,7 @@ class UnusedMediaSubscriberTest extends TestCase
 
         $themeService = static::createStub(ThemeService::class);
         $themeService->method('getPlainThemeConfiguration')
-            ->willReturnCallback(static function (string $themeId, ...$params) use ($themeConfigMap) {
-                return $themeConfigMap[$themeId];
-            });
+            ->willReturnCallback(static fn (string $themeId, ...$params) => $themeConfigMap[$themeId]);
 
         $event = new UnusedMediaSearchEvent([$mediaId1, $mediaId2, $mediaId3, $mediaId4, $mediaId5], Context::createDefaultContext());
         $listener = new UnusedMediaSubscriber($themeRepository, $themeService);
@@ -100,9 +96,7 @@ class UnusedMediaSubscriberTest extends TestCase
     public function testNoMediaRemovedWhenNoThemesExist(): void
     {
         $themeRepository = StaticEntityRepository::of(ThemeCollection::class, [
-            static function (Criteria $criteria, Context $context) {
-                return new IdSearchResult(0, [], $criteria, $context);
-            },
+            static fn (Criteria $criteria, Context $context) => new IdSearchResult(0, [], $criteria, $context),
         ]);
 
         $themeService = $this->createMock(ThemeService::class);
@@ -123,11 +117,9 @@ class UnusedMediaSubscriberTest extends TestCase
         $themeId = Uuid::randomHex();
 
         $themeRepository = StaticEntityRepository::of(ThemeCollection::class, [
-            static function (Criteria $criteria, Context $context) use ($themeId) {
-                return new IdSearchResult(1, [
-                    $themeId => ['primaryKey' => $themeId, 'data' => []],
-                ], $criteria, $context);
-            },
+            static fn (Criteria $criteria, Context $context) => new IdSearchResult(1, [
+                $themeId => ['primaryKey' => $themeId, 'data' => []],
+            ], $criteria, $context),
         ]);
 
         $themeService = static::createStub(ThemeService::class);

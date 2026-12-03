@@ -108,13 +108,11 @@ class ClientRepositoryTest extends TestCase
         $this->connection
             ->method('fetchAssociative')
             ->willReturnCallback(
-                static function () {
-                    return [
-                        'id' => '123',
-                        'active' => true,
-                        'secret_access_key' => 'secret_access_key',
-                    ];
-                }
+                static fn () => [
+                    'id' => '123',
+                    'active' => true,
+                    'secret_access_key' => 'secret_access_key',
+                ]
             );
 
         $this->connection

@@ -758,7 +758,7 @@ class AdministrationControllerTest extends TestCase
         ?PrefixFilesystem $fileSystemOperator = null,
         ?CacheInvalidator $cacheInvalidator = null,
     ): AdministrationController {
-        $collection = $collection ?? new CustomerCollection();
+        $collection ??= new CustomerCollection();
 
         $customerRepository = new StaticEntityRepository([$collection]);
         $customerEmailUniqueChecker = static::createStub(CustomerEmailUniqueChecker::class);

@@ -136,9 +136,7 @@ class CartOrderRoute extends AbstractCartOrderRoute
 
             $this->eventDispatcher->dispatch(new CheckoutOrderPlacedCriteriaEvent($criteria, $context));
 
-            $orderEntity = Profiler::trace('checkout-order::order-loading', function () use ($criteria, $context): ?OrderEntity {
-                return $this->orderRepository->search($criteria, $context->getContext())->getEntities()->first();
-            });
+            $orderEntity = Profiler::trace('checkout-order::order-loading', fn (): ?OrderEntity => $this->orderRepository->search($criteria, $context->getContext())->getEntities()->first());
 
             if (!$orderEntity) {
                 throw CartException::invalidPaymentOrderNotStored($orderId);

@@ -30,9 +30,7 @@ class ClosureCapturedFluentCases extends TestCase
     public function testOne(): void
     {
         $builder = $this->createMock(FluentDependency::class);
-        $builder->method('with')->willReturnCallback(static function () use ($builder): FluentDependency {
-            return $builder;
-        });
+        $builder->method('with')->willReturnCallback(static fn (): FluentDependency => $builder);
         $builder->method('value')->willReturn('a');
 
         static::assertSame('a', (new FluentSut($builder))->run());
@@ -147,9 +145,7 @@ class ReturnedClosureCases extends TestCase
     {
         $dependency = $this->createMock(GuardDependency::class);
 
-        return static function () use ($dependency) {
-            return $dependency;
-        };
+        return static fn () => $dependency;
     }
 }
 

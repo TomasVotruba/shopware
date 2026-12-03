@@ -302,8 +302,8 @@ class StorefrontCartSubscriberTest extends TestCase
         ?EventDispatcherInterface $eventDispatcher = null,
         ?RequestStack $requestStack = null
     ): StorefrontCartSubscriber {
-        $eventDispatcher = $eventDispatcher ?? new CollectingEventDispatcher();
-        $requestStack = $requestStack ?? new RequestStack();
+        $eventDispatcher ??= new CollectingEventDispatcher();
+        $requestStack ??= new RequestStack();
 
         return new StorefrontCartSubscriber($eventDispatcher, $requestStack);
     }

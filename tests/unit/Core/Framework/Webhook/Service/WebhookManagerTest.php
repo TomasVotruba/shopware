@@ -466,7 +466,7 @@ class WebhookManagerTest extends TestCase
             ], \JSON_THROW_ON_ERROR)
         );
 
-        $webhookManager = $webhookManager ?? $this->getWebhookManager(true);
+        $webhookManager ??= $this->getWebhookManager(true);
         $webhookManager->dispatch($event);
 
         $request = $this->clientMock->getLastRequest();

@@ -90,9 +90,7 @@ class SqlQueryParser
         ?string $root = null,
         bool $negated = false
     ): ParseResult {
-        if ($root === null) {
-            $root = $definition->getEntityName();
-        }
+        $root ??= $definition->getEntityName();
 
         if ($query instanceof SingleFieldFilter && $query->getResolved()) {
             $result = new ParseResult();

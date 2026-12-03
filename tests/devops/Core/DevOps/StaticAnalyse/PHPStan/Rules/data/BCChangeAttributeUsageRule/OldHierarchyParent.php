@@ -2,7 +2,7 @@
 
 namespace Shopware\Tests\DevOps\Core\DevOps\StaticAnalyse\PHPStan\Rules\data\BCChangeAttributeUsageRule;
 
-class OldHierarchyParent extends HierarchyRoot
+class OldHierarchyParent extends HierarchyRoot implements \Stringable
 {
     public function __toString(): string
     {

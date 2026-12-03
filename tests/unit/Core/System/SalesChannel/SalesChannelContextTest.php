@@ -157,9 +157,7 @@ class SalesChannelContextTest extends TestCase
         static::assertFalse($salesChannelContext->hasState($closureState));
         static::assertFalse($salesChannelContext->getContext()->hasState($closureState));
 
-        $closureStates = $salesChannelContext->state(static function (SalesChannelContext $closureContext): array {
-            return $closureContext->getStates();
-        }, $closureState);
+        $closureStates = $salesChannelContext->state(static fn (SalesChannelContext $closureContext): array => $closureContext->getStates(), $closureState);
 
         static::assertContains($closureState, $closureStates);
         static::assertContains($manualState, $closureStates);

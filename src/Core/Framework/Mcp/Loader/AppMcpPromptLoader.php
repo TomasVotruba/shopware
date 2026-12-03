@@ -55,9 +55,7 @@ class AppMcpPromptLoader extends AbstractAppMcpLoader
 
         $url = $config->url;
 
-        $registry->registerPrompt($prompt, function (RequestContext $context) use ($promptName, $appName, $url): array {
-            return $this->decodeMessages($promptName, $this->executor->execute($promptName, $appName, $url, []));
-        }, []);
+        $registry->registerPrompt($prompt, fn (RequestContext $context): array => $this->decodeMessages($promptName, $this->executor->execute($promptName, $appName, $url, [])), []);
     }
 
     /**

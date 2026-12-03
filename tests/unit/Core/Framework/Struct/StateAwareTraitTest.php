@@ -48,9 +48,7 @@ class StateAwareTraitTest extends TestCase
         static::assertFalse($struct->hasState('foo', 'baz'));
 
         $value = $struct->state(
-            static function (StateStruct $state) {
-                return $state->hasState('baz');
-            },
+            static fn (StateStruct $state) => $state->hasState('baz'),
             'baz'
         );
 
@@ -61,9 +59,7 @@ class StateAwareTraitTest extends TestCase
         static::assertFalse($struct->hasState('baz'), 'baz should not be set outside');
 
         $value = $struct->state(
-            static function (StateStruct $state) {
-                return $state->hasState('baz') && $state->hasState('foo');
-            },
+            static fn (StateStruct $state) => $state->hasState('baz') && $state->hasState('foo'),
             'baz',
             'foo'
         );
@@ -73,14 +69,10 @@ class StateAwareTraitTest extends TestCase
         static::assertSame(['bar'], $struct->getStates(), 'States do not match');
 
         $value = $struct->state(
-            static function (StateStruct $state) {
-                return $state->state(
-                    static function (StateStruct $state) {
-                        return $state->hasState('baz') && $state->hasState('foo');
-                    },
-                    'baz'
-                );
-            },
+            static fn (StateStruct $state) => $state->state(
+                static fn (StateStruct $state) => $state->hasState('baz') && $state->hasState('foo'),
+                'baz'
+            ),
             'foo'
         );
 

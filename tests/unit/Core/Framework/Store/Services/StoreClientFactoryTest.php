@@ -84,8 +84,6 @@ class TaggingMiddleware implements MiddlewareInterface
 
     public function __invoke(callable $handler): callable
     {
-        return function (RequestInterface $request, array $options) use ($handler): PromiseInterface {
-            return $handler($request->withAddedHeader('X-Tag', $this->tag), $options);
-        };
+        return fn (RequestInterface $request, array $options): PromiseInterface => $handler($request->withAddedHeader('X-Tag', $this->tag), $options);
     }
 }

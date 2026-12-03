@@ -76,9 +76,7 @@ class EntityDeleteToolTest extends TestCase
         $repository = $this->createMock(EntityRepository::class);
         $repository->expects($this->once())
             ->method('delete')
-            ->with(static::callback(function (array $payload): bool {
-                return $payload === [['id' => 'id1'], ['id' => 'id2'], ['id' => 'id3']];
-            }));
+            ->with(static::callback(fn (array $payload): bool => $payload === [['id' => 'id1'], ['id' => 'id2'], ['id' => 'id3']]));
 
         $tool = $this->createTool($repository);
         $result = ($tool)('product', 'id1, id2, id3', false);

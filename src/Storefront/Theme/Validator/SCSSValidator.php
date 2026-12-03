@@ -102,7 +102,7 @@ class SCSSValidator
             }
 
             return $value;
-        } catch (\Throwable $exception) {
+        } catch (\Throwable) {
             /**
              * If the color could not be compiled at all, throw an exception.
              */
@@ -139,7 +139,7 @@ class SCSSValidator
             }
 
             return 'inherit';
-        } catch (\Throwable $exception) {
+        } catch (\Throwable) {
             if ($sanitize !== true) {
                 throw ThemeException::InvalidScssValue($value, $type, $name);
             }
@@ -161,7 +161,7 @@ class SCSSValidator
             );
 
             return $value;
-        } catch (\Throwable $exception) {
+        } catch (\Throwable) {
             if ($sanitize !== true) {
                 throw ThemeException::InvalidScssValue(addslashes($value), $type, $name);
             }

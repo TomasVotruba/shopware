@@ -59,18 +59,16 @@ class ResolveListingExtensionTest extends TestCase
         $result = (new ExtensionDispatcher($dispatcher))->publish(
             name: ResolveListingExtension::NAME,
             extension: $extension,
-            function: static function () {
-                return new EntitySearchResult(
-                    'product',
-                    1,
-                    new ProductCollection([
-                        (new ProductEntity())->assign(['id' => 'plugin-id']),
-                    ]),
-                    new AggregationResultCollection(),
-                    new Criteria(),
-                    Context::createDefaultContext()
-                );
-            }
+            function: static fn () => new EntitySearchResult(
+                'product',
+                1,
+                new ProductCollection([
+                    (new ProductEntity())->assign(['id' => 'plugin-id']),
+                ]),
+                new AggregationResultCollection(),
+                new Criteria(),
+                Context::createDefaultContext()
+            )
         );
 
         static::assertInstanceOf(EntitySearchResult::class, $result);

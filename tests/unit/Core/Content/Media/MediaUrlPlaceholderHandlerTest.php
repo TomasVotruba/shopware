@@ -39,9 +39,7 @@ class MediaUrlPlaceholderHandlerTest extends TestCase
         $this->connection->method('getDatabasePlatform')->willReturn(static::createStub(AbstractPlatform::class));
 
         $fileSystemOperator = static::createStub(Filesystem::class);
-        $fileSystemOperator->method('publicUrl')->willReturnCallback(static function ($path) {
-            return 'http://foo.text:8000/' . $path;
-        });
+        $fileSystemOperator->method('publicUrl')->willReturnCallback(static fn ($path) => 'http://foo.text:8000/' . $path);
 
         $this->mediaUrlPlaceholderHandler = new MediaUrlPlaceholderHandler(
             $this->connection,

@@ -216,9 +216,7 @@ class MailDataSimulator
                 }
             }
 
-            return array_map(function ($value) use ($entityCache, $context) {
-                return $this->generateEventDataTypeData($value, $entityCache, $context);
-            }, $objectData ?? []);
+            return array_map(fn ($value) => $this->generateEventDataTypeData($value, $entityCache, $context), $objectData ?? []);
         }
 
         if (\in_array($dataType['type'], ScalarValueType::VALID_TYPES, true)) {
@@ -536,7 +534,7 @@ class MailDataSimulator
 
                 try {
                     return $field->getSerializer()->decode($field, \json_encode($data));
-                } catch (\Throwable $e) {
+                } catch (\Throwable) {
                 }
 
                 return $data;

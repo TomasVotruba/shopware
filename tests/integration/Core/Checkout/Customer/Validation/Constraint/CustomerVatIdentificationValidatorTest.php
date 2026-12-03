@@ -362,9 +362,7 @@ class CustomerVatIdentificationValidatorTest extends TestCase
         /** @var EntityRepository<CountryCollection> $repo */
         $repo = static::getContainer()->get('country.repository');
 
-        $countries = $repo->search($criteria, $context)->getEntities()->fmap(static function (CountryEntity $country) {
-            return $country->getIso();
-        });
+        $countries = $repo->search($criteria, $context)->getEntities()->fmap(static fn (CountryEntity $country) => $country->getIso());
 
         return array_flip($countries);
     }

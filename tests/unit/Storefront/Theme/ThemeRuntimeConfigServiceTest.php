@@ -205,9 +205,7 @@ class ThemeRuntimeConfigServiceTest extends TestCase
         $storage
             ->expects($this->once())
             ->method('save')
-            ->with(static::callback(static function (ThemeRuntimeConfig $config) {
-                return $config->scriptFiles === ['js/foo/file1.js', 'js/foo/file2.js'];
-            }));
+            ->with(static::callback(static fn (ThemeRuntimeConfig $config) => $config->scriptFiles === ['js/foo/file1.js', 'js/foo/file2.js']));
 
         $result = $this->createService(
             themeFileResolver: $themeFileResolver,

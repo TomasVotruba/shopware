@@ -634,9 +634,7 @@ class ImportExport
                 continue;
             }
 
-            if (!isset($data[$primaryKey->getPropertyName()])) {
-                $data[$primaryKey->getPropertyName()] = Uuid::randomHex();
-            }
+            $data[$primaryKey->getPropertyName()] ??= Uuid::randomHex();
         }
 
         return $data;

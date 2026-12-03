@@ -21,7 +21,7 @@ class EntityExtensionRegisteredTest extends TestCase
     {
         try {
             $integrationRepository = static::getContainer()->get('integration.repository');
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             static::markTestSkipped('Integration repository is not available');
         }
 

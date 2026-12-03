@@ -45,19 +45,11 @@ class CategoryUrlGenerator extends AbstractCategoryUrlGenerator
             return null;
         }
 
-        switch ($linkType) {
-            case CategoryDefinition::LINK_TYPE_PRODUCT:
-                return $this->entityRouteResolver->generateSeoUrlPlaceholder(ProductDefinition::ENTITY_NAME, $internalLink, $salesChannelTypeId);
-
-            case CategoryDefinition::LINK_TYPE_CATEGORY:
-                return $this->entityRouteResolver->generateSeoUrlPlaceholder(CategoryDefinition::ENTITY_NAME, $internalLink, $salesChannelTypeId);
-
-            case CategoryDefinition::LINK_TYPE_LANDING_PAGE:
-                return $this->entityRouteResolver->generateSeoUrlPlaceholder(LandingPageDefinition::ENTITY_NAME, $internalLink, $salesChannelTypeId);
-
-            case CategoryDefinition::LINK_TYPE_EXTERNAL:
-            default:
-                return $category->getTranslation('externalLink');
-        }
+        return match ($linkType) {
+            CategoryDefinition::LINK_TYPE_PRODUCT => $this->entityRouteResolver->generateSeoUrlPlaceholder(ProductDefinition::ENTITY_NAME, $internalLink, $salesChannelTypeId),
+            CategoryDefinition::LINK_TYPE_CATEGORY => $this->entityRouteResolver->generateSeoUrlPlaceholder(CategoryDefinition::ENTITY_NAME, $internalLink, $salesChannelTypeId),
+            CategoryDefinition::LINK_TYPE_LANDING_PAGE => $this->entityRouteResolver->generateSeoUrlPlaceholder(LandingPageDefinition::ENTITY_NAME, $internalLink, $salesChannelTypeId),
+            default => $category->getTranslation('externalLink'),
+        };
     }
 }

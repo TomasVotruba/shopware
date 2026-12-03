@@ -320,22 +320,16 @@ class ProductDetailReadinessCheckTest extends TestCase
     {
         $this->util = static::createStub(SalesChannelDomainUtil::class);
         $this->util->method('runAsSalesChannelRequest')
-            ->willReturnCallback(static function (callable $callback): mixed {
-                return $callback();
-            });
+            ->willReturnCallback(static fn (callable $callback): mixed => $callback());
 
         $this->util->method('runWhileTrustingAllHosts')
-            ->willReturnCallback(static function (callable $callback): mixed {
-                return $callback();
-            });
+            ->willReturnCallback(static fn (callable $callback): mixed => $callback());
 
         $this->util->method('createExceptionResult')->willReturnCallback(
             static fn (string $url, \Throwable $e): StorefrontHealthCheckResult => StorefrontHealthCheckResult::create($url, Response::HTTP_BAD_REQUEST, 0.0, $e->getMessage())
         );
 
-        $this->util->method('generateDomainUrl')->willReturnCallback(static function ($domain, $routeName) {
-            return $domain . $routeName;
-        });
+        $this->util->method('generateDomainUrl')->willReturnCallback(static fn ($domain, $routeName) => $domain . $routeName);
     }
 
     private function initHandleRequest(int $responseCode): void

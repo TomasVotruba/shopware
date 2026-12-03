@@ -124,7 +124,7 @@ class HreflangLoaderTest extends TestCase
 
         $productId = Uuid::randomHex();
 
-        list($first, $last) = $this->getFirstAndLastLanguages();
+        [$first, $last] = $this->getFirstAndLastLanguages();
 
         $this->salesChannelDomainRepository->create([
             [
@@ -195,7 +195,7 @@ class HreflangLoaderTest extends TestCase
 
         $productId = Uuid::randomHex();
 
-        list($first, $last) = $this->getFirstAndLastLanguages();
+        [$first, $last] = $this->getFirstAndLastLanguages();
 
         $defaultDomainId = Uuid::randomHex();
         $this->salesChannelContext->getSalesChannel()->setHreflangDefaultDomainId($defaultDomainId);
@@ -276,7 +276,7 @@ class HreflangLoaderTest extends TestCase
 
         $productId = Uuid::randomHex();
 
-        list($first, $last) = $this->getFirstAndLastLanguages();
+        [$first, $last] = $this->getFirstAndLastLanguages();
 
         $defaultDomainId = Uuid::randomHex();
         $this->salesChannelContext->getSalesChannel()->setHreflangDefaultDomainId($defaultDomainId);
@@ -350,7 +350,7 @@ class HreflangLoaderTest extends TestCase
     {
         $this->salesChannelContext->getSalesChannel()->setHreflangActive(true);
 
-        list($first, $last) = $this->getFirstAndLastLanguages();
+        [$first, $last] = $this->getFirstAndLastLanguages();
 
         $this->salesChannelDomainRepository->create([
             [
@@ -400,7 +400,7 @@ class HreflangLoaderTest extends TestCase
     {
         $this->salesChannelContext->getSalesChannel()->setHreflangActive(true);
 
-        list($first, $last) = $this->getFirstAndLastLanguages();
+        [$first, $last] = $this->getFirstAndLastLanguages();
 
         $defaultDomainId = Uuid::randomHex();
         $this->salesChannelContext->getSalesChannel()->setHreflangDefaultDomainId($defaultDomainId);

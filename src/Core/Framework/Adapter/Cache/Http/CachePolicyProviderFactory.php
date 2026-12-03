@@ -26,14 +26,10 @@ class CachePolicyProviderFactory
         array $defaultPoliciesConfig
     ): CachePolicyProvider {
         // init CachePolicy objects from config arrays
-        $policies = array_map(static function ($directives) {
-            return CachePolicy::fromArray($directives);
-        }, $policiesConfig);
+        $policies = array_map(static fn ($directives) => CachePolicy::fromArray($directives), $policiesConfig);
 
         // init DefaultPolicies objects from config arrays
-        $defaultPolicies = array_map(static function ($defaults) {
-            return DefaultPolicies::fromArray($defaults);
-        }, $defaultPoliciesConfig);
+        $defaultPolicies = array_map(static fn ($defaults) => DefaultPolicies::fromArray($defaults), $defaultPoliciesConfig);
 
         return new CachePolicyProvider($policies, $routePoliciesConfig, $defaultPolicies);
     }

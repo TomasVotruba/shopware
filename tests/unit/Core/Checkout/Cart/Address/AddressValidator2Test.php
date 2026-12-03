@@ -120,7 +120,7 @@ class AddressValidator2Test extends TestCase
     private function getSearchResultStub(?bool $assigned = true, ?string $id = null): IdSearchResult
     {
         if ($assigned) {
-            $id = $id ?? Uuid::randomHex();
+            $id ??= Uuid::randomHex();
 
             return new IdSearchResult(1, [$id => ['primaryKey' => $id, 'data' => []]], new Criteria(), Context::createDefaultContext());
         }

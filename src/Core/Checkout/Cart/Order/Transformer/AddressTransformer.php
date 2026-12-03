@@ -73,9 +73,7 @@ class AddressTransformer
      */
     public static function transform(CustomerAddressEntity $address): array
     {
-        $addressArray = array_filter(self::getFields($address), static function (?string $value): bool {
-            return $value !== null && $value !== '';
-        });
+        $addressArray = array_filter(self::getFields($address), static fn (?string $value): bool => $value !== null && $value !== '');
 
         $addressArray['id'] = Uuid::randomHex();
 

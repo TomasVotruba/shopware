@@ -77,14 +77,12 @@ class DocumentTemplateRendererTest extends TestCase
             ->method('renderWithTimezoneOverride')
             ->with(
                 'path',
-                static::callback(function (array $parameters) use ($order) {
-                    return $parameters['order'] === $order
-                        && $parameters['documentNumber'] === '12345'
-                        && $parameters['rootDir'] === 'rootDir'
-                        && $parameters['documentV2'] === true
-                        && !\array_key_exists('counter', $parameters)
-                        && $parameters['context'] instanceof SalesChannelContext;
-                }),
+                static::callback(fn (array $parameters) => $parameters['order'] === $order
+                    && $parameters['documentNumber'] === '12345'
+                    && $parameters['rootDir'] === 'rootDir'
+                    && $parameters['documentV2'] === true
+                    && !\array_key_exists('counter', $parameters)
+                    && $parameters['context'] instanceof SalesChannelContext),
                 null,
             )
             ->willReturn($template);

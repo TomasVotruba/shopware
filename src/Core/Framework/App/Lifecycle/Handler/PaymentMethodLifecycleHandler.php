@@ -74,7 +74,7 @@ class PaymentMethodLifecycleHandler extends AbstractLifecycleHandler
         $existingPaymentMethods = $this->getExistingPaymentMethods($appName, $appId, $context->context);
 
         $payments = $manifest->getPayments();
-        $paymentMethods = $payments !== null ? $payments->getPaymentMethods() : [];
+        $paymentMethods = $payments?->getPaymentMethods() ?? [];
         $upserts = [];
 
         foreach ($paymentMethods as $paymentMethod) {
@@ -193,9 +193,7 @@ class PaymentMethodLifecycleHandler extends AbstractLifecycleHandler
             new EqualsFilter('appPaymentMethod.appId', $appId),
         ]));
 
-        return $context->scope(Context::SYSTEM_SCOPE, function (Context $context) use ($criteria) {
-            return $this->paymentMethodRepository->search($criteria, $context)->getEntities();
-        });
+        return $context->scope(Context::SYSTEM_SCOPE, fn (Context $context) => $this->paymentMethodRepository->search($criteria, $context)->getEntities());
     }
 
     private function updateActiveState(string $appId, Context $context, bool $currentActiveState, bool $newActiveState): void

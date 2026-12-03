@@ -128,16 +128,14 @@ class SalesChannelContextFactoryTest extends TestCase
         $customerRepository = StaticEntityRepository::of(
             CustomerCollection::class,
             [
-                static function (Criteria $criteria, Context $context) use ($customer) {
-                    return new EntitySearchResult(
-                        CustomerDefinition::ENTITY_NAME,
-                        1,
-                        new CustomerCollection([$customer]),
-                        null,
-                        $criteria,
-                        $context
-                    );
-                },
+                static fn (Criteria $criteria, Context $context) => new EntitySearchResult(
+                    CustomerDefinition::ENTITY_NAME,
+                    1,
+                    new CustomerCollection([$customer]),
+                    null,
+                    $criteria,
+                    $context
+                ),
             ],
             new CustomerDefinition(),
         );
@@ -145,16 +143,14 @@ class SalesChannelContextFactoryTest extends TestCase
         $addressRepository = StaticEntityRepository::of(
             CustomerAddressCollection::class,
             [
-                static function (Criteria $criteria, Context $context) use ($addresses) {
-                    return new EntitySearchResult(
-                        CustomerAddressDefinition::ENTITY_NAME,
-                        2,
-                        $addresses,
-                        null,
-                        $criteria,
-                        $context
-                    );
-                },
+                static fn (Criteria $criteria, Context $context) => new EntitySearchResult(
+                    CustomerAddressDefinition::ENTITY_NAME,
+                    2,
+                    $addresses,
+                    null,
+                    $criteria,
+                    $context
+                ),
             ],
             new CustomerAddressDefinition(),
         );
@@ -245,16 +241,14 @@ class SalesChannelContextFactoryTest extends TestCase
         $customerRepository = StaticEntityRepository::of(
             CustomerCollection::class,
             [
-                static function (Criteria $criteria, Context $context) use ($customer) {
-                    return new EntitySearchResult(
-                        CustomerDefinition::ENTITY_NAME,
-                        1,
-                        new CustomerCollection([$customer]),
-                        null,
-                        $criteria,
-                        $context
-                    );
-                },
+                static fn (Criteria $criteria, Context $context) => new EntitySearchResult(
+                    CustomerDefinition::ENTITY_NAME,
+                    1,
+                    new CustomerCollection([$customer]),
+                    null,
+                    $criteria,
+                    $context
+                ),
             ],
             new CustomerDefinition(),
         );
@@ -262,16 +256,14 @@ class SalesChannelContextFactoryTest extends TestCase
         $addressRepository = StaticEntityRepository::of(
             CustomerAddressCollection::class,
             [
-                static function (Criteria $criteria, Context $context) use ($addresses) {
-                    return new EntitySearchResult(
-                        CustomerAddressDefinition::ENTITY_NAME,
-                        2,
-                        $addresses,
-                        null,
-                        $criteria,
-                        $context
-                    );
-                },
+                static fn (Criteria $criteria, Context $context) => new EntitySearchResult(
+                    CustomerAddressDefinition::ENTITY_NAME,
+                    2,
+                    $addresses,
+                    null,
+                    $criteria,
+                    $context
+                ),
             ],
             new CustomerAddressDefinition(),
         );
@@ -351,16 +343,14 @@ class SalesChannelContextFactoryTest extends TestCase
         $customerRepository = StaticEntityRepository::of(
             CustomerCollection::class,
             [
-                static function (Criteria $criteria, Context $context) use ($customer) {
-                    return new EntitySearchResult(
-                        CustomerDefinition::ENTITY_NAME,
-                        1,
-                        new CustomerCollection([$customer]),
-                        null,
-                        $criteria,
-                        $context
-                    );
-                },
+                static fn (Criteria $criteria, Context $context) => new EntitySearchResult(
+                    CustomerDefinition::ENTITY_NAME,
+                    1,
+                    new CustomerCollection([$customer]),
+                    null,
+                    $criteria,
+                    $context
+                ),
             ],
             new CustomerDefinition(),
         );
@@ -368,16 +358,14 @@ class SalesChannelContextFactoryTest extends TestCase
         $addressRepository = StaticEntityRepository::of(
             CustomerAddressCollection::class,
             [
-                static function (Criteria $criteria, Context $context) use ($addresses) {
-                    return new EntitySearchResult(
-                        CustomerAddressDefinition::ENTITY_NAME,
-                        2,
-                        $addresses,
-                        null,
-                        $criteria,
-                        $context
-                    );
-                },
+                static fn (Criteria $criteria, Context $context) => new EntitySearchResult(
+                    CustomerAddressDefinition::ENTITY_NAME,
+                    2,
+                    $addresses,
+                    null,
+                    $criteria,
+                    $context
+                ),
             ],
             new CustomerAddressDefinition(),
         );

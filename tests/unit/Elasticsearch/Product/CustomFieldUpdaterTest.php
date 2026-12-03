@@ -152,9 +152,7 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['test']) && $fields['test']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['test']) && $fields['test']['type'] === 'keyword'));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,
@@ -241,9 +239,7 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['field2']) && $fields['field2']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['field2']) && $fields['field2']['type'] === 'keyword'));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,
@@ -307,12 +303,12 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
+            ->with(static::callback(
                 // Only field2 should be indexed (product-related, includeInSearch)
-                return isset($fields['field2'])
-                    && !isset($fields['field1'])
-                    && $fields['field2']['type'] === 'keyword';
-            }));
+                static fn (array $fields) => isset($fields['field2'])
+                && !isset($fields['field1'])
+                && $fields['field2']['type'] === 'keyword'
+            ));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,
@@ -418,9 +414,7 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['searchableField']) && $fields['searchableField']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['searchableField']) && $fields['searchableField']['type'] === 'keyword'));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,
@@ -512,9 +506,7 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['searchableField']) && $fields['searchableField']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['searchableField']) && $fields['searchableField']['type'] === 'keyword'));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,
@@ -570,9 +562,7 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['searchableField']) && $fields['searchableField']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['searchableField']) && $fields['searchableField']['type'] === 'keyword'));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,
@@ -661,9 +651,7 @@ class CustomFieldUpdaterTest extends TestCase
         $mappingHelper
             ->expects($this->once())
             ->method('createFieldsInIndices')
-            ->with(static::callback(static function (array $fields) {
-                return isset($fields['appField']) && $fields['appField']['type'] === 'keyword';
-            }));
+            ->with(static::callback(static fn (array $fields) => isset($fields['appField']) && $fields['appField']['type'] === 'keyword'));
 
         $customFieldUpdater = new CustomFieldUpdater(
             $elasticsearchHelper,

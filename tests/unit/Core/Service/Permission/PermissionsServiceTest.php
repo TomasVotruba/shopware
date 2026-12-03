@@ -78,10 +78,8 @@ class PermissionsServiceTest extends TestCase
         $this->eventDispatcher
             ->expects($this->once())
             ->method('dispatch')
-            ->with(static::callback(function (PermissionsGrantedEvent $event) use ($revision) {
-                return $event->permissionsConsent->revision === $revision
-                    && $event->context === $this->context;
-            }));
+            ->with(static::callback(fn (PermissionsGrantedEvent $event) => $event->permissionsConsent->revision === $revision
+                && $event->context === $this->context));
 
         $this->permissionsService->grant($revision, $this->context);
     }
@@ -155,9 +153,7 @@ class PermissionsServiceTest extends TestCase
         $this->eventDispatcher
             ->expects($this->once())
             ->method('dispatch')
-            ->with(static::callback(function (PermissionsRevokedEvent $event) {
-                return $event->context === $this->context;
-            }));
+            ->with(static::callback(fn (PermissionsRevokedEvent $event) => $event->context === $this->context));
 
         $this->permissionsService->revoke($this->context);
     }

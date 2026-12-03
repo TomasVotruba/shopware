@@ -32,10 +32,8 @@ class WebhookTransportTest extends TestCase
         $stateService = $this->createMock(WebhookOutboxStore::class);
         $stateService->expects($this->once())
             ->method('recordOutboxEntry')
-            ->with(static::callback(function (OutboxInsert $entry) use ($message): bool {
-                return $entry->webhookEventId === $message->getWebhookEventId()
-                    && $entry->webhookId === $message->getWebhookId();
-            }));
+            ->with(static::callback(fn (OutboxInsert $entry): bool => $entry->webhookEventId === $message->getWebhookEventId()
+                && $entry->webhookId === $message->getWebhookId()));
 
         $asyncTransport = $this->createMock(TransportInterface::class);
         $asyncTransport->expects($this->once())
@@ -169,9 +167,7 @@ class WebhookTransportTest extends TestCase
         $stateService = $this->createMock(WebhookOutboxStore::class);
         $stateService->expects($this->once())
             ->method('recordOutboxEntry')
-            ->with(static::callback(function (OutboxInsert $entry) use ($expectedPartitionKey): bool {
-                return $entry->partitionKey === $expectedPartitionKey;
-            }));
+            ->with(static::callback(fn (OutboxInsert $entry): bool => $entry->partitionKey === $expectedPartitionKey));
 
         $asyncTransport = $this->createMock(TransportInterface::class);
         $asyncTransport->expects($this->once())->method('send')->willReturn($envelope);
@@ -192,9 +188,7 @@ class WebhookTransportTest extends TestCase
         $stateService = $this->createMock(WebhookOutboxStore::class);
         $stateService->expects($this->once())
             ->method('recordOutboxEntry')
-            ->with(static::callback(function (OutboxInsert $entry) use ($expectedSerialized): bool {
-                return $entry->serializedMessage === $expectedSerialized;
-            }));
+            ->with(static::callback(fn (OutboxInsert $entry): bool => $entry->serializedMessage === $expectedSerialized));
 
         $asyncTransport = $this->createMock(TransportInterface::class);
         $asyncTransport->expects($this->once())->method('send')->willReturn($envelope);

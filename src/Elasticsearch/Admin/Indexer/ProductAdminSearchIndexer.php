@@ -676,16 +676,12 @@ SQL,
                     'id' => $manufacturerId,
                     'name' => $this->decodeTranslatedValues($translatedManufacturerNamesEncoded),
                 ] : null,
-                'categories' => array_map(static function (string $categoryId): array {
-                    return [
-                        'id' => $categoryId,
-                        'versionId' => Defaults::LIVE_VERSION,
-                        '_count' => 1,
-                    ];
-                }, $categoryIds),
-                'visibilities' => array_map(static function (array $visibility): array {
-                    return array_merge(['_count' => 1], $visibility);
-                }, $visibilities),
+                'categories' => array_map(static fn (string $categoryId): array => [
+                    'id' => $categoryId,
+                    'versionId' => Defaults::LIVE_VERSION,
+                    '_count' => 1,
+                ], $categoryIds),
+                'visibilities' => array_map(static fn (array $visibility): array => array_merge(['_count' => 1], $visibility), $visibilities),
                 'media' => \is_string($row['mediaId'] ?? null) ? [['id' => $row['mediaId'], '_count' => 1]] : [],
                 'documents' => $this->parseTagIds($documents, 'documentIds'),
                 'tags' => $parsedTagIds,

@@ -60,9 +60,7 @@ class EntityDeleteSubscriberTest extends TestCase
         $usageDataAllowListServiceMock->method('isEntityAllowed')
             ->willReturn(true);
         $usageDataAllowListServiceMock->method('getFieldsToSelectFromDefinition')
-            ->willReturnCallback(static function (EntityDefinition $definition) {
-                return $definition->getFields();
-            });
+            ->willReturnCallback(static fn (EntityDefinition $definition) => $definition->getFields());
 
         $this->usageDataAllowListServiceMock = $usageDataAllowListServiceMock;
     }

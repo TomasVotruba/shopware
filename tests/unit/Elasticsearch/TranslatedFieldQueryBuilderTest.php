@@ -58,9 +58,7 @@ class TranslatedFieldQueryBuilderTest extends TestCase
     {
         $inner = static::createStub(AbstractFieldQueryBuilder::class);
         $inner->method('build')
-            ->willReturnCallback(function (ResolvedField $field, string $token, SearchFieldConfig $config): TermQuery {
-                return new TermQuery($config->getField(), $token, ['boost' => $config->getRanking()]);
-            });
+            ->willReturnCallback(fn (ResolvedField $field, string $token, SearchFieldConfig $config): TermQuery => new TermQuery($config->getField(), $token, ['boost' => $config->getRanking()]));
 
         $builder = new TranslatedFieldQueryBuilder($inner, new ArrayKeyValueStorage([]));
         $translatedField = new TranslatedField('name');
@@ -92,9 +90,7 @@ class TranslatedFieldQueryBuilderTest extends TestCase
     {
         $inner = static::createStub(AbstractFieldQueryBuilder::class);
         $inner->method('build')
-            ->willReturnCallback(function (ResolvedField $field, string $token, SearchFieldConfig $config): TermQuery {
-                return new TermQuery($config->getField(), $token, ['boost' => $config->getRanking()]);
-            });
+            ->willReturnCallback(fn (ResolvedField $field, string $token, SearchFieldConfig $config): TermQuery => new TermQuery($config->getField(), $token, ['boost' => $config->getRanking()]));
 
         $builder = new TranslatedFieldQueryBuilder($inner, new ArrayKeyValueStorage([]));
         $translatedField = new TranslatedField('name');

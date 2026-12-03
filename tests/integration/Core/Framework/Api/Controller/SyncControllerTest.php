@@ -541,9 +541,7 @@ class SyncControllerTest extends TestCase
         $productIndexerClassReflection = new \ReflectionClass(ProductIndexer::class);
         $productIndexerClassInstance = $productIndexerClassReflection->newInstanceWithoutConstructor();
         $productIndexerOptions = $productIndexerClassReflection->getMethod('getOptions')->invoke($productIndexerClassInstance);
-        $allProductIndexerMinusSearchKeyword = array_filter($productIndexerOptions, static function ($index) {
-            return $index !== ProductIndexer::SEARCH_KEYWORD_UPDATER;
-        });
+        $allProductIndexerMinusSearchKeyword = array_filter($productIndexerOptions, static fn ($index) => $index !== ProductIndexer::SEARCH_KEYWORD_UPDATER);
 
         static::assertEqualsCanonicalizing(array_values($allProductIndexerMinusSearchKeyword), array_values($skip));
     }

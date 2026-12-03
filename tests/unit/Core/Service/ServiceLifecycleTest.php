@@ -1055,19 +1055,19 @@ class ServiceLifecycleTest extends TestCase
 
     private function createManifest(): Manifest
     {
-        return Manifest::createFromXml(<<<'XML'
-<?xml version="1.0" encoding="UTF-8"?>
-<manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
-    <meta>
-        <name>MyCoolService</name>
-        <label>My Cool Service</label>
-        <description>My Cool Service</description>
-        <author>Shopware</author>
-        <copyright>(c) by Your Company Ltd.</copyright>
-        <license>proprietary</license>
-        <version>6.6.6.0</version>
-    </meta>
-</manifest>
-XML);
+        return Manifest::createFromXml(<<<'XML_WRAP'
+        <?xml version="1.0" encoding="UTF-8"?>
+        <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
+            <meta>
+                <name>MyCoolService</name>
+                <label>My Cool Service</label>
+                <description>My Cool Service</description>
+                <author>Shopware</author>
+                <copyright>(c) by Your Company Ltd.</copyright>
+                <license>proprietary</license>
+                <version>6.6.6.0</version>
+            </meta>
+        </manifest>
+        XML_WRAP);
     }
 }

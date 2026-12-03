@@ -67,7 +67,7 @@ class ServiceLifecycle
     {
         try {
             $appInfo = $this->serviceClientFactory->newFor($entry)->latestAppInfo();
-        } catch (ServiceException $e) {
+        } catch (ServiceException) {
             // noop - errors will be recorded in the service
 
             return false;
@@ -110,7 +110,7 @@ class ServiceLifecycle
             }
 
             $appInfo = $this->serviceClientFactory->newFor($entry)->latestAppInfo();
-        } catch (ServiceException $e) {
+        } catch (ServiceException) {
             // registry unavailable or no longer lists the service; nothing to do, the service retries later
             return;
         }

@@ -72,36 +72,32 @@ class StoreApiSchemaMigrationReporterTest extends TestCase
     public function testReportTracksTransitivelyReferencedPhpGeneratedSchemas(): void
     {
         $definitionSchemaBuilder = static::createStub(OpenApiDefinitionSchemaBuilder::class);
-        $definitionSchemaBuilder->method('getSchemaName')->willReturnCallback(static function (EntityDefinition $definition): string {
-            return match ($definition->getEntityName()) {
-                'parent' => 'Parent',
-                'child' => 'Child',
-                'unused' => 'Unused',
-                default => throw new \LogicException('Unexpected definition.'),
-            };
+        $definitionSchemaBuilder->method('getSchemaName')->willReturnCallback(static fn (EntityDefinition $definition): string => match ($definition->getEntityName()) {
+            'parent' => 'Parent',
+            'child' => 'Child',
+            'unused' => 'Unused',
+            default => throw new \LogicException('Unexpected definition.'),
         });
-        $definitionSchemaBuilder->method('getSchemaByDefinition')->willReturnCallback(static function (EntityDefinition $definition): array {
-            return match ($definition->getEntityName()) {
-                'parent' => [
-                    'Parent' => new Schema([
-                        'schema' => 'Parent',
-                        'ref' => '#/components/schemas/Child',
-                    ]),
-                ],
-                'child' => [
-                    'Child' => new Schema([
-                        'schema' => 'Child',
-                        'type' => 'object',
-                    ]),
-                ],
-                'unused' => [
-                    'Unused' => new Schema([
-                        'schema' => 'Unused',
-                        'type' => 'object',
-                    ]),
-                ],
-                default => throw new \LogicException('Unexpected definition.'),
-            };
+        $definitionSchemaBuilder->method('getSchemaByDefinition')->willReturnCallback(static fn (EntityDefinition $definition): array => match ($definition->getEntityName()) {
+            'parent' => [
+                'Parent' => new Schema([
+                    'schema' => 'Parent',
+                    'ref' => '#/components/schemas/Child',
+                ]),
+            ],
+            'child' => [
+                'Child' => new Schema([
+                    'schema' => 'Child',
+                    'type' => 'object',
+                ]),
+            ],
+            'unused' => [
+                'Unused' => new Schema([
+                    'schema' => 'Unused',
+                    'type' => 'object',
+                ]),
+            ],
+            default => throw new \LogicException('Unexpected definition.'),
         });
         $definitionSchemaBuilder->method('getExtensionSchemaByDefinition')->willReturn([]);
 

@@ -58,10 +58,8 @@ class ExtensionLoaderTest extends TestCase
             ->method('error')
             ->with(
                 'Failed to load plugin extension data',
-                static::callback(static function (array $context): bool {
-                    return $context['plugin'] === 'BrokenPlugin'
-                        && str_contains($context['exception'], 'Invalid XML');
-                })
+                static::callback(static fn (array $context): bool => $context['plugin'] === 'BrokenPlugin'
+                    && str_contains($context['exception'], 'Invalid XML'))
             );
 
         $loader = $this->createLoader(configurationService: $configurationService, logger: $logger);

@@ -183,7 +183,7 @@ class ThemeCreateCommand extends Command
     {
         try {
             $this->filesystem->mkdir($pathName, 0755);
-        } catch (IOException $e) {
+        } catch (IOException) {
             throw ThemeException::themeCreationFailure(\sprintf('Unable to create directory "%s". Please check permissions', $pathName));
         }
     }

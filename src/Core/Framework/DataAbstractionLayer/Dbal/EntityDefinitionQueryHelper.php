@@ -312,7 +312,7 @@ class EntityDefinitionQueryHelper
 
         $fields = $definition->getFields();
 
-        $isAssociation = mb_strpos($fieldName, '.') !== false;
+        $isAssociation = str_contains($fieldName, '.');
 
         if (!$isAssociation && $fields->has($fieldName)) {
             $field = $fields->get($fieldName);

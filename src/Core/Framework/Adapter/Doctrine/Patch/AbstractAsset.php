@@ -284,7 +284,7 @@ abstract class AbstractAsset
         if ($input !== '') {
             try {
                 $parsedName = $this->getNameParser()->parse($input);
-            } catch (\Throwable $e) {
+            } catch (\Throwable) {
                 // Mute as this will always happen with SHOPWARE current foreign keys, as they are not compatible
                 // with this parser, since they are not strict (e.g. `fk.shopware.order_address`).
                 /*

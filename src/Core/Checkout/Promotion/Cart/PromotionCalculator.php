@@ -88,9 +88,7 @@ class PromotionCalculator
     public function calculate(LineItemCollection $discountLineItems, Cart $original, Cart $calculated, SalesChannelContext $context, CartBehavior $behaviour): void
     {
         // sort discount line items by priority before building exclusions and calculating discounts
-        $discountLineItems->sort(static function (LineItem $a, LineItem $b) {
-            return $b->getPayloadValue('priority') <=> $a->getPayloadValue('priority');
-        });
+        $discountLineItems->sort(static fn (LineItem $a, LineItem $b) => $b->getPayloadValue('priority') <=> $a->getPayloadValue('priority'));
 
         $exclusions = $this->buildExclusions($discountLineItems);
         $eligibility = [];

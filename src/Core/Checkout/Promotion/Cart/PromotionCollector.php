@@ -549,9 +549,7 @@ class PromotionCollector implements CartDataCollectorInterface
                 $factor
             );
 
-            $originalCodeItem = $original->getLineItems()->firstWhere(static function (LineItem $item) use ($code, $discount) {
-                return ($item->getReferencedId() ?? '') === $code && $item->getPayloadValue('discountId') === $discount->getId();
-            });
+            $originalCodeItem = $original->getLineItems()->firstWhere(static fn (LineItem $item) => ($item->getReferencedId() ?? '') === $code && $item->getPayloadValue('discountId') === $discount->getId());
 
             if ($originalCodeItem && \count($originalCodeItem->getExtensions()) > 0) {
                 $discountItem->setExtensions($originalCodeItem->getExtensions());

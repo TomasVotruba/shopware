@@ -72,9 +72,7 @@ class CustomFieldLifecycleHandlerTest extends TestCase
         $sharedPersister->expects($this->once())
             ->method('sync')
             ->with(
-                static::callback(function (CustomFields $customFields): bool {
-                    return $customFields->getCustomFieldSets() === [];
-                }),
+                static::callback(fn (CustomFields $customFields): bool => $customFields->getCustomFieldSets() === []),
                 'app-id-123',
                 'TestApp',
                 static::isInstanceOf(Context::class)
@@ -109,9 +107,7 @@ class CustomFieldLifecycleHandlerTest extends TestCase
         $sharedPersister->expects($this->once())
             ->method('sync')
             ->with(
-                static::callback(function (CustomFields $customFields) use ($inlineCustomFields): bool {
-                    return $customFields !== $inlineCustomFields && \count($customFields->getCustomFieldSets()) === 2;
-                }),
+                static::callback(fn (CustomFields $customFields): bool => $customFields !== $inlineCustomFields && \count($customFields->getCustomFieldSets()) === 2),
                 'app-id-123',
                 'TestApp'
             );

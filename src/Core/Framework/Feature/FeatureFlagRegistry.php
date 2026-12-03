@@ -63,10 +63,8 @@ class FeatureFlagRegistry
 
             // Version flags are never persisted. Keep filtering old unversioned `major: true`
             // entries unless a current static flag supersedes their stale metadata.
-            $stored = array_filter($stored, static function (array $flag, string $name) use ($static): bool {
-                return !Feature::isMajorVersionFlag($name)
-                    && (isset($static[$name]) || ($flag['major'] ?? null) !== true);
-            }, \ARRAY_FILTER_USE_BOTH);
+            $stored = array_filter($stored, static fn (array $flag, string $name): bool => !Feature::isMajorVersionFlag($name)
+                && (isset($static[$name]) || ($flag['major'] ?? null) !== true), \ARRAY_FILTER_USE_BOTH);
 
             foreach ($stored as $name => $flag) {
                 if (!\is_string($flag['major'] ?? null)) {

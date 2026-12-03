@@ -385,9 +385,7 @@ class PluginLifecycleSubscriberTest extends TestCase
             ->method('refreshAllActiveThemeImportMaps')
             ->with(
                 static::isInstanceOf(Context::class),
-                static::callback(static function (StorefrontPluginConfigurationCollection $collection): bool {
-                    return $collection->getByTechnicalName('ComponentTestTheme') === null;
-                })
+                static::callback(static fn (StorefrontPluginConfigurationCollection $collection): bool => $collection->getByTechnicalName('ComponentTestTheme') === null)
             );
 
         $subscriber = $this->createSubscriber($registry, $themeLifecycleHandler);
@@ -423,9 +421,7 @@ class PluginLifecycleSubscriberTest extends TestCase
             ->method('refreshAllActiveThemeImportMaps')
             ->with(
                 static::isInstanceOf(Context::class),
-                static::callback(static function (StorefrontPluginConfigurationCollection $collection): bool {
-                    return $collection->getByTechnicalName('SimpleThemePlugin') === null;
-                })
+                static::callback(static fn (StorefrontPluginConfigurationCollection $collection): bool => $collection->getByTechnicalName('SimpleThemePlugin') === null)
             );
 
         $subscriber = $this->createSubscriber($registry, $themeLifecycleHandler);
@@ -529,10 +525,8 @@ class PluginLifecycleSubscriberTest extends TestCase
             ->method('handleThemeInstallOrUpdate')
             ->with(
                 $newConfig,
-                static::callback(static function (StorefrontPluginConfigurationCollection $collection): bool {
-                    return $collection->getByTechnicalName('ExistingPlugin') !== null
-                        && $collection->getByTechnicalName('AsyncPlugin') !== null;
-                }),
+                static::callback(static fn (StorefrontPluginConfigurationCollection $collection): bool => $collection->getByTechnicalName('ExistingPlugin') !== null
+                    && $collection->getByTechnicalName('AsyncPlugin') !== null),
                 $context
             );
         $themeLifecycleHandler->expects($this->once())

@@ -196,12 +196,10 @@ class ElasticsearchCustomFieldsMappingHelperTest extends TestCase
             ]);
         $indices->expects($this->once())
             ->method('putMapping')
-            ->with(static::callback(static function (array $params) {
-                return $params['index'] === 'sw_product_index'
-                    && isset($params['body']['properties']['customFields']['properties']['lang1'])
-                    && isset($params['body']['properties']['customFields']['properties']['lang2'])
-                    && $params['body']['properties']['customFields']['properties']['lang1']['properties']['test_field']['type'] === 'long';
-            }));
+            ->with(static::callback(static fn (array $params) => $params['index'] === 'sw_product_index'
+                && isset($params['body']['properties']['customFields']['properties']['lang1'])
+                && isset($params['body']['properties']['customFields']['properties']['lang2'])
+                && $params['body']['properties']['customFields']['properties']['lang1']['properties']['test_field']['type'] === 'long'));
 
         $client = static::createStub(Client::class);
         $client->method('indices')->willReturn($indices);
@@ -234,10 +232,8 @@ class ElasticsearchCustomFieldsMappingHelperTest extends TestCase
             ]);
         $indices->expects($this->once())
             ->method('putMapping')
-            ->with(static::callback(static function (array $params) {
-                return isset($params['body']['_source']['includes'])
-                    && $params['body']['_source']['includes'] === ['id', 'name'];
-            }));
+            ->with(static::callback(static fn (array $params) => isset($params['body']['_source']['includes'])
+                && $params['body']['_source']['includes'] === ['id', 'name']));
 
         $client = static::createStub(Client::class);
         $client->method('indices')->willReturn($indices);
@@ -303,9 +299,7 @@ class ElasticsearchCustomFieldsMappingHelperTest extends TestCase
             ->willReturn(['test_index' => ['mappings' => []]]);
         $indices->expects($this->once())
             ->method('putMapping')
-            ->with(static::callback(static function (array $params) {
-                return isset($params['body']['properties']['customFields']['properties']['custom_lang']);
-            }));
+            ->with(static::callback(static fn (array $params) => isset($params['body']['properties']['customFields']['properties']['custom_lang'])));
 
         $client = static::createStub(Client::class);
         $client->method('indices')->willReturn($indices);

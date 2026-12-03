@@ -101,9 +101,7 @@ class ProductIndexerTest extends TestCase
         static::assertInstanceOf(TraceableMessageBus::class, $this->messageBus);
         $messages = $this->messageBus->getDispatchedMessages();
 
-        $messagesDispatchedInProductIndexer = array_filter($messages, static function ($message) {
-            return $message['caller']['name'] === 'ProductIndexer.php';
-        });
+        $messagesDispatchedInProductIndexer = array_filter($messages, static fn ($message) => $message['caller']['name'] === 'ProductIndexer.php');
 
         $expectedAmountOfMessagesForParentsAndChildren = (int) ceil(self::AMOUNT_OF_UUIDS_NEEDED_TO_TRIGGER_MESSAGE_SIZE_RESTRICTION / self::UPDATE_IDS_CHUNK_SIZE_OF_INDEXER);
         // Round down because one chunk is returned by the method and not sent in the ProductIndexer directly
@@ -151,9 +149,7 @@ class ProductIndexerTest extends TestCase
         static::assertInstanceOf(TraceableMessageBus::class, $this->messageBus);
         $messages = $this->messageBus->getDispatchedMessages();
 
-        $messagesDispatchedInProductIndexer = array_filter($messages, static function ($message) {
-            return $message['caller']['name'] === 'ProductIndexer.php';
-        });
+        $messagesDispatchedInProductIndexer = array_filter($messages, static fn ($message) => $message['caller']['name'] === 'ProductIndexer.php');
 
         static::assertCount($expectedCountOfMessagesDispatchedInProductIndexer, $messagesDispatchedInProductIndexer);
     }

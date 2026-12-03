@@ -245,7 +245,7 @@ class ImportExportServiceTest extends TestCase
             $uploadedFile = new UploadedFile($path, 'test', 'text/csv');
             $logEntity = $this->importExportService->prepareImport($context, $profile['id'], new \DateTimeImmutable(), $uploadedFile);
         } else {
-            $activity = $activity ?? ImportExportLogEntity::ACTIVITY_EXPORT;
+            $activity ??= ImportExportLogEntity::ACTIVITY_EXPORT;
             $logEntity = $this->importExportService->prepareExport($context, $profile['id'], new \DateTimeImmutable(), activity: $activity);
         }
 

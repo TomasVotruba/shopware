@@ -78,7 +78,7 @@ class FileNameValidator
     private function validateFileNameDoesNotContainForbiddenCharacter(string $fileName): void
     {
         foreach (self::RESTRICTED_CHARACTERS as $character) {
-            if (mb_strpos($fileName, $character) !== false) {
+            if (str_contains($fileName, $character)) {
                 throw MediaException::illegalFileName($fileName, \sprintf(
                     'Filename must not contain "%s"',
                     $character
@@ -90,7 +90,7 @@ class FileNameValidator
     private function validateFileNameDoesNotContainC0Character(string $fileName): void
     {
         foreach (range(0, 31) as $controlCharacter) {
-            if (mb_strpos($fileName, \chr($controlCharacter)) !== false) {
+            if (str_contains($fileName, \chr($controlCharacter))) {
                 throw MediaException::illegalFileName($fileName, \sprintf(
                     'Filename must not contain character "%x"',
                     $controlCharacter

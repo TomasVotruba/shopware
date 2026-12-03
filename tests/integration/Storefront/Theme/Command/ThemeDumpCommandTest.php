@@ -248,7 +248,7 @@ class ThemeDumpCommandTest extends TestCase
         $themeSalesChannelRepository = static::getContainer()->get('theme_sales_channel.repository');
         $context = Context::createDefaultContext();
 
-        $parentThemeId = $parentThemeId ?? Uuid::randomHex();
+        $parentThemeId ??= Uuid::randomHex();
         $childId = Uuid::randomHex();
 
         $this->childThemeId = $childId;

@@ -216,17 +216,15 @@ class ThumbnailService
          * The physical files are deleted after the transaction has been committed, so a failed
          * regeneration rolls back to the previous thumbnails instead of leaving records without files.
          */
-        $update = RetryableTransaction::transactional($this->connection, function () use ($delete, $media, $config, $context, $toBeCreatedSizes, $toBeDeletedPaths): array {
-            return $context->state(function () use ($delete, $media, $config, $context, $toBeCreatedSizes, $toBeDeletedPaths): array {
-                $this->thumbnailRepository->delete($delete, $context);
+        $update = RetryableTransaction::transactional($this->connection, fn (): array => $context->state(function () use ($delete, $media, $config, $context, $toBeCreatedSizes, $toBeDeletedPaths): array {
+            $this->thumbnailRepository->delete($delete, $context);
 
-                $updated = $this->generateAndSave($media, $config, $context, $toBeCreatedSizes, $toBeDeletedPaths);
+            $updated = $this->generateAndSave($media, $config, $context, $toBeCreatedSizes, $toBeDeletedPaths);
 
-                $this->indexer->handle(new MediaIndexingMessage([$media->getId()]));
+            $this->indexer->handle(new MediaIndexingMessage([$media->getId()]));
 
-                return $updated;
-            }, EntityIndexerRegistry::DISABLE_INDEXING, MediaDeletionSubscriber::SKIP_FILE_DELETE);
-        });
+            return $updated;
+        }, EntityIndexerRegistry::DISABLE_INDEXING, MediaDeletionSubscriber::SKIP_FILE_DELETE));
 
         /** @var list<array{id:string, mediaId:string, mediaThumbnailSizeId:string, width:int, height:int}> $update */
         $this->deleteStaleThumbnailFiles($media, $toBeDeletedPaths, $update);

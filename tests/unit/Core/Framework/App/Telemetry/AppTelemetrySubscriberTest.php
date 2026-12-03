@@ -21,9 +21,7 @@ class AppTelemetrySubscriberTest extends TestCase
         $meter = $this->createMock(Meter::class);
         $meter->expects($this->once())
             ->method('emit')
-            ->with(static::callback(static function (ConfiguredMetric $metric) {
-                return $metric->name === 'app.install.count' && $metric->value === 1;
-            }));
+            ->with(static::callback(static fn (ConfiguredMetric $metric) => $metric->name === 'app.install.count' && $metric->value === 1));
 
         $subscriber = new AppTelemetrySubscriber($meter);
         $subscriber->emitAppInstalledMetric();

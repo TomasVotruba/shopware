@@ -178,9 +178,7 @@ class Translator extends AbstractTranslator
      */
     public function trans(string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
     {
-        if ($domain === null) {
-            $domain = 'messages';
-        }
+        $domain ??= 'messages';
 
         $catalogue = $this->getCatalogue($locale);
 
@@ -319,7 +317,7 @@ class Translator extends AbstractTranslator
      */
     private function isShopwareLocaleCatalogue(MessageCatalogueInterface $catalog): bool
     {
-        return mb_strpos($catalog->getLocale(), '-') !== false;
+        return str_contains($catalog->getLocale(), '-');
     }
 
     private function resolveSnippetSetId(string $salesChannelId, string $languageId, string $locale): void

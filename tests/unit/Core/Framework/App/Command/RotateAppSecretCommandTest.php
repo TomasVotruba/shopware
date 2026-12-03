@@ -65,16 +65,14 @@ class RotateAppSecretCommandTest extends TestCase
                 }),
                 static::isInstanceOf(Context::class)
             )
-            ->willReturnCallback(function (Criteria $criteria, Context $context) use ($app1, $app2): EntitySearchResult {
-                return new EntitySearchResult(
-                    'app',
-                    2,
-                    new AppCollection([$app1, $app2]),
-                    null,
-                    $criteria,
-                    $context
-                );
-            });
+            ->willReturnCallback(fn (Criteria $criteria, Context $context): EntitySearchResult => new EntitySearchResult(
+                'app',
+                2,
+                new AppCollection([$app1, $app2]),
+                null,
+                $criteria,
+                $context
+            ));
 
         $rotationService->expects($this->exactly(2))
             ->method('rotateNow')
@@ -123,16 +121,14 @@ class RotateAppSecretCommandTest extends TestCase
                 }),
                 static::isInstanceOf(Context::class)
             )
-            ->willReturnCallback(function (Criteria $criteria, Context $context) use ($app): EntitySearchResult {
-                return new EntitySearchResult(
-                    'app',
-                    1,
-                    new AppCollection([$app]),
-                    null,
-                    $criteria,
-                    $context
-                );
-            });
+            ->willReturnCallback(fn (Criteria $criteria, Context $context): EntitySearchResult => new EntitySearchResult(
+                'app',
+                1,
+                new AppCollection([$app]),
+                null,
+                $criteria,
+                $context
+            ));
 
         $rotationService->expects($this->once())
             ->method('rotateNow')
@@ -198,16 +194,14 @@ class RotateAppSecretCommandTest extends TestCase
                 }),
                 static::isInstanceOf(Context::class)
             )
-            ->willReturnCallback(function (Criteria $criteria, Context $context): EntitySearchResult {
-                return new EntitySearchResult(
-                    'app',
-                    0,
-                    new AppCollection([]),
-                    null,
-                    $criteria,
-                    $context
-                );
-            });
+            ->willReturnCallback(fn (Criteria $criteria, Context $context): EntitySearchResult => new EntitySearchResult(
+                'app',
+                0,
+                new AppCollection([]),
+                null,
+                $criteria,
+                $context
+            ));
 
         $rotationService->expects($this->never())
             ->method('rotateNow');
@@ -243,16 +237,14 @@ class RotateAppSecretCommandTest extends TestCase
 
         $appRepository->expects($this->once())
             ->method('search')
-            ->willReturnCallback(function (Criteria $criteria, Context $context) use ($app): EntitySearchResult {
-                return new EntitySearchResult(
-                    'app',
-                    1,
-                    new AppCollection([$app]),
-                    null,
-                    $criteria,
-                    $context
-                );
-            });
+            ->willReturnCallback(fn (Criteria $criteria, Context $context): EntitySearchResult => new EntitySearchResult(
+                'app',
+                1,
+                new AppCollection([$app]),
+                null,
+                $criteria,
+                $context
+            ));
 
         $rotationService->expects($this->once())
             ->method('rotateNow')

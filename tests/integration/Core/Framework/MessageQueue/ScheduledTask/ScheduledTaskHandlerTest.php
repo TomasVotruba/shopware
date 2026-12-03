@@ -209,7 +209,7 @@ class ScheduledTaskHandlerTest extends TestCase
 
         try {
             $handler($task);
-        } catch (\Exception $exception) {
+        } catch (\Exception) {
         }
 
         static::assertTrue($handler->wasCalled());

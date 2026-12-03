@@ -424,9 +424,7 @@ class EntityDispatcherTest extends TestCase
 
     public function testItThrowsExceptionsWhichMightBeRecoverable(): void
     {
-        $client = new MockHttpClient(static function (): MockResponse {
-            return new MockResponse('', ['http_code' => 300]);
-        });
+        $client = new MockHttpClient(static fn (): MockResponse => new MockResponse('', ['http_code' => 300]));
 
         $entityDispatcher = new EntityDispatcher(
             $client,
@@ -452,9 +450,7 @@ class EntityDispatcherTest extends TestCase
     #[DataProvider('recoverableResponseCodesDataProvider')]
     public function testItThrowsRecoverableServerException(int $responseCode): void
     {
-        $client = new MockHttpClient(static function () use ($responseCode): MockResponse {
-            return new MockResponse('', ['http_code' => $responseCode]);
-        });
+        $client = new MockHttpClient(static fn (): MockResponse => new MockResponse('', ['http_code' => $responseCode]));
 
         $entityDispatcher = new EntityDispatcher(
             $client,
@@ -480,9 +476,7 @@ class EntityDispatcherTest extends TestCase
     #[DataProvider('unrecoverableResponseCodesDataProvider')]
     public function testItThrowsUnrecoverableMessageHandlingException(int $responseCode): void
     {
-        $client = new MockHttpClient(static function () use ($responseCode): MockResponse {
-            return new MockResponse('', ['http_code' => $responseCode]);
-        });
+        $client = new MockHttpClient(static fn (): MockResponse => new MockResponse('', ['http_code' => $responseCode]));
 
         $entityDispatcher = new EntityDispatcher(
             $client,

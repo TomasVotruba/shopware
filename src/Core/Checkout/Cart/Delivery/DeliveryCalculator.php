@@ -92,9 +92,7 @@ class DeliveryCalculator
         $manualShippingCost = $cart->getExtension(DeliveryProcessor::MANUAL_SHIPPING_COSTS);
         $manualShippingCost = $manualShippingCost instanceof CalculatedPrice ? $manualShippingCost : null;
         if ($delivery->getShippingCosts()->getUnitPrice() > 0 || $manualShippingCost) {
-            $total = $manualShippingCost !== null
-                ? $manualShippingCost->getTotalPrice()
-                : $delivery->getShippingCosts()->getTotalPrice() * $context->getContext()->getCurrencyFactor();
+            $total = $manualShippingCost?->getTotalPrice() ?? $delivery->getShippingCosts()->getTotalPrice() * $context->getContext()->getCurrencyFactor();
 
             $costs = $this->calculateShippingCosts(
                 new SelectedPrice($total, isCalculated: true),

@@ -188,9 +188,7 @@ class OrderConverter
             if ((!$isRecalculation || !$cart->getBehavior()?->hasPermission(CheckoutPermissions::SKIP_PRIMARY_ORDER_IDS)) && $cart->getDeliveries()->count() > 0) {
                 usort(
                     $data['deliveries'],
-                    static function (array $deliveryA, array $deliveryB) {
-                        return $deliveryB['shippingCosts']->getTotalPrice() <=> $deliveryA['shippingCosts']->getTotalPrice();
-                    }
+                    static fn (array $deliveryA, array $deliveryB) => $deliveryB['shippingCosts']->getTotalPrice() <=> $deliveryA['shippingCosts']->getTotalPrice()
                 );
                 $data['deliveries'][0]['id'] ??= Uuid::randomHex();
                 $data['primaryOrderDeliveryId'] = $data['deliveries'][0]['id'];

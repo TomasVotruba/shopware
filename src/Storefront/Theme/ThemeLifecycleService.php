@@ -68,9 +68,7 @@ class ThemeLifecycleService
     ): void {
         $pluginConfigurationCollection = $this->pluginRegistry->getConfigurations();
 
-        if ($configurationCollection === null) {
-            $configurationCollection = $pluginConfigurationCollection->getThemes();
-        }
+        $configurationCollection ??= $pluginConfigurationCollection->getThemes();
 
         // iterate over all theme configs in the filesystem (plugins/bundles)
         foreach ($configurationCollection as $config) {
@@ -112,9 +110,7 @@ class ThemeLifecycleService
 
         $writtenEvent = $this->themeRepository->upsert([$themeData], $context);
 
-        if (!isset($themeData['id'])) {
-            $themeData['id'] = current($writtenEvent->getPrimaryKeys(ThemeDefinition::ENTITY_NAME));
-        }
+        $themeData['id'] ??= current($writtenEvent->getPrimaryKeys(ThemeDefinition::ENTITY_NAME));
 
         $this->themeRepository->upsert([$themeData], $context);
 
@@ -137,9 +133,7 @@ class ThemeLifecycleService
 
         // we don't resolve files as theme can be refreshed before it's built
         $filesRequired = false;
-        if ($configurationCollection === null) {
-            $configurationCollection = $this->pluginRegistry->getConfigurations();
-        }
+        $configurationCollection ??= $this->pluginRegistry->getConfigurations();
         $this->runtimeConfigService->refreshRuntimeConfig($themeData['id'], $configuration, $context, $filesRequired, $configurationCollection);
         $this->runtimeConfigService->resetCaches();
     }

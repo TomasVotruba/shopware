@@ -62,9 +62,7 @@ class ConvertGuestControllerTest extends TestCase
         $convertRoute->expects($this->once())
             ->method('convertGuest')
             ->with(
-                static::callback(function (RequestDataBag $bag) {
-                    return $bag->get('password') === 'my-secret';
-                }),
+                static::callback(fn (RequestDataBag $bag) => $bag->get('password') === 'my-secret'),
                 $salesChannelContext,
                 $customer
             );
@@ -164,10 +162,8 @@ class ConvertGuestControllerTest extends TestCase
             ->expects($this->once())
             ->method('sendRecoveryMail')
             ->with(
-                static::callback(function (RequestDataBag $data): bool {
-                    return $data->get('email') === 'test@example.com'
-                        && $data->get('storefrontUrl') === 'https://shopware.test';
-                }),
+                static::callback(fn (RequestDataBag $data): bool => $data->get('email') === 'test@example.com'
+                    && $data->get('storefrontUrl') === 'https://shopware.test'),
                 static::identicalTo($salesChannelContext)
             );
 

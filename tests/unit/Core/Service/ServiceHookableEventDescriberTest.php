@@ -47,20 +47,20 @@ class ServiceHookableEventDescriberTest extends TestCase
 
     private function createManifest(): Manifest
     {
-        return Manifest::createFromXml(<<<XML
-<?xml version="1.0" encoding="UTF-8"?>
-<manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
-    <meta>
-        <name>test-app</name>
-        <label>Test app</label>
-        <description>Test app</description>
-        <author>shopware AG</author>
-        <copyright>(c) by shopware AG</copyright>
-        <version>1.0.0</version>
-        <license>MIT</license>
-    </meta>
-</manifest>
-XML);
+        return Manifest::createFromXml(<<<XML_WRAP
+        <?xml version="1.0" encoding="UTF-8"?>
+        <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
+            <meta>
+                <name>test-app</name>
+                <label>Test app</label>
+                <description>Test app</description>
+                <author>shopware AG</author>
+                <copyright>(c) by shopware AG</copyright>
+                <version>1.0.0</version>
+                <license>MIT</license>
+            </meta>
+        </manifest>
+        XML_WRAP);
     }
 }

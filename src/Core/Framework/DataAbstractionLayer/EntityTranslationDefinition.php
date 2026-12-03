@@ -36,13 +36,11 @@ abstract class EntityTranslationDefinition extends EntityDefinition
     {
         return $this->getFields()
                 ->filterByFlag(Required::class)
-                ->filter(static function (Field $field) {
-                    return !(
-                        $field instanceof FkField
-                        || $field instanceof CreatedAtField
-                        || $field instanceof UpdatedAtField
-                    );
-                })
+                ->filter(static fn (Field $field) => !(
+                    $field instanceof FkField
+                    || $field instanceof CreatedAtField
+                    || $field instanceof UpdatedAtField
+                ))
                 ->count()
             > 0;
     }

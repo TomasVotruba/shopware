@@ -69,7 +69,7 @@ class AppArchiveValidator
 
     private function assertNoDirectoryTraversal(string $filename): void
     {
-        if (mb_strpos($filename, '..' . \DIRECTORY_SEPARATOR) !== false) {
+        if (str_contains($filename, '..' . \DIRECTORY_SEPARATOR)) {
             throw AppArchiveValidationFailure::directoryTraversal();
         }
     }

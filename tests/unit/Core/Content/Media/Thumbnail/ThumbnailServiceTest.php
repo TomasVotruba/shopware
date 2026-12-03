@@ -115,11 +115,9 @@ class ThumbnailServiceTest extends TestCase
         $connection = $this->createMock(Connection::class);
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
-            ->willReturnCallback(static function ($sql, $params) {
-                return [
-                    Uuid::fromBytesToHex($params['ids'][0]) => '/shopware-logo.png',
-                ];
-            });
+            ->willReturnCallback(static fn ($sql, $params) => [
+                Uuid::fromBytesToHex($params['ids'][0]) => '/shopware-logo.png',
+            ]);
 
         $result = $this->createThumbnailService($filesystemPublic, $indexer, $connection)->generate($mediaCollection, $this->context);
         static::assertSame(1, $result);
@@ -165,11 +163,9 @@ class ThumbnailServiceTest extends TestCase
         $connection = $this->createMock(Connection::class);
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
-            ->willReturnCallback(static function ($sql, $params) {
-                return [
-                    Uuid::fromBytesToHex($params['ids'][0]) => '/shopware-logo.png',
-                ];
-            });
+            ->willReturnCallback(static fn ($sql, $params) => [
+                Uuid::fromBytesToHex($params['ids'][0]) => '/shopware-logo.png',
+            ]);
 
         $result = $this->createThumbnailService($filesystemPublic, $indexer, $connection)->generate($mediaCollection, $this->context);
         static::assertSame(1, $result);
@@ -278,9 +274,7 @@ class ThumbnailServiceTest extends TestCase
         $connection = $this->createTransactionalConnection();
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
-            ->willReturnCallback(static function (string $sql, array $params) use ($newThumbnailPath): array {
-                return [Uuid::fromBytesToHex($params['ids'][0]) => $newThumbnailPath];
-            });
+            ->willReturnCallback(static fn (string $sql, array $params): array => [Uuid::fromBytesToHex($params['ids'][0]) => $newThumbnailPath]);
         $connection->expects($this->once())
             ->method('fetchFirstColumn')
             ->willReturnCallback(function (string $sql, array $params) use ($newThumbnailPath): array {
@@ -356,9 +350,7 @@ class ThumbnailServiceTest extends TestCase
         $connection = $this->createTransactionalConnection();
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
-            ->willReturnCallback(static function (string $sql, array $params) use ($thumbnailPath): array {
-                return [Uuid::fromBytesToHex($params['ids'][0]) => $thumbnailPath];
-            });
+            ->willReturnCallback(static fn (string $sql, array $params): array => [Uuid::fromBytesToHex($params['ids'][0]) => $thumbnailPath]);
         $connection->expects($this->once())
             ->method('fetchFirstColumn')
             ->willReturnCallback(function (string $sql, array $params) use ($thumbnailPath): array {
@@ -541,11 +533,9 @@ class ThumbnailServiceTest extends TestCase
 
         $connection = static::createStub(Connection::class);
         $connection->method('fetchAllKeyValue')
-            ->willReturnCallback(static function ($sql, $params) {
-                return [
-                    Uuid::fromBytesToHex($params['ids'][0]) => '/shopware-logo.png',
-                ];
-            });
+            ->willReturnCallback(static fn ($sql, $params) => [
+                Uuid::fromBytesToHex($params['ids'][0]) => '/shopware-logo.png',
+            ]);
 
         $service = new ThumbnailService(
             $this->thumbnailRepository,
@@ -599,11 +589,9 @@ class ThumbnailServiceTest extends TestCase
 
         $connection = static::createStub(Connection::class);
         $connection->method('fetchAllKeyValue')
-            ->willReturnCallback(static function ($sql, $params) {
-                return [
-                    Uuid::fromBytesToHex($params['ids'][0]) => '/thumbnail/test.png',
-                ];
-            });
+            ->willReturnCallback(static fn ($sql, $params) => [
+                Uuid::fromBytesToHex($params['ids'][0]) => '/thumbnail/test.png',
+            ]);
 
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects($this->once())->method('error');
@@ -745,9 +733,7 @@ class ThumbnailServiceTest extends TestCase
         $filesystemPublic->method('write')->willReturnCallback(static function (): void {});
 
         $connection = static::createStub(Connection::class);
-        $connection->method('fetchAllKeyValue')->willReturnCallback(static function ($sql, $params): array {
-            return [Uuid::fromBytesToHex($params['ids'][0]) => '/thumbnail.jpg'];
-        });
+        $connection->method('fetchAllKeyValue')->willReturnCallback(static fn ($sql, $params): array => [Uuid::fromBytesToHex($params['ids'][0]) => '/thumbnail.jpg']);
 
         $media = $this->createMediaEntity(
             $this->createMediaThumbnailEntity(),

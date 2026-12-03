@@ -60,14 +60,12 @@ class AppMcpResourceLoader extends AbstractAppMcpLoader
 
         $mimeType = $config->mimeType;
 
-        $registry->registerResource($resource, function (RequestContext $context) use ($resourceName, $appName, $url, $uri, $mimeType): TextResourceContents|BlobResourceContents {
-            return $this->decodeContents(
-                $resourceName,
-                $uri,
-                $mimeType,
-                $this->executor->execute($resourceName, $appName, $url, ['uri' => $uri]),
-            );
-        });
+        $registry->registerResource($resource, fn (RequestContext $context): TextResourceContents|BlobResourceContents => $this->decodeContents(
+            $resourceName,
+            $uri,
+            $mimeType,
+            $this->executor->execute($resourceName, $appName, $url, ['uri' => $uri]),
+        ));
     }
 
     private function decodeContents(string $resourceName, string $uri, ?string $mimeType, string $body): TextResourceContents|BlobResourceContents

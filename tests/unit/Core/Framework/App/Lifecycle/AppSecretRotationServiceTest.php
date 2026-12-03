@@ -102,10 +102,8 @@ class AppSecretRotationServiceTest extends TestCase
         $messageBus = $this->createMock(MessageBusInterface::class);
         $messageBus->expects($this->once())
             ->method('dispatch')
-            ->with(static::callback(function (RotateAppSecretMessage $message) use ($appId) {
-                return $message->getAppId() === $appId
-                    && $message->getTrigger() === AppSecretRotationService::TRIGGER_API;
-            }))
+            ->with(static::callback(fn (RotateAppSecretMessage $message) => $message->getAppId() === $appId
+                && $message->getTrigger() === AppSecretRotationService::TRIGGER_API))
             ->willReturn(new Envelope(new RotateAppSecretMessage($appId, AppSecretRotationService::TRIGGER_API)));
 
         $this->createService(messageBus: $messageBus, logger: $logger)
@@ -161,21 +159,17 @@ class AppSecretRotationServiceTest extends TestCase
         // the app is moved onto a freshly minted integration (created via the nested write)...
         $this->appRepository->expects($this->once())
             ->method('update')
-            ->with(static::callback(function (array $data) use ($appId, $oldIntegrationId): bool {
-                return $data[0]['id'] === $appId
-                    && isset($data[0]['integration']['id'], $data[0]['integration']['label'], $data[0]['integration']['accessKey'], $data[0]['integration']['secretAccessKey'])
-                    && $data[0]['integration']['id'] !== $oldIntegrationId;
-            }), static::isInstanceOf(Context::class));
+            ->with(static::callback(fn (array $data): bool => $data[0]['id'] === $appId
+                && isset($data[0]['integration']['id'], $data[0]['integration']['label'], $data[0]['integration']['accessKey'], $data[0]['integration']['secretAccessKey'])
+                && $data[0]['integration']['id'] !== $oldIntegrationId), static::isInstanceOf(Context::class));
 
         // ...and the old integration is retired with the current (fixed-clock) timestamp
         $integrationRepository = $this->createMock(EntityRepository::class);
         $integrationRepository->expects($this->once())
             ->method('update')
-            ->with(static::callback(function (array $data) use ($oldIntegrationId): bool {
-                return $data[0]['id'] === $oldIntegrationId
-                    && $data[0]['deletedAt'] instanceof \DateTimeImmutable
-                    && $data[0]['deletedAt']->format(\DateTimeInterface::ATOM) === $this->clock->now()->format(\DateTimeInterface::ATOM);
-            }), static::isInstanceOf(Context::class));
+            ->with(static::callback(fn (array $data): bool => $data[0]['id'] === $oldIntegrationId
+                && $data[0]['deletedAt'] instanceof \DateTimeImmutable
+                && $data[0]['deletedAt']->format(\DateTimeInterface::ATOM) === $this->clock->now()->format(\DateTimeInterface::ATOM)), static::isInstanceOf(Context::class));
 
         // one log when rotation starts, one when it completes
         $logger = $this->createMock(LoggerInterface::class);

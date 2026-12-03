@@ -53,7 +53,7 @@ class UnusedMediaSubscriberTest extends TestCase
 
         try {
             $connection->fetchOne('SELECT JSON_OVERLAPS(JSON_ARRAY(1), JSON_ARRAY(1));');
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             static::markTestSkipped('JSON_OVERLAPS() function not supported on this database');
         }
 

@@ -100,15 +100,13 @@ class ProductSearchTermInterpreterTest extends TestCase
         $term = 'Aerodynamic Aluminum Chambermaid Placemats';
         $keywordLoader = static::createMock(KeywordLoader::class);
         $keywordLoader->expects($this->once())->method('fetch')
-            ->willReturnCallback(static function ($tokenSlops) {
-                return [
-                    ['aerodynamic', '1', '0', '0', '0'],
-                    ['alumimagic', '0', '1', '0', '0'],
-                    ['aluminum', '0', '1', '0', '0'],
-                    ['chambermaid', '0', '0', '1', '0'],
-                    ['placemats', '0', '0', '0', '1'],
-                ];
-            });
+            ->willReturnCallback(static fn ($tokenSlops) => [
+                ['aerodynamic', '1', '0', '0', '0'],
+                ['alumimagic', '0', '1', '0', '0'],
+                ['aluminum', '0', '1', '0', '0'],
+                ['chambermaid', '0', '0', '1', '0'],
+                ['placemats', '0', '0', '0', '1'],
+            ]);
 
         $configLoader = static::createStub(SearchConfigLoader::class);
         $configLoader->method('load')->willReturn([['min_search_length' => 3, 'excluded_terms' => []]]);

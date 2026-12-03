@@ -115,9 +115,7 @@ class DeliveryPositionCollection extends Collection
 
     public function getWithoutDeliveryFree(): DeliveryPositionCollection
     {
-        return $this->filter(static function (DeliveryPosition $position) {
-            return $position->getLineItem()->getDeliveryInformation()?->getFreeDelivery() === false;
-        });
+        return $this->filter(static fn (DeliveryPosition $position) => $position->getLineItem()->getDeliveryInformation()?->getFreeDelivery() === false);
     }
 
     public function getApiAlias(): string

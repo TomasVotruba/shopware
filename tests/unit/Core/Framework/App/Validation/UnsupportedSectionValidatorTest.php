@@ -27,21 +27,21 @@ class UnsupportedSectionValidatorTest extends TestCase
 
     public function testEachUnsupportedSectionProducesANotice(): void
     {
-        $manifest = Manifest::createFromXml(<<<XML
-            <?xml version="1.0" encoding="UTF-8"?>
-            <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-                <meta>
-                    <name>testApp</name>
-                    <label>testApp</label>
-                    <author>shopware AG</author>
-                    <copyright>(c) by shopware AG</copyright>
-                    <version>1.0.0</version>
-                    <license>MIT</license>
-                </meta>
-                <future-section/>
-                <another-future-section/>
-            </manifest>
-            XML);
+        $manifest = Manifest::createFromXml(<<<XML_WRAP
+        <?xml version="1.0" encoding="UTF-8"?>
+        <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <meta>
+                <name>testApp</name>
+                <label>testApp</label>
+                <author>shopware AG</author>
+                <copyright>(c) by shopware AG</copyright>
+                <version>1.0.0</version>
+                <license>MIT</license>
+            </meta>
+            <future-section/>
+            <another-future-section/>
+        </manifest>
+        XML_WRAP);
 
         $errors = (new UnsupportedSectionValidator())->validate($manifest, null);
 

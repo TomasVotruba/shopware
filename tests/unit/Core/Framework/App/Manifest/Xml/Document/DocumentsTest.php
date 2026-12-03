@@ -61,68 +61,68 @@ class DocumentsTest extends TestCase
     {
         $this->expectExceptionObject(AppException::invalidArgument('formats must not be empty'));
 
-        Manifest::createFromXml(<<<'XML'
-            <?xml version="1.0" encoding="UTF-8"?>
-            <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                      xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
-                <meta>
-                    <name>testDocument</name>
-                    <label>Swag App Document Test</label>
-                    <author>shopware AG</author>
-                    <copyright>(c) by shopware AG</copyright>
-                    <version>1.0.0</version>
-                    <license>MIT</license>
-                </meta>
-                <documents>
-                    <document-type>
-                        <identifier>swag_warranty</identifier>
-                        <label>Warranty certificate</label>
-                    </document-type>
-                </documents>
-            </manifest>
-            XML);
+        Manifest::createFromXml(<<<'XML_WRAP'
+        <?xml version="1.0" encoding="UTF-8"?>
+        <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
+            <meta>
+                <name>testDocument</name>
+                <label>Swag App Document Test</label>
+                <author>shopware AG</author>
+                <copyright>(c) by shopware AG</copyright>
+                <version>1.0.0</version>
+                <license>MIT</license>
+            </meta>
+            <documents>
+                <document-type>
+                    <identifier>swag_warranty</identifier>
+                    <label>Warranty certificate</label>
+                </document-type>
+            </documents>
+        </manifest>
+        XML_WRAP);
     }
 
     private function manifest(): Manifest
     {
-        return Manifest::createFromXml(<<<'XML'
-            <?xml version="1.0" encoding="UTF-8"?>
-            <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                      xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
-                <meta>
-                    <name>testDocument</name>
-                    <label>Swag App Document Test</label>
-                    <author>shopware AG</author>
-                    <copyright>(c) by shopware AG</copyright>
-                    <version>1.0.0</version>
-                    <license>MIT</license>
-                </meta>
-                <documents>
-                    <document-type>
-                        <identifier>swag_warranty</identifier>
-                        <label>Warranty certificate</label>
-                        <label lang="de-DE">Garantieschein</label>
-                        <formats>
-                            <format>html</format>
-                            <format>pdf</format>
-                        </formats>
-                        <config>
-                            <page-size>A4</page-size>
-                            <items-per-page>10</items-per-page>
-                            <display-header>true</display-header>
-                            <display-footer>false</display-footer>
-                            <filename-prefix>warranty</filename-prefix>
-                        </config>
-                    </document-type>
-                    <document-type>
-                        <identifier>swag_certificate</identifier>
-                        <label>Certificate</label>
-                        <formats>
-                            <format>pdf</format>
-                        </formats>
-                    </document-type>
-                </documents>
-            </manifest>
-            XML);
+        return Manifest::createFromXml(<<<'XML_WRAP'
+        <?xml version="1.0" encoding="UTF-8"?>
+        <manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
+            <meta>
+                <name>testDocument</name>
+                <label>Swag App Document Test</label>
+                <author>shopware AG</author>
+                <copyright>(c) by shopware AG</copyright>
+                <version>1.0.0</version>
+                <license>MIT</license>
+            </meta>
+            <documents>
+                <document-type>
+                    <identifier>swag_warranty</identifier>
+                    <label>Warranty certificate</label>
+                    <label lang="de-DE">Garantieschein</label>
+                    <formats>
+                        <format>html</format>
+                        <format>pdf</format>
+                    </formats>
+                    <config>
+                        <page-size>A4</page-size>
+                        <items-per-page>10</items-per-page>
+                        <display-header>true</display-header>
+                        <display-footer>false</display-footer>
+                        <filename-prefix>warranty</filename-prefix>
+                    </config>
+                </document-type>
+                <document-type>
+                    <identifier>swag_certificate</identifier>
+                    <label>Certificate</label>
+                    <formats>
+                        <format>pdf</format>
+                    </formats>
+                </document-type>
+            </documents>
+        </manifest>
+        XML_WRAP);
     }
 }

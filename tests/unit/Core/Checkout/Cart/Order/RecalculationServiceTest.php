@@ -724,17 +724,13 @@ class RecalculationServiceTest extends TestCase
         $orderConverter
             ->expects($this->once())
             ->method('convertToOrder')
-            ->with(static::anything(), static::anything(), static::callback(static function (OrderConversionContext $context) {
-                return $context->shouldIncludeDeliveries();
-            }))
-            ->willReturnCallback(static function (Cart $cart, SalesChannelContext $context, OrderConversionContext $conversionContext) {
-                return CartTransformer::transform(
-                    $cart,
-                    $context,
-                    '',
-                    $conversionContext->shouldIncludePersistentData(),
-                );
-            });
+            ->with(static::anything(), static::anything(), static::callback(static fn (OrderConversionContext $context) => $context->shouldIncludeDeliveries()))
+            ->willReturnCallback(static fn (Cart $cart, SalesChannelContext $context, OrderConversionContext $conversionContext) => CartTransformer::transform(
+                $cart,
+                $context,
+                '',
+                $conversionContext->shouldIncludePersistentData(),
+            ));
 
         $recalculationService = new RecalculationService(
             $entityRepository,

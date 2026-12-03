@@ -66,9 +66,7 @@ class DefaultMediaResolverTest extends TestCase
             ->willReturn('image/jpeg');
 
         $this->filesystem->method('mimeType')
-            ->willReturnCallback(static function ($filePath) {
-                return $filePath === 'bundles/storefront/assets/default/cms/shopware' ? 'image/jpeg' : null;
-            });
+            ->willReturnCallback(static fn ($filePath) => $filePath === 'bundles/storefront/assets/default/cms/shopware' ? 'image/jpeg' : null);
 
         $result = $this->mediaResolver->getDefaultCmsMediaEntity('bundles/storefront/assets/default/cms/shopware');
 

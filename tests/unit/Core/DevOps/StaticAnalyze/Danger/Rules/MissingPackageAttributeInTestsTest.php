@@ -71,15 +71,15 @@ class MissingPackageAttributeInTestsTest extends TestCase
     #[TestDox('The suggestion resolves CoversClass through the use statements to the covered class\'s package')]
     public function testSuggestsPackageOfCoveredClass(): void
     {
-        $content = <<<'PHP'
-            use PHPUnit\Framework\Attributes\CoversClass;
-            use Shopware\Core\Checkout\Fixture\FixtureException;
-
-            #[CoversClass(FixtureException::class)]
-            class FixtureExceptionTest extends TestCase
-            {
-            }
-            PHP;
+        $content = <<<'PHP_WRAP'
+        use PHPUnit\Framework\Attributes\CoversClass;
+        use Shopware\Core\Checkout\Fixture\FixtureException;
+        
+        #[CoversClass(FixtureException::class)]
+        class FixtureExceptionTest extends TestCase
+        {
+        }
+        PHP_WRAP;
 
         $context = $this->runRule([new StubFile('tests/unit/Core/Checkout/Fixture/FixtureExceptionTest.php', File::STATUS_ADDED, $content)]);
 
@@ -106,15 +106,15 @@ class MissingPackageAttributeInTestsTest extends TestCase
     #[TestDox('The suggestion supports scoped package keys like fundamentals@after-sales')]
     public function testSuggestsScopedPackageKey(): void
     {
-        $content = <<<'PHP'
-            use PHPUnit\Framework\Attributes\CoversClass;
-            use Shopware\Core\Content\Fixture\ScopedEntity;
-
-            #[CoversClass(ScopedEntity::class)]
-            class ScopedEntityTest extends TestCase
-            {
-            }
-            PHP;
+        $content = <<<'PHP_WRAP'
+        use PHPUnit\Framework\Attributes\CoversClass;
+        use Shopware\Core\Content\Fixture\ScopedEntity;
+        
+        #[CoversClass(ScopedEntity::class)]
+        class ScopedEntityTest extends TestCase
+        {
+        }
+        PHP_WRAP;
 
         $context = $this->runRule([new StubFile('tests/unit/Core/Content/Fixture/ScopedEntityTest.php', File::STATUS_ADDED, $content)]);
 

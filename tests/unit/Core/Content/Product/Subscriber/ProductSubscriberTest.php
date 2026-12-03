@@ -590,9 +590,7 @@ class ProductSubscriberTest extends TestCase
         $measurementUnitConverter = $this->createMock(AbstractMeasurementUnitConverter::class);
         $measurementUnitConverter->expects($this->exactly(4))
             ->method('convert')
-            ->willReturnCallback(static function ($value, $from, $to) {
-                return new ConvertedUnit($value * 2.0, $to);
-            });
+            ->willReturnCallback(static fn ($value, $from, $to) => new ConvertedUnit($value * 2.0, $to));
 
         $requestStack = new RequestStack();
         $request = new Request();
@@ -628,9 +626,7 @@ class ProductSubscriberTest extends TestCase
 
         $command->expects($this->exactly(4))
             ->method('hasField')
-            ->willReturnCallback(static function ($field) {
-                return \in_array($field, ['width', 'height', 'length', 'weight'], true);
-            });
+            ->willReturnCallback(static fn ($field) => \in_array($field, ['width', 'height', 'length', 'weight'], true));
 
         $addPayloadCallCount = 0;
         $command->expects($this->exactly(4))
@@ -775,9 +771,7 @@ class ProductSubscriberTest extends TestCase
             ->willReturn($payload);
 
         $command->method('hasField')
-            ->willReturnCallback(static function ($field) use ($hasFieldReturns) {
-                return $hasFieldReturns[$field] ?? false;
-            });
+            ->willReturnCallback(static fn ($field) => $hasFieldReturns[$field] ?? false);
 
         if ($expectedConversions !== []) {
             $command->expects($this->exactly(\count($expectedConversions)))

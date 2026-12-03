@@ -43,7 +43,7 @@ trait OrderFixture
         $addressId = Uuid::randomHex();
         $orderLineItemId = Uuid::randomHex();
         $countryStateId = Uuid::randomHex();
-        $customerId = $customerId ?? Uuid::randomHex();
+        $customerId ??= Uuid::randomHex();
         $orderNumber = Uuid::randomHex();
         $deliveryId = Uuid::randomHex();
 

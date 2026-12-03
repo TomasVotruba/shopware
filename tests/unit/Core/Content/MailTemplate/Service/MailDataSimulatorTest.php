@@ -573,9 +573,7 @@ class MailDataSimulatorTest extends TestCase
         foreach ($definitions as $definition) {
             $definitionMap[$definition->getEntityName()] = $definition;
 
-            if (!isset($definitionMap[$definition->getClass()])) {
-                $definitionMap[$definition->getClass()] = $definition;
-            }
+            $definitionMap[$definition->getClass()] ??= $definition;
         }
 
         $definitionMap[SalesChannelDefinition::class] = $salesChannelDefinition;

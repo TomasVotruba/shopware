@@ -55,13 +55,11 @@ class RefreshHttpCacheMessageHandlerTest extends TestCase
         $this->kernel->expects($this->once())
             ->method('handle')
             ->with(
-                static::callback(static function (Request $request) {
-                    return $request->query->get('query') === 'value'
-                        && $request->attributes->get('attribute') === 'value'
-                        && $request->cookies->get('cookie') === 'value'
-                        && $request->server->get('HTTP_HOST') === 'example.com'
-                        && $request->hasSession(true);
-                }),
+                static::callback(static fn (Request $request) => $request->query->get('query') === 'value'
+                    && $request->attributes->get('attribute') === 'value'
+                    && $request->cookies->get('cookie') === 'value'
+                    && $request->server->get('HTTP_HOST') === 'example.com'
+                    && $request->hasSession(true)),
                 HttpKernelInterface::MAIN_REQUEST,
                 false
             )
@@ -180,10 +178,8 @@ class RefreshHttpCacheMessageHandlerTest extends TestCase
         $this->kernel->expects($this->once())
             ->method('handle')
             ->with(
-                static::callback(static function (Request $request) {
-                    return $request->hasSession(true)
-                        && $request->getSession() instanceof Session;
-                }),
+                static::callback(static fn (Request $request) => $request->hasSession(true)
+                    && $request->getSession() instanceof Session),
                 HttpKernelInterface::MAIN_REQUEST,
                 false
             )

@@ -693,11 +693,9 @@ class WebhookDispatchEndToEndTest extends TestCase
 
         // Route by URL so the test is independent of partition claim order — `claimNext` ties on
         // the partition_key hash, which is unpredictable.
-        $router = static function (RequestInterface $request): Response {
-            return str_contains($request->getUri()->getPath(), '/app-a')
-                ? new Response(500, [], '{"error":"fail"}')
-                : new Response(200);
-        };
+        $router = (static fn (RequestInterface $request): Response => str_contains($request->getUri()->getPath(), '/app-a')
+            ? new Response(500, [], '{"error":"fail"}')
+            : new Response(200));
         $mockHandler = static::getContainer()->get(MockHandler::class);
         static::assertInstanceOf(MockHandler::class, $mockHandler);
         $mockHandler->append($router, $router);

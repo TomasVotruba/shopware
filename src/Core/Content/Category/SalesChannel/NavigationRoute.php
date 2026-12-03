@@ -230,6 +230,6 @@ class NavigationRoute extends AbstractNavigationRoute
             return false;
         }
 
-        return mb_strpos($path, '|' . $rootId . '|') !== false;
+        return str_contains($path, '|' . $rootId . '|');
     }
 }

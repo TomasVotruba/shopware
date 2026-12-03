@@ -50,9 +50,7 @@ class SmtpOauthTokenProviderTest extends TestCase
         $cache->expects($this->once())
             ->method('get')
             ->with('email-token')
-            ->willReturnCallback(static function ($_, callable $callback) use ($cacheItem) {
-                return $callback($cacheItem);
-            });
+            ->willReturnCallback(static fn ($_, callable $callback) => $callback($cacheItem));
 
         $configService
             ->method('getString')
@@ -110,9 +108,7 @@ class SmtpOauthTokenProviderTest extends TestCase
         $cache->expects($this->once())
             ->method('get')
             ->with('email-token')
-            ->willReturnCallback(static function ($_, callable $callback) use ($cacheItem) {
-                return $callback($cacheItem);
-            });
+            ->willReturnCallback(static fn ($_, callable $callback) => $callback($cacheItem));
 
         $configService
             ->method('getString')

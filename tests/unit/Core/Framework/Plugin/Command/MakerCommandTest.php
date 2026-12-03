@@ -40,9 +40,7 @@ class MakerCommandTest extends TestCase
                 $stub = $stubCollection->get('src/Resources/config/services.php');
 
                 return $stub !== null && str_contains($stub->getContent() ?? '', 'Dummy content');
-            }), static::callback(static function (PluginScaffoldConfiguration $configuration) {
-                return $configuration->hasOption('foo') && $configuration->getOption('foo');
-            }));
+            }), static::callback(static fn (PluginScaffoldConfiguration $configuration) => $configuration->hasOption('foo') && $configuration->getOption('foo')));
 
         $pluginService = $this->createMock(PluginService::class);
         $pluginService->expects($this->once())

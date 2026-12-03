@@ -82,10 +82,8 @@ class ElasticsearchIndexingUtilsTest extends TestCase
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
             ->with(
-                static::callback(static function (string $sql): bool {
-                    return str_contains($sql, 'custom_field.include_in_search = 1')
-                        && str_contains($sql, 'custom_field.active = 1');
-                }),
+                static::callback(static fn (string $sql): bool => str_contains($sql, 'custom_field.include_in_search = 1')
+                    && str_contains($sql, 'custom_field.active = 1')),
                 static::anything(),
                 static::anything()
             )
@@ -124,16 +122,10 @@ class ElasticsearchIndexingUtilsTest extends TestCase
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
             ->with(
-                static::callback(static function (string $sql): bool {
-                    return str_contains($sql, 'custom_field.name IN (:fields)');
-                }),
-                static::callback(static function (array $params): bool {
-                    return \in_array('sorting_field', $params['fields'], true)
-                        && \in_array('stream_field', $params['fields'], true);
-                }),
-                static::callback(static function (array $types): bool {
-                    return isset($types['fields']) && $types['fields'] === ArrayParameterType::STRING;
-                })
+                static::callback(static fn (string $sql): bool => str_contains($sql, 'custom_field.name IN (:fields)')),
+                static::callback(static fn (array $params): bool => \in_array('sorting_field', $params['fields'], true)
+                    && \in_array('stream_field', $params['fields'], true)),
+                static::callback(static fn (array $types): bool => isset($types['fields']) && $types['fields'] === ArrayParameterType::STRING)
             )
             ->willReturn([
                 'sorting_field' => 'int',
@@ -231,13 +223,9 @@ class ElasticsearchIndexingUtilsTest extends TestCase
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
             ->with(
-                static::callback(static function (string $sql): bool {
-                    return str_contains($sql, 'custom_field.name IN (:fields)');
-                }),
-                static::callback(static function (array $params): bool {
-                    return \in_array('valid_field', $params['fields'], true)
-                        && \count($params['fields']) === 1;
-                }),
+                static::callback(static fn (string $sql): bool => str_contains($sql, 'custom_field.name IN (:fields)')),
+                static::callback(static fn (array $params): bool => \in_array('valid_field', $params['fields'], true)
+                    && \count($params['fields']) === 1),
                 static::anything()
             )
             ->willReturn([
@@ -324,13 +312,9 @@ class ElasticsearchIndexingUtilsTest extends TestCase
         $connection->expects($this->once())
             ->method('fetchAllKeyValue')
             ->with(
-                static::callback(static function (string $sql): bool {
-                    return str_contains($sql, 'custom_field.name IN (:fields)');
-                }),
-                static::callback(static function (array $params): bool {
-                    return \in_array('nested_field_a', $params['fields'], true)
-                        && \in_array('nested_field_b', $params['fields'], true);
-                }),
+                static::callback(static fn (string $sql): bool => str_contains($sql, 'custom_field.name IN (:fields)')),
+                static::callback(static fn (array $params): bool => \in_array('nested_field_a', $params['fields'], true)
+                    && \in_array('nested_field_b', $params['fields'], true)),
                 static::anything()
             )
             ->willReturn([

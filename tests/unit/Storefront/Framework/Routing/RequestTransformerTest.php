@@ -222,12 +222,10 @@ class RequestTransformerTest extends TestCase
         $resolver
             ->expects($this->once())
             ->method('resolveUrl')
-            ->with(static::callback(static function (SeoUrlRequestContext $context) use ($languageId, $salesChannelId): bool {
-                return $context->languageId === $languageId
-                    && $context->salesChannelId === $salesChannelId
-                    && $context->pathInfo === 'Main-product/SWDEMO10001'
-                    && $context->queryString === 'test=123';
-            }))
+            ->with(static::callback(static fn (SeoUrlRequestContext $context): bool => $context->languageId === $languageId
+                && $context->salesChannelId === $salesChannelId
+                && $context->pathInfo === 'Main-product/SWDEMO10001'
+                && $context->queryString === 'test=123'))
             ->willReturn(new ResolvedSeoUrl(pathInfo: '/detail/123', isCanonical: true));
 
         $domains = new DomainCollection();

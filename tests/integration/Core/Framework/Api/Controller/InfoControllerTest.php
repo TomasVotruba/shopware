@@ -684,9 +684,7 @@ class InfoControllerTest extends TestCase
         ];
 
         foreach ($expected as $event) {
-            $actualEvent = array_values(array_filter($response, static function ($x) use ($event) {
-                return $x['name'] === $event['name'];
-            }));
+            $actualEvent = array_values(array_filter($response, static fn ($x) => $x['name'] === $event['name']));
 
             static::assertNotCount(0, $actualEvent, 'Event with name "' . $event['name'] . '" not found');
             static::assertCount(1, $actualEvent);

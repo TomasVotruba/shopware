@@ -75,9 +75,7 @@ class CheapestPriceUpdaterTest extends TestCase
 
         $dispatcher->expects($this->once())
             ->method('dispatch')
-            ->with(static::callback(static function (ProductIndexerEvent $event) use ($context, $variantId) {
-                return $event->getIds() === [$variantId] && $event->getContext() === $context;
-            }));
+            ->with(static::callback(static fn (ProductIndexerEvent $event) => $event->getIds() === [$variantId] && $event->getContext() === $context));
 
         $updater->update($parentIds, $context);
     }

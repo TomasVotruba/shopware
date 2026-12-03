@@ -185,9 +185,7 @@ class VersionManager
         $writes = $this->buildWrites($commits, $versionId, $targetVersionId);
 
         $this->eventDispatcher->dispatch($event = new BeforeVersionMergeEvent($writes));
-        $writes = $event->filterWrites(static function ($operation) {
-            return $operation !== [];
-        });
+        $writes = $event->filterWrites(static fn ($operation) => $operation !== []);
 
         // execute writes and get access to the write result to dispatch events later on
         $result = $this->executeWrites($writes, $targetContext);

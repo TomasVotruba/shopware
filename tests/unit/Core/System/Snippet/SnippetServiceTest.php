@@ -376,14 +376,10 @@ class SnippetServiceTest extends TestCase
         $snippetSetCollection->add($snippetSet);
 
         $snippetSetRepository = new StaticEntityRepository([
-            static function ($criteria, $context) use ($snippetSetCollection) {
-                return $snippetSetCollection;
-            },
+            static fn ($criteria, $context) => $snippetSetCollection,
         ]);
         $snippetRepository = new StaticEntityRepository([
-            static function ($criteria, $context) {
-                return new SnippetCollection();
-            },
+            static fn ($criteria, $context) => new SnippetCollection(),
         ]);
 
         $this->connection->expects($this->never())->method('fetchOne');
@@ -526,10 +522,10 @@ class SnippetServiceTest extends TestCase
         $snippetRepository ??= StaticEntityRepository::of(SnippetCollection::class);
         $snippetSetRepository ??= StaticEntityRepository::of(SnippetSetCollection::class);
 
-        $snippetFileCollection = $snippetFileCollection ?? $this->snippetCollection;
-        $connection = $connection ?? $this->connection;
-        $snippetFilterFactory = $snippetFilterFactory ?? static::createStub(SnippetFilterFactory::class);
-        $extensionDispatcher = $extensionDispatcher ?? new ExtensionDispatcher(new EventDispatcher());
+        $snippetFileCollection ??= $this->snippetCollection;
+        $connection ??= $this->connection;
+        $snippetFilterFactory ??= static::createStub(SnippetFilterFactory::class);
+        $extensionDispatcher ??= new ExtensionDispatcher(new EventDispatcher());
 
         return new SnippetService(
             $connection,

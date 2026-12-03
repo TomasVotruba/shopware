@@ -105,9 +105,7 @@ class CronIntervalFieldSerializerTest extends TestCase
         $validator
             ->expects($this->exactly(2))
             ->method('validate')
-            ->with($data->getValue(), static::callback(static function ($constraint): bool {
-                return $constraint instanceof NotNull || ($constraint instanceof Type && $constraint->type === CronExpression::class);
-            }))
+            ->with($data->getValue(), static::callback(static fn ($constraint): bool => $constraint instanceof NotNull || ($constraint instanceof Type && $constraint->type === CronExpression::class)))
             ->willReturn(new ConstraintViolationList([new ConstraintViolation('error', 'error', [], '', 'key', 'value')]));
 
         static::expectException(WriteConstraintViolationException::class);

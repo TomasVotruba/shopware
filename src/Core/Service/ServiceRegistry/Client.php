@@ -208,7 +208,7 @@ class Client implements ResetInterface
             }
 
             return $content;
-        } catch (ExceptionInterface $e) {
+        } catch (ExceptionInterface) {
             return null;
         }
     }

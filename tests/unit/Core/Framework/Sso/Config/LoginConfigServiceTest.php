@@ -430,9 +430,7 @@ class LoginConfigServiceTest extends TestCase
     public function createLoginConfigService(array $rawConfig, bool $passwordRecoveryEnabled = true): LoginConfigService
     {
         $router = static::createStub(RouterInterface::class);
-        $router->method('generate')->willReturnCallback(static function ($name, $parameter) {
-            return $name . '?' . \http_build_query($parameter);
-        });
+        $router->method('generate')->willReturnCallback(static fn ($name, $parameter) => $name . '?' . \http_build_query($parameter));
 
         // @phpstan-ignore argument.type (The LoginConfigService parameter1 expects a specific array which we were unable to provide for testing purposes)
         return new LoginConfigService($rawConfig, $router, $passwordRecoveryEnabled);

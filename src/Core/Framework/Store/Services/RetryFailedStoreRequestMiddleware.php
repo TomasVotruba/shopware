@@ -27,9 +27,7 @@ class RetryFailedStoreRequestMiddleware implements MiddlewareInterface
             return $retries < self::NUMBER_OF_RETRIES_ON_SERVER_ERROR && $statusCode >= 500 && $statusCode < 600;
         };
 
-        $delay = function (int $retries, ?ResponseInterface $response = null, ?RequestInterface $request = null): int {
-            return 2 ** ($retries - 1) * 5000;
-        };
+        $delay = (fn (int $retries, ?ResponseInterface $response = null, ?RequestInterface $request = null): int => 2 ** ($retries - 1) * 5000);
 
         return new RetryMiddleware($decider, $handler, $delay);
     }

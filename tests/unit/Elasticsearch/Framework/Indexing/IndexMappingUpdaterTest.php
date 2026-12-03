@@ -148,9 +148,7 @@ class IndexMappingUpdaterTest extends TestCase
             ->willReturn(['foo' => '1']);
 
         $elasticsearchHelper->expects($this->once())->method('logAndThrowException')->with(
-            static::callback(static function (ElasticsearchProductException $exception) {
-                return $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.';
-            }),
+            static::callback(static fn (ElasticsearchProductException $exception) => $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.'),
         );
 
         $storage = $this->createMock(AbstractKeyValueStorage::class);
@@ -300,9 +298,7 @@ class IndexMappingUpdaterTest extends TestCase
             ->willReturn(['foo' => '1']);
 
         $elasticsearchHelper->expects($this->once())->method('logAndThrowException')->with(
-            static::callback(static function (NotFoundHttpException $exception) {
-                return $exception->getMessage() === 'no such index [index]';
-            }),
+            static::callback(static fn (NotFoundHttpException $exception) => $exception->getMessage() === 'no such index [index]'),
         );
 
         $storage = $this->createMock(AbstractKeyValueStorage::class);
@@ -354,9 +350,7 @@ class IndexMappingUpdaterTest extends TestCase
             ->willReturn(['foo' => '1']);
 
         $elasticsearchHelper->expects($this->once())->method('logAndThrowException')->with(
-            static::callback(static function (ElasticsearchProductException $exception) {
-                return $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.';
-            }),
+            static::callback(static fn (ElasticsearchProductException $exception) => $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.'),
         );
 
         $storage = $this->createMock(AbstractKeyValueStorage::class);
@@ -413,9 +407,7 @@ class IndexMappingUpdaterTest extends TestCase
             ->willReturn(['foo' => '1']);
 
         $elasticsearchHelper->expects($this->once())->method('logAndThrowException')->with(
-            static::callback(static function (ElasticsearchProductException $exception) {
-                return $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.';
-            }),
+            static::callback(static fn (ElasticsearchProductException $exception) => $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.'),
         );
 
         $storage = $this->createMock(AbstractKeyValueStorage::class);
@@ -472,9 +464,7 @@ class IndexMappingUpdaterTest extends TestCase
             ->willReturn(['foo' => '1']);
 
         $elasticsearchHelper->expects($this->once())->method('logAndThrowException')->with(
-            static::callback(static function (ElasticsearchProductException $exception) {
-                return $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.';
-            }),
+            static::callback(static fn (ElasticsearchProductException $exception) => $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.'),
         );
 
         $storage = $this->createMock(AbstractKeyValueStorage::class);

@@ -1208,9 +1208,7 @@ class WebhookManagerTest extends TestCase
 
                 return true;
             }))
-            ->willReturnCallback(static function (WebhookEventMessage $message) {
-                return new Envelope($message);
-            });
+            ->willReturnCallback(static fn (WebhookEventMessage $message) => new Envelope($message));
 
         Feature::withFeatureDisabled('WEBHOOKS_REWORK', function () use ($client, $event, $bus): void {
             $this->getManager($client, false, bus: $bus)->dispatch($event);
@@ -1239,9 +1237,7 @@ class WebhookManagerTest extends TestCase
 
                 return true;
             }))
-            ->willReturnCallback(static function (WebhookEventMessage $message) {
-                return new Envelope($message);
-            });
+            ->willReturnCallback(static fn (WebhookEventMessage $message) => new Envelope($message));
 
         Feature::withFeatureDisabled('WEBHOOKS_REWORK', function () use ($client, $event, $bus): void {
             $this->getManager($client, false, bus: $bus)->dispatch($event);
@@ -1721,7 +1717,7 @@ class WebhookManagerTest extends TestCase
 
         static::assertNotNull($app);
 
-        $webhooks = $webhooks ?? [
+        $webhooks ??= [
             [
                 'name' => 'hook1',
                 'event_name' => CustomerLoginEvent::EVENT_NAME,

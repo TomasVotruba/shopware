@@ -52,16 +52,14 @@ class ProductSearchQueryBuilder extends AbstractProductSearchQueryBuilder
             throw ElasticsearchException::emptyQuery();
         }
 
-        $configs = array_map(static function (array $item): SearchFieldConfig {
-            return new SearchFieldConfig(
-                $item['field'],
-                $item['ranking'],
-                (bool) $item['tokenize'],
-                (bool) $item['and_logic'],
-                true,
-                (bool) $item['use_exact_subfield'],
-            );
-        }, $searchConfig);
+        $configs = array_map(static fn (array $item): SearchFieldConfig => new SearchFieldConfig(
+            $item['field'],
+            $item['ranking'],
+            (bool) $item['tokenize'],
+            (bool) $item['and_logic'],
+            true,
+            (bool) $item['use_exact_subfield'],
+        ), $searchConfig);
 
         // For an OR multi-word search, keep n-gram (substring) matching off: a single query word
         // matching inside an unrelated word (e.g. "line" in "Portaline") is noise. n-gram stays on

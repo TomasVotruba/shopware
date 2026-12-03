@@ -282,11 +282,9 @@ class ElasticsearchProductDefinition extends AbstractElasticsearchDefinition
                 'isCloseout' => (bool) $item['isCloseout'],
                 'shippingFree' => (bool) $item['shippingFree'],
                 'markAsTopseller' => (bool) $item['markAsTopseller'],
-                'visibilities' => array_map(static function (array $visibility) {
-                    return array_merge([
-                        '_count' => 1,
-                    ], $visibility);
-                }, $visibilities),
+                'visibilities' => array_map(static fn (array $visibility) => array_merge([
+                    '_count' => 1,
+                ], $visibility), $visibilities),
                 'availableStock' => (int) $item['availableStock'],
                 'productNumber' => array_filter([$item['productNumber'], $item['parentProductNumber'] ?? null]),
                 'ean' => $item['ean'],
@@ -306,13 +304,11 @@ class ElasticsearchProductDefinition extends AbstractElasticsearchDefinition
                 'categoryTree' => ElasticsearchIndexingUtils::parseJson($item, 'categoryTree'),
                 'categoriesRo' => array_values(array_map(static fn (string $categoryId) => ['id' => $categoryId, '_count' => 1], ElasticsearchIndexingUtils::parseJson($item, 'categoryTree'))),
                 'taxId' => $item['taxId'],
-                'tags' => array_filter(array_map(static function (array $tag) {
-                    return ($tag['id'] ?? '') === '' ? null : [
-                        'id' => $tag['id'],
-                        'name' => ElasticsearchIndexingUtils::stripText($tag['name'] ?? ''),
-                        '_count' => 1,
-                    ];
-                }, ElasticsearchIndexingUtils::parseJson($item, 'tags'))),
+                'tags' => array_filter(array_map(static fn (array $tag) => ($tag['id'] ?? '') === '' ? null : [
+                    'id' => $tag['id'],
+                    'name' => ElasticsearchIndexingUtils::stripText($tag['name'] ?? ''),
+                    '_count' => 1,
+                ], ElasticsearchIndexingUtils::parseJson($item, 'tags'))),
                 'parentId' => $item['parentId'],
                 'coverId' => $item['coverId'],
                 'documents' => $productDocuments[$id] ?? [],
@@ -328,18 +324,14 @@ class ElasticsearchProductDefinition extends AbstractElasticsearchDefinition
                     'name' => ElasticsearchFieldMapper::translated(field: 'deliveryTimeName', items: $translation),
                     '_count' => 1,
                 ],
-                'properties' => array_values(array_map(static function (string $propertyId) use ($groups) {
-                    return array_merge([
-                        'id' => $propertyId,
-                        '_count' => 1,
-                    ], $groups[$propertyId] ?? []);
-                }, ElasticsearchIndexingUtils::parseJson($item, 'propertyIds'))),
-                'options' => array_values(array_map(static function (string $optionId) use ($groups) {
-                    return array_merge([
-                        'id' => $optionId,
-                        '_count' => 1,
-                    ], $groups[$optionId] ?? []);
-                }, ElasticsearchIndexingUtils::parseJson($item, 'optionIds'))),
+                'properties' => array_values(array_map(static fn (string $propertyId) => array_merge([
+                    'id' => $propertyId,
+                    '_count' => 1,
+                ], $groups[$propertyId] ?? []), ElasticsearchIndexingUtils::parseJson($item, 'propertyIds'))),
+                'options' => array_values(array_map(static fn (string $optionId) => array_merge([
+                    'id' => $optionId,
+                    '_count' => 1,
+                ], $groups[$optionId] ?? []), ElasticsearchIndexingUtils::parseJson($item, 'optionIds'))),
                 'categoryIds' => ElasticsearchIndexingUtils::parseJson($item, 'categoryIds'),
                 'optionIds' => ElasticsearchIndexingUtils::parseJson($item, 'optionIds'),
                 'propertyIds' => ElasticsearchIndexingUtils::parseJson($item, 'propertyIds'),

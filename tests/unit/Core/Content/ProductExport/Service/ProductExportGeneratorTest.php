@@ -315,9 +315,7 @@ class ProductExportGeneratorTest extends TestCase
 
         $this->productExportRender->expects($this->once())
             ->method('renderBody')
-            ->with($productExport, $context, static::callback(static function (array $data) use ($product): bool {
-                return isset($data['product']) && $data['product'] === $product;
-            }))
+            ->with($productExport, $context, static::callback(static fn (array $data): bool => isset($data['product']) && $data['product'] === $product))
             ->willReturn('{"url":"https:\\/\\/example.com\\/product\\/1","title":"Product"}');
         $this->productExportRender->expects($this->never())->method('renderHeader');
         $this->productExportRender->expects($this->never())->method('renderFooter');

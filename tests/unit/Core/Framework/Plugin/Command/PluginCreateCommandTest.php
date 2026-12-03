@@ -498,11 +498,9 @@ class PluginCreateCommandTest extends TestCase
             ->method('write')
             ->with(
                 static::anything(),
-                static::callback(static function (PluginScaffoldConfiguration $configuration) use ($directory, $namespace): bool {
-                    return $configuration->name === 'TestPlugin'
-                        && $configuration->namespace === $namespace
-                        && $configuration->directory === $directory;
-                }),
+                static::callback(static fn (PluginScaffoldConfiguration $configuration): bool => $configuration->name === 'TestPlugin'
+                    && $configuration->namespace === $namespace
+                    && $configuration->directory === $directory),
             );
 
         return $writer;

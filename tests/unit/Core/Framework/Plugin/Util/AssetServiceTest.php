@@ -396,9 +396,7 @@ class AssetServiceTest extends TestCase
         $filesystem
             ->expects($this->exactly(\count($expectedDeletes)))
             ->method('delete')
-            ->with(static::callback(static function (string $path) use ($expectedDeletes) {
-                return $path === array_pop($expectedDeletes);
-            }));
+            ->with(static::callback(static fn (string $path) => $path === array_pop($expectedDeletes)));
 
         $expectedManifestFiles = [
             'one.js' => '9b88085012a490e232336863bf269917',

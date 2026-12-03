@@ -30,7 +30,7 @@ class VersionParser
         $fallbackVersion = (string) EnvironmentHelper::getVariable('SW_FAKE_VERSION', Kernel::SHOPWARE_FALLBACK_VERSION);
 
         // does not come from composer, was set manually
-        if ($version === null || mb_strpos($version, '@') === false) {
+        if ($version === null || !str_contains($version, '@')) {
             return [
                 'version' => $fallbackVersion,
                 'revision' => str_repeat('0', 32),

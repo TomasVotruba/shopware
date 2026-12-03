@@ -47,7 +47,7 @@ class SystemConfigValidatorTest extends TestCase
 
         try {
             $systemConfigValidation->validate($inputValues, $contextMock);
-        } catch (ConstraintViolationException $exception) {
+        } catch (ConstraintViolationException) {
             $exceptionThrown = true;
         }
 
@@ -101,7 +101,7 @@ class SystemConfigValidatorTest extends TestCase
 
         try {
             $systemConfigValidation->validate($inputValues, $contextMock);
-        } catch (ConstraintViolationException $exception) {
+        } catch (ConstraintViolationException) {
             $exceptionThrown = true;
         }
 

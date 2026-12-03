@@ -65,10 +65,10 @@ class StagingExtensionHandlerTest extends TestCase
         $dataProvider
             ->expects($this->once())
             ->method('getInstalledExtensions')
-            ->willReturnCallback(static function (Context $passedContext, bool $loadCloudExtensions, $criteria) use ($extensions) {
+            ->willReturnCallback(
                 // The handler passes a Criteria filtered by names; we just return our collection
-                return $extensions;
-            });
+                static fn (Context $passedContext, bool $loadCloudExtensions, $criteria) => $extensions
+            );
 
         $lifecycle = $this->createMock(ExtensionLifecycleService::class);
         $lifecycle
@@ -114,9 +114,7 @@ class StagingExtensionHandlerTest extends TestCase
         $io = $this->createMock(SymfonyStyle::class);
         $io->expects($this->atLeastOnce())
             ->method('warning')
-            ->with(static::callback(static function (string $message): bool {
-                return str_contains($message, 'not found') && str_contains($message, 'MissingExtension');
-            }));
+            ->with(static::callback(static fn (string $message): bool => str_contains($message, 'not found') && str_contains($message, 'MissingExtension')));
 
         $handler = new StagingExtensionHandler(
             static::createStub(Kernel::class),
@@ -156,9 +154,7 @@ class StagingExtensionHandlerTest extends TestCase
         $io = $this->createMock(SymfonyStyle::class);
         $io->expects($this->atLeastOnce())
             ->method('comment')
-            ->with(static::callback(static function (string $message): bool {
-                return str_contains($message, 'already inactive') && str_contains($message, 'AlreadyInactive');
-            }));
+            ->with(static::callback(static fn (string $message): bool => str_contains($message, 'already inactive') && str_contains($message, 'AlreadyInactive')));
 
         $handler = new StagingExtensionHandler(
             static::createStub(Kernel::class),

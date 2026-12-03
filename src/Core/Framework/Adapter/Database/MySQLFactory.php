@@ -144,9 +144,7 @@ class MySQLFactory
     {
         $replicaUrl = (string) EnvironmentHelper::getVariable('DATABASE_REPLICA_0_URL');
         if ($replicaUrl !== '') {
-            if (!isset($parameters['wrapperClass'])) {
-                $parameters['wrapperClass'] = PrimaryReadReplicaConnection::class;
-            }
+            $parameters['wrapperClass'] ??= PrimaryReadReplicaConnection::class;
 
             // Keep the replica connection distinct from the primary one, so
             // ReplicaConnectionResetter can switch back to the replica between
@@ -187,9 +185,7 @@ class MySQLFactory
     {
         $dsnParameters = $dsnParser->parse($url);
 
-        $dsnParameters['driverOptions'] = array_map(static function (mixed $value): mixed {
-            return self::castValue($value);
-        }, $dsnParameters['driverOptions'] ?? []);
+        $dsnParameters['driverOptions'] = array_map(static fn (mixed $value): mixed => self::castValue($value), $dsnParameters['driverOptions'] ?? []);
 
         return $dsnParameters;
     }

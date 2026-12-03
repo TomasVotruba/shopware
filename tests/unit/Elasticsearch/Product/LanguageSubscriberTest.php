@@ -191,9 +191,7 @@ class LanguageSubscriberTest extends TestCase
         $esHelper->expects($this->once())->method('allowIndexing')->willReturn(true);
         $esHelper->expects($this->once())->method('getIndexName')->willReturn('sw_product');
         $esHelper->expects($this->once())->method('logAndThrowException')->with(
-            static::callback(static function (ElasticsearchProductException $exception): bool {
-                return $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.';
-            }),
+            static::callback(static fn (ElasticsearchProductException $exception): bool => $exception->getMessage() === 'One or more fields already exist in the index with different types. Please reset the index and rebuild it.'),
         )->willReturn(false);
 
         $writeResult = new EntityWriteResult(Uuid::randomHex(), [], LanguageDefinition::ENTITY_NAME, EntityWriteResult::OPERATION_INSERT);

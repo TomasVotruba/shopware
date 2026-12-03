@@ -975,7 +975,7 @@ class CriteriaParser
 
     private function getNestedPath(EntityDefinition $definition, string $accessor): ?string
     {
-        if (mb_strpos($accessor, $definition->getEntityName() . '.') === false) {
+        if (!str_contains($accessor, $definition->getEntityName() . '.')) {
             $accessor = $definition->getEntityName() . '.' . $accessor;
         }
 

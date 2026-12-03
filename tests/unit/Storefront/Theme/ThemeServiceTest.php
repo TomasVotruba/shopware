@@ -476,16 +476,14 @@ class ThemeServiceTest extends TestCase
         $context = $this->context;
         $messageBus = $this->createMock(MessageBus::class);
         $messageBus->expects($this->once())->method('dispatch')
-            ->willReturnCallback(static function () use ($themeId, $context): Envelope {
-                return new Envelope(
-                    new CompileThemeMessage(
-                        TestDefaults::SALES_CHANNEL,
-                        $themeId,
-                        true,
-                        $context
-                    )
-                );
-            });
+            ->willReturnCallback(static fn (): Envelope => new Envelope(
+                new CompileThemeMessage(
+                    TestDefaults::SALES_CHANNEL,
+                    $themeId,
+                    true,
+                    $context
+                )
+            ));
 
         $this->systemConfigMock->method('get')->willReturn(true);
 

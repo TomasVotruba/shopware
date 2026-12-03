@@ -321,7 +321,7 @@ class EntityWriter implements EntityWriterInterface
                 ->first();
 
             $flag = $associationField->getFlag(SetNullOnDelete::class);
-            $isEnforced = $flag !== null ? $flag->isEnforcedByConstraint() : true;
+            $isEnforced = $flag?->isEnforcedByConstraint() ?? true;
 
             foreach ($restrictions as $key) {
                 $payload = [($affectedDefinition->getPrimaryKeys()->first()?->getPropertyName() ?? 'id') => Uuid::fromHexToBytes($key), $field => null];

@@ -556,13 +556,11 @@ class ProductCartProcessorTest extends TestCase
 
     public function testDataContextHashIsIndependentOfTheOrderPartsAreAdded(): void
     {
-        $hash = function (array $order): ?string {
-            return $this->collectDataContextHash(static function (ProductCartDataContextHashEvent $event) use ($order): void {
-                foreach ($order as $name) {
-                    $event->addPart($name, $name);
-                }
-            });
-        };
+        $hash = (fn (array $order): ?string => $this->collectDataContextHash(static function (ProductCartDataContextHashEvent $event) use ($order): void {
+            foreach ($order as $name) {
+                $event->addPart($name, $name);
+            }
+        }));
 
         static::assertSame($hash(['a', 'b']), $hash(['b', 'a']));
     }

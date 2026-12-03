@@ -55,10 +55,8 @@ abstract class AbstractProviderTestCase extends TestCase
             ->expects($this->once())
             ->method('dispatch')
             ->with(
-                static::callback(function ($event) {
-                    return $event instanceof MailFlowDataCriteriaEvent
-                        && $event->entityName === $this->getEntityName();
-                }),
+                static::callback(fn ($event) => $event instanceof MailFlowDataCriteriaEvent
+                    && $event->entityName === $this->getEntityName()),
                 'mail-flow.data.' . $this->getEntityName() . '.criteria.event'
             );
 

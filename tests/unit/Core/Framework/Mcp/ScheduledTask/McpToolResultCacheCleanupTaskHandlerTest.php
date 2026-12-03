@@ -30,9 +30,7 @@ class McpToolResultCacheCleanupTaskHandlerTest extends TestCase
         $storage = $this->createMock(ToolResultCacheStorage::class);
         $storage->expects($this->once())
             ->method('deleteOlderThan')
-            ->with(static::callback(static function (\DateTimeInterface $threshold) use ($expectedThreshold): bool {
-                return $threshold->format('Y-m-d H:i:s') === $expectedThreshold->format('Y-m-d H:i:s');
-            }));
+            ->with(static::callback(static fn (\DateTimeInterface $threshold): bool => $threshold->format('Y-m-d H:i:s') === $expectedThreshold->format('Y-m-d H:i:s')));
 
         $handler = new McpToolResultCacheCleanupTaskHandler(
             static::createStub(EntityRepository::class),
@@ -54,9 +52,7 @@ class McpToolResultCacheCleanupTaskHandlerTest extends TestCase
         $storage = $this->createMock(ToolResultCacheStorage::class);
         $storage->expects($this->once())
             ->method('deleteOlderThan')
-            ->with(static::callback(static function (\DateTimeInterface $threshold) use ($now, $ttlSeconds): bool {
-                return $threshold->format('Y-m-d H:i:s') === $now->modify(\sprintf('-%d seconds', $ttlSeconds))->format('Y-m-d H:i:s');
-            }))
+            ->with(static::callback(static fn (\DateTimeInterface $threshold): bool => $threshold->format('Y-m-d H:i:s') === $now->modify(\sprintf('-%d seconds', $ttlSeconds))->format('Y-m-d H:i:s')))
             ->willReturn(7);
 
         $mcpLogger = $this->createMock(LoggerInterface::class);

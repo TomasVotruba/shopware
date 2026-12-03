@@ -35,9 +35,7 @@ class Uuid
      */
     public static function randomBytes(): string
     {
-        if (self::$generator === null) {
-            self::$generator = new UnixTimeGenerator((new RandomGeneratorFactory())->getGenerator());
-        }
+        self::$generator ??= new UnixTimeGenerator((new RandomGeneratorFactory())->getGenerator());
         $bytes = self::$generator->generate();
 
         $bytes[6] = \chr((\ord($bytes[6]) & 0x0F) | 0x70);
@@ -77,9 +75,7 @@ class Uuid
      */
     public static function fromBytesToHexList(array $bytesList): array
     {
-        return array_map(static function ($bytes) {
-            return self::fromBytesToHex($bytes);
-        }, $bytesList);
+        return array_map(static fn ($bytes) => self::fromBytesToHex($bytes), $bytesList);
     }
 
     /**
@@ -91,9 +87,7 @@ class Uuid
      */
     public static function fromHexToBytesList(array $uuids): array
     {
-        return array_map(static function ($uuid) {
-            return self::fromHexToBytes($uuid);
-        }, $uuids);
+        return array_map(static fn ($uuid) => self::fromHexToBytes($uuid), $uuids);
     }
 
     /**

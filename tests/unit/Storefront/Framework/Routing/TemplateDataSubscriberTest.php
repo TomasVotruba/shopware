@@ -177,9 +177,7 @@ class TemplateDataSubscriberTest extends TestCase
         $this->hreflangLoader
             ->expects($this->once())
             ->method('load')
-            ->with(static::callback(static function (HreflangLoaderParameter $parameter) use ($canonicalProductId): bool {
-                return $parameter->getRouteParameters()['productId'] === $canonicalProductId;
-            }))
+            ->with(static::callback(static fn (HreflangLoaderParameter $parameter): bool => $parameter->getRouteParameters()['productId'] === $canonicalProductId))
             ->willReturn(new HreflangCollection());
 
         $this->subscriber->addHreflang($event);
@@ -210,9 +208,7 @@ class TemplateDataSubscriberTest extends TestCase
         $this->hreflangLoader
             ->expects($this->once())
             ->method('load')
-            ->with(static::callback(static function (HreflangLoaderParameter $parameter) use ($productId): bool {
-                return $parameter->getRouteParameters()['productId'] === $productId;
-            }))
+            ->with(static::callback(static fn (HreflangLoaderParameter $parameter): bool => $parameter->getRouteParameters()['productId'] === $productId))
             ->willReturn(new HreflangCollection());
 
         $this->subscriber->addHreflang($event);
@@ -244,9 +240,7 @@ class TemplateDataSubscriberTest extends TestCase
         $this->hreflangLoader
             ->expects($this->once())
             ->method('load')
-            ->with(static::callback(static function (HreflangLoaderParameter $parameter) use ($variantProductId): bool {
-                return $parameter->getRouteParameters()['productId'] === $variantProductId;
-            }))
+            ->with(static::callback(static fn (HreflangLoaderParameter $parameter): bool => $parameter->getRouteParameters()['productId'] === $variantProductId))
             ->willReturn(new HreflangCollection());
 
         $this->subscriber->addHreflang($event);

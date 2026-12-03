@@ -465,11 +465,11 @@ SVG);
 
     public function testSvgWithKnownPublicDoctypePassesValidation(): void
     {
-        $file = $this->createSvgFile(<<<'SVG'
-<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" >
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10H0z"/></svg>
-SVG);
+        $file = $this->createSvgFile(<<<'SVG_WRAP'
+        <?xml version="1.0" standalone="no"?>
+        <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10H0z"/></svg>
+        SVG_WRAP);
 
         try {
             $this->validator->validate($file);
@@ -482,13 +482,13 @@ SVG);
 
     public function testSvgDoctypeWithInternalSubsetIsRejected(): void
     {
-        $file = $this->createSvgFile(<<<'SVG'
-<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
-    <!ENTITY local "value">
-]>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10H0z"/></svg>
-SVG);
+        $file = $this->createSvgFile(<<<'SVG_WRAP'
+        <?xml version="1.0" standalone="no"?>
+        <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+            <!ENTITY local "value">
+        ]>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10H0z"/></svg>
+        SVG_WRAP);
 
         try {
             $this->expectExceptionObject(MediaException::invalidFile('SVG files with active content are not allowed.' . \PHP_EOL . 'Node types not allowed: svg'));
