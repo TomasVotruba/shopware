@@ -7,6 +7,7 @@
  * where a component and a service differ.
  */
 import type { BcChangeKind, Marker } from '../../../../eslint-rules/deprecation-rules/utils/api-markers';
+import { SNIPPET_MARKER_FILE } from '../../../public-api-source-files';
 import type { FlagContext } from '../../model/flag-states';
 import {
     CALLABLE_KINDS,
@@ -165,14 +166,21 @@ function label(kind: MemberKind): string {
 }
 
 /** What a finding about a removed member says, besides what a plugin notices of it, and what announces it. */
+/** A member that is gone, and the new member that probably replaces it. */
+interface Removed {
+    kind: MemberKind;
+    name: string;
+    rename: string | undefined;
+}
+
 interface RemovalPolicy {
     markers: (member: Pick<Member, 'kind' | 'name'>, facts: UnitFacts) => Marker[];
     /** How the finding says that the member is gone. */
     gone: (kind: MemberKind, name: string) => string;
     /** The comment that the fix adds, as the source of the member writes it. */
-    marker: (rename: string | undefined, flags: FlagContext) => string;
+    marker: (removed: Removed, flags: FlagContext) => string;
     /** `marker` is that comment. */
-    fix: (removed: { kind: MemberKind; name: string; rename: string | undefined }, marker: string) => string;
+    fix: (removed: Removed, marker: string) => string;
     /** What the author of a new member of the kind can do about it being public. */
     additionFix?: string;
 }
@@ -181,7 +189,7 @@ interface RemovalPolicy {
 const IN_SCRIPT: RemovalPolicy = {
     markers: announcingMarkers,
     gone: (kind) => `The ${label(kind)} is gone`,
-    marker: (rename, flags) => scriptComment(rename === undefined ? removalTag(flags) : renameTag(rename, flags)),
+    marker: ({ rename }, flags) => scriptComment(rename === undefined ? removalTag(flags) : renameTag(rename, flags)),
     fix: ({ kind, name, rename }, marker) =>
         rename === undefined ? removalFix(label(kind), marker) : `pattern "Rename". Keep ${name} and mark it ${marker}.`,
     additionFix: ADDITION_FIX,
@@ -195,7 +203,7 @@ function goneByName(kind: MemberKind, name: string): string {
 const IN_TEMPLATE: RemovalPolicy = {
     markers: enclosingDeprecations,
     gone: goneByName,
-    marker: (_rename, flags) => twigComment(removalTag(flags)),
+    marker: (_removed, flags) => twigComment(removalTag(flags)),
     fix: ({ kind }, marker) =>
         `keep the ${label(kind)}, or remove it with the block around it once that block is marked ${marker}.`,
 };
@@ -206,6 +214,23 @@ const IN_TEMPLATE: RemovalPolicy = {
  * the whole script or registration, so the finding names the member.
  */
 const NAMED_IN_SCRIPT: RemovalPolicy = { ...IN_SCRIPT, gone: goneByName };
+
+const MARKER_FILE = `${SNIPPET_MARKER_FILE} in its snippet folder`;
+
+/**
+ * A snippet key has no comment, so `deprecated.json` beside its English snippets holds its marker. A plugin
+ * cannot hide a key either, so its addition has no fix.
+ */
+const IN_SNIPPET_FOLDER: RemovalPolicy = {
+    markers: announcingMarkers,
+    gone: goneByName,
+    marker: ({ name, rename }, flags) =>
+        `"${name}": "${rename === undefined ? removalTag(flags) : renameTag(rename, flags)}"`,
+    fix: ({ name, rename }, marker) =>
+        rename === undefined
+            ? `pattern "Removal". Keep the snippet key and add ${marker} to ${MARKER_FILE}.`
+            : `pattern "Rename". Keep ${name} and add ${marker} to ${MARKER_FILE}.`,
+};
 
 /**
  * How the break check treats a member that comes or goes, per kind. `effect` is what a plugin notices when the
@@ -291,6 +316,11 @@ const COMING_AND_GOING: Record<
         removal: NAMED_IN_SCRIPT,
         isAddition: true,
     },
+    snippet: {
+        effect: (name) => `plugin code that translates ${name} shows the key instead of a text`,
+        removal: IN_SNIPPET_FOLDER,
+        isAddition: true,
+    },
     position: {
         effect: (name) => `what extensions add at ${name} through the Extension SDK is no longer rendered`,
         removal: IN_TEMPLATE,
@@ -355,7 +385,7 @@ function memberMissing(kind: MemberKind): Rule {
                 rename: possibleRename(removed, base, head),
             })),
         texts: ({ name, rename }, { flags, states, use }) => {
-            const marker = removal.marker(rename, flags);
+            const marker = removal.marker({ kind, name, rename }, flags);
 
             return {
                 headline: `The ${label(kind)} ${name} is gone${inMajorState(states)}`,
@@ -1050,26 +1080,30 @@ const positionKindChanged = rule({
     }),
 });
 
-type RouteChange<Detail> = (was: Member<'route'>, now: Member<'route'>) => Detail | null;
+type KeptChange<Kind extends MemberKind, Detail> = (was: Member<Kind>, now: Member<Kind>) => Detail | null;
 
 /**
- * A rule about a route that both commits have, in whatever module. `change` reads what the texts need from the
- * route at both commits, `null` when the rule has nothing to say about it.
+ * A rule about a member of the kind that both commits have, for a name that all units share in whatever unit.
+ * `change` reads what the texts need from the member at both commits, `null` when the rule has nothing to say
+ * about it.
  */
-function routeRule<Detail extends object, Group extends 'Break' | 'Info'>({
-    change,
-    ...definition
-}: Pick<RuleDefinition<Detail & { name: string }, Group>, 'id' | 'group' | 'texts'> & {
-    change: RouteChange<Detail>;
-}): Rule {
+function keptMemberRule<Kind extends MemberKind, Detail extends object, Group extends 'Break' | 'Info'>(
+    kind: Kind,
+    {
+        change,
+        ...definition
+    }: Pick<RuleDefinition<Detail & { name: string }, Group>, 'id' | 'group' | 'texts'> & {
+        change: KeptChange<Kind, Detail>;
+    },
+): Rule {
     return rule({
         ...definition,
-        acrossUnits: true,
+        acrossUnits: hasSharedNames(kind),
         changes: (base, head) =>
-            inBoth(base, head, 'route').flatMap((route) => {
-                const detail = change(route.was, route.now);
+            inBoth(base, head, kind).flatMap((member) => {
+                const detail = change(member.was, member.now);
 
-                return detail === null ? [] : [{ ...keptElement(route), ...detail }];
+                return detail === null ? [] : [{ ...keptElement(member), ...detail }];
             }),
     });
 }
@@ -1079,7 +1113,7 @@ function parentOf({ ancestors }: Member<'route'>): string | null {
 }
 
 /** Only a top-level route passes the `routeMiddleware` of a plugin, and a child renders inside its parent. */
-const routeParentChanged = routeRule({
+const routeParentChanged = keptMemberRule('route', {
     id: 'route_parent_changed',
     group: 'Break',
     change: (was, now) => {
@@ -1102,7 +1136,7 @@ const routeParentChanged = routeRule({
               },
 });
 
-const routeParamMissing = routeRule({
+const routeParamMissing = keptMemberRule('route', {
     id: 'route_param_missing',
     group: 'Break',
     change: (was, now) => {
@@ -1122,7 +1156,7 @@ const routeParamMissing = routeRule({
 });
 
 /** A path that lost a parameter is the business of `route_param_missing`. */
-const routePathChanged = routeRule({
+const routePathChanged = keptMemberRule('route', {
     id: 'route_path_changed',
     group: 'Info',
     change: (was, now) =>
@@ -1134,13 +1168,82 @@ const routePathChanged = routeRule({
     }),
 });
 
-const routeComponentChanged = routeRule({
+const routeComponentChanged = keptMemberRule('route', {
     id: 'route_component_changed',
     group: 'Info',
     change: (was, now) =>
         was.component === now.component || was.component === null ? null : { from: was.component, to: now.component },
     texts: ({ name, from, to }) => ({
         explanation: `The route ${name} now renders ${to ?? 'no component'} instead of ${from}, so plugin overrides of ${from} no longer apply to this page.`,
+    }),
+});
+
+/** vue-i18n fills `{count}` and `{n}` of a text with plural forms from the count that `$tc` gets. */
+const COUNT_PLACEHOLDERS = [
+    'count',
+    'n',
+];
+
+/** How a text names the placeholders, and how it refers back to them. */
+function placeholderWords(placeholders: string[]): { list: string; them: string } {
+    const written = placeholders.map((placeholder) => `{${placeholder}}`).join(', ');
+
+    return placeholders.length === 1
+        ? { list: `the placeholder ${written}`, them: 'it' }
+        : { list: `the placeholders ${written}`, them: 'them' };
+}
+
+/** A placeholder of the text at the head that callers have to pass a value for, which they did not before. */
+const snippetParamAdded = keptMemberRule('snippet', {
+    id: 'snippet_param_added',
+    group: 'Break',
+    change: (was, now) => {
+        const known = new Set([...was.placeholders, ...(now.forms > 1 ? COUNT_PLACEHOLDERS : [])]);
+        const added = now.placeholders.filter((placeholder) => !known.has(placeholder));
+
+        return added.length === 0 ? null : { added };
+    },
+    texts: ({ name, added }, { flags }) => {
+        const { list, them } = placeholderWords(added);
+
+        return {
+            headline: `The snippet key ${name} has ${list} now`,
+            explanation: `The English text of ${name} now has ${list}, so plugin code that translates ${name} passes no value for ${them} and shows the text with a gap.`,
+            fix: `pattern "Rename". Keep ${name} as it was, add the new text under a new key, and add ${IN_SNIPPET_FOLDER.marker({ kind: 'snippet', name, rename: '<new key>' }, flags)} to ${MARKER_FILE}.`,
+        };
+    },
+});
+
+/** Callers pass a value that the text ignores, which only matters to plugin texts that override the key. */
+const snippetParamMissing = keptMemberRule('snippet', {
+    id: 'snippet_param_missing',
+    group: 'Info',
+    change: (was, now) => {
+        const lost = was.placeholders.filter((placeholder) => !now.placeholders.includes(placeholder));
+
+        return lost.length === 0 ? null : { lost };
+    },
+    texts: ({ name, lost }) => {
+        const { list, them } = placeholderWords(lost);
+
+        return {
+            explanation: `The English text of ${name} no longer has ${list}, so plugin texts that override ${name} and use ${them} show nothing for ${them}.`,
+        };
+    },
+});
+
+/** `2 plural forms instead of 3`, or `no plural forms instead of 2`. */
+function formsChangeText(from: number, to: number): string {
+    return `${to === 1 ? 'no plural forms' : `${to} plural forms`} instead of ${from === 1 ? 'none' : from}`;
+}
+
+/** vue-i18n picks the form by the count whatever their number is, so callers are not affected. */
+const snippetPluralFormsChanged = keptMemberRule('snippet', {
+    id: 'snippet_plural_forms_changed',
+    group: 'Info',
+    change: (was, now) => (was.forms === now.forms ? null : { from: was.forms, to: now.forms }),
+    texts: ({ name, from, to }) => ({
+        explanation: `The English text of ${name} now has ${formsChangeText(from, to)}, so a count can select another form than before, and plugin texts that override ${name} no longer have the same forms.`,
     }),
 });
 
@@ -1213,6 +1316,9 @@ export const MEMBER_RULES: readonly Rule[] = [
     routeParamMissing,
     routePathChanged,
     routeComponentChanged,
+    snippetParamAdded,
+    snippetParamMissing,
+    snippetPluralFormsChanged,
     markerAdded('deprecation_added', 'deprecated', 'its removal'),
     markerAdded('bc_change_added', 'bc-change', 'this change'),
 ];
