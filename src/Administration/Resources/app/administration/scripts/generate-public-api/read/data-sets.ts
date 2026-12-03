@@ -12,7 +12,7 @@ import type { Member, UnitMembers } from '../model/members';
 import type { Registration } from '../model/model';
 import type { SourceTree } from '../source/source-tree';
 import { Reading } from './member-reading';
-import { collect, lineOf, optionOf, statementOf } from './script-nodes';
+import { collect, lineOf, optionValue, statementOf } from './script-nodes';
 
 const PUBLISH = 'publishData';
 
@@ -77,7 +77,7 @@ function pathText(path: ts.Expression | undefined, reading: Reading): string | n
 function readCall(call: ts.CallExpression, reading: Reading): Member<'dataset'>[] {
     const [argument] = call.arguments;
     const options = argument !== undefined && ts.isObjectLiteralExpression(argument) ? argument : undefined;
-    const id = options && optionOf(options, 'id');
+    const id = options && optionValue(options, 'id');
 
     if (options === undefined || id === undefined) {
         reading.unresolved('data-sets', call);
@@ -96,7 +96,7 @@ function readCall(call: ts.CallExpression, reading: Reading): Member<'dataset'>[
             kind: 'dataset',
             ...reading.common(id.text, statementOf(call)),
             isPrivate: false,
-            path: pathText(optionOf(options, 'path'), reading),
+            path: pathText(optionValue(options, 'path'), reading),
             at: lineOf(call, reading.source),
         },
     ];
