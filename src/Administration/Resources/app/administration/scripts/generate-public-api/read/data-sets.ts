@@ -12,7 +12,7 @@ import type { Member, UnitMembers } from '../model/members';
 import type { Registration } from '../model/model';
 import type { SourceTree } from '../source/source-tree';
 import { Reading } from './member-reading';
-import { collect, lineOf, memberName, statementOf } from './script-nodes';
+import { collect, lineOf, optionOf, statementOf } from './script-nodes';
 
 const PUBLISH = 'publishData';
 
@@ -61,12 +61,6 @@ function isPublishCall(node: ts.Node): node is ts.CallExpression {
     return ts.isIdentifier(name) && name.text === PUBLISH;
 }
 
-function option(options: ts.ObjectLiteralExpression, name: string): ts.Expression | undefined {
-    const property = options.properties.find((candidate) => memberName(candidate) === name);
-
-    return property !== undefined && ts.isPropertyAssignment(property) ? property.initializer : undefined;
-}
-
 /** A plain string as its value, anything else as the source writes it. */
 function pathText(path: ts.Expression | undefined, reading: Reading): string | null {
     if (path === undefined) {
@@ -83,7 +77,7 @@ function pathText(path: ts.Expression | undefined, reading: Reading): string | n
 function readCall(call: ts.CallExpression, reading: Reading): Member<'dataset'>[] {
     const [argument] = call.arguments;
     const options = argument !== undefined && ts.isObjectLiteralExpression(argument) ? argument : undefined;
-    const id = options && option(options, 'id');
+    const id = options && optionOf(options, 'id');
 
     if (options === undefined || id === undefined) {
         reading.unresolved('data-sets', call);
@@ -102,7 +96,7 @@ function readCall(call: ts.CallExpression, reading: Reading): Member<'dataset'>[
             kind: 'dataset',
             ...reading.common(id.text, statementOf(call)),
             isPrivate: false,
-            path: pathText(option(options, 'path'), reading),
+            path: pathText(optionOf(options, 'path'), reading),
             at: lineOf(call, reading.source),
         },
     ];

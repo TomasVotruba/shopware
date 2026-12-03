@@ -7,8 +7,11 @@
  */
 import { FLAG_STATES, perState } from '../model/flag-states';
 import type { FlagState } from '../model/flag-states';
+import { SHARED_NAME_KINDS } from '../model/members';
+import type { Member, SharedNameKind } from '../model/members';
+import type { MarkerSources } from './announcements';
 import { membersOfAllUnits } from './facts/member-facts';
-import type { MembersOfAllUnits } from './facts/member-facts';
+import type { MembersByKind, MembersOfAllUnits } from './facts/member-facts';
 import { factsOf } from './facts/unit-facts';
 import type { ChangedFacts, UnitFacts } from './facts/unit-facts';
 import type { CheckedUnit, Units } from './units';
@@ -20,28 +23,64 @@ import type { CheckedUnit, Units } from './units';
  *
  * - `unit`: the unit at the head commit, or at the base commit when the head has none.
  * - `wasPrivate`: a unit that was private at the base commit never was public API, and a new private one is none.
- * - `states`: the flag states that both commits have the unit in, and those that one of them has it in.
+ * - `states`: the flag states that both commits have the unit in, those that one of them has it in, and those
+ *   that lost it with the change.
+ * - `markers`: the markers of the unit as a whole.
  */
 export interface ComparedUnit extends ChangedFacts {
     unit: CheckedUnit;
     wasPrivate: boolean;
-    states: { both: FlagState[]; either: FlagState[] };
+    states: { both: FlagState[]; either: FlagState[]; gone: FlagState[] };
+    markers: MarkerSources;
 }
 
 const NO_FACTS = factsOf({ members: [], notes: [], sections: {} });
 
 function inAllUnits(units: Units): Record<FlagState, MembersOfAllUnits> {
-    return perState((state) => membersOfAllUnits([...units.values()].map(({ facts }) => facts[state])));
+    return perState((state) =>
+        membersOfAllUnits([...units.values()].map(({ facts, visibility }) => ({ facts: facts[state], visibility }))),
+    );
+}
+
+/** Under a name that all units share, a unit reaches what plugin code finds, and besides that only what it holds itself. */
+function reachableBy(own: MembersByKind, shared: MembersOfAllUnits): MembersByKind {
+    const underSharedName = <Kind extends SharedNameKind>(kind: Kind): ReadonlyMap<string, Member<Kind>[]> =>
+        new Map<string, Member<Kind>[]>([...own[kind], ...shared[kind]]);
+    const underSharedNames = Object.fromEntries(SHARED_NAME_KINDS.map((kind) => [kind, underSharedName(kind)]));
+
+    return { ...own, ...(underSharedNames as MembersOfAllUnits) };
 }
 
 function factsAt(unit: CheckedUnit | undefined, shared: Record<FlagState, MembersOfAllUnits>): Record<FlagState, UnitFacts> {
     const own = unit?.facts ?? NO_FACTS;
 
-    return perState((state) => ({ ...own[state], reachable: { ...own[state].members, ...shared[state] } }));
+    return perState((state) => ({ ...own[state], reachable: reachableBy(own[state].members, shared[state]) }));
+}
+
+/**
+ * @private
+ *
+ * The markers of a unit as a whole, at both commits.
+ */
+export function unitMarkers(base: CheckedUnit | undefined, head: CheckedUnit | undefined): MarkerSources {
+    return { base: () => base?.markers ?? [], head: head?.markers ?? [] };
 }
 
 function existsIn(unit: CheckedUnit | undefined, state: FlagState): boolean {
     return unit?.states[state] === true;
+}
+
+/**
+ * @private
+ *
+ * The flag states that `matches` accepts, by whether the base and the head commit have the unit in the state.
+ */
+export function statesOf(
+    base: CheckedUnit | undefined,
+    head: CheckedUnit | undefined,
+    matches: (atBase: boolean, atHead: boolean) => boolean,
+): FlagState[] {
+    return FLAG_STATES.filter((state) => matches(existsIn(base, state), existsIn(head, state)));
 }
 
 /**
@@ -61,9 +100,11 @@ export function comparedUnits(base: Units, head: Units): ComparedUnit[] {
             unit,
             wasPrivate: (before ?? unit).visibility === 'private',
             states: {
-                both: FLAG_STATES.filter((state) => existsIn(before, state) && existsIn(after, state)),
-                either: FLAG_STATES.filter((state) => existsIn(before, state) || existsIn(after, state)),
+                both: statesOf(before, after, (atBase, atHead) => atBase && atHead),
+                either: statesOf(before, after, (atBase, atHead) => atBase || atHead),
+                gone: statesOf(before, after, (atBase, atHead) => atBase && !atHead),
             },
+            markers: unitMarkers(before, after),
             baseFacts: factsAt(before, sharedAtBase),
             headFacts: factsAt(after, sharedAtHead),
         };

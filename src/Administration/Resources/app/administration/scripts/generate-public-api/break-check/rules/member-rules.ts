@@ -10,9 +10,11 @@ import type { BcChangeKind, Marker } from '../../../../eslint-rules/deprecation-
 import type { FlagContext } from '../../model/flag-states';
 import {
     CALLABLE_KINDS,
+    hasSharedNames,
     isSdkKind,
     isTemplateMember,
     KINDS,
+    lostRouteParameters,
     MEMBER_KINDS,
     memberId,
     namePath,
@@ -22,10 +24,12 @@ import {
 } from '../../model/members';
 import type { CallableKind, DefaultValue, Member, MemberKind, Parameter } from '../../model/members';
 import type { SourceLine } from '../../model/source-line';
+import { announcesRemoval } from '../announcements';
 import { coveringDeprecation } from '../facts/block-facts';
 import type { BlockFacts } from '../facts/block-facts';
 import type { UnitFacts } from '../facts/unit-facts';
 import { sectionLine } from '../facts/member-facts';
+import { sharedNameExample } from '../plugin-use';
 import type { PluginUse } from '../plugin-use';
 import { rule, worded } from './rule';
 import {
@@ -100,7 +104,7 @@ function usageOf<Kind extends MemberKind>(
 ): ElementExample {
     const named = parameters?.map((parameter) => `${parameter.rest ? '...' : ''}${parameterId(parameter)}`) ?? null;
 
-    return (use) => use.memberExample({ member, parameters: named });
+    return (use) => sharedNameExample(member) ?? use.memberExample({ member, parameters: named });
 }
 
 /** The member as the element of a change, or something `below` it such as `/param:item`. */
@@ -197,10 +201,11 @@ const IN_TEMPLATE: RemovalPolicy = {
 };
 
 /**
- * A call inside a method can stay, with a marker in the comment above it. The line of a finding about it is the
- * start of the script, so the finding names the member.
+ * A member of a script that has no option of its own kind around it: a call inside a method, or an entry of a
+ * module manifest. It can stay, with a marker in the comment above it. The line of a finding about it is that of
+ * the whole script or registration, so the finding names the member.
  */
-const IN_CALL: RemovalPolicy = { ...IN_SCRIPT, gone: goneByName };
+const NAMED_IN_SCRIPT: RemovalPolicy = { ...IN_SCRIPT, gone: goneByName };
 
 /**
  * How the break check treats a member that comes or goes, per kind. `effect` is what a plugin notices when the
@@ -276,6 +281,16 @@ const COMING_AND_GOING: Record<
         removal: IN_SCRIPT,
         isAddition: true,
     },
+    route: {
+        effect: (name) => `plugin code that opens ${name}, links to it or names it as a parentPath finds no route`,
+        removal: NAMED_IN_SCRIPT,
+        isAddition: true,
+    },
+    navigation: {
+        effect: (name) => `plugin navigation entries with the parent ${name} lose their place in the main menu`,
+        removal: NAMED_IN_SCRIPT,
+        isAddition: true,
+    },
     position: {
         effect: (name) => `what extensions add at ${name} through the Extension SDK is no longer rendered`,
         removal: IN_TEMPLATE,
@@ -283,7 +298,7 @@ const COMING_AND_GOING: Record<
     },
     dataset: {
         effect: (name) => `extensions that get, subscribe to or update ${name} through the Extension SDK receive no data`,
-        removal: IN_CALL,
+        removal: NAMED_IN_SCRIPT,
         isAddition: true,
     },
     ref: {
@@ -330,7 +345,7 @@ function memberMissing(kind: MemberKind): Rule {
     return rule({
         id: `${kind}_missing`,
         group: 'Break',
-        acrossUnits: isSdkKind(kind),
+        acrossUnits: hasSharedNames(kind),
         changes: (base, head) =>
             onlyIn(base, head, kind).map((removed) => ({
                 ...memberElement(removed),
@@ -355,7 +370,7 @@ function memberMissing(kind: MemberKind): Rule {
             subject: `The ${label(kind)}`,
             // A lambda, so the type of the change is inferred from `changes` alone.
             markers: (change, facts) => removal.markers(change, facts),
-            matches: (_change, marker) => marker.tag === 'deprecated',
+            matches: (_change, marker) => announcesRemoval(marker),
         },
     });
 }
@@ -366,7 +381,7 @@ function memberAdded(kind: MemberKind): Rule {
     return rule({
         id: `${kind}_added`,
         group: 'Addition',
-        acrossUnits: isSdkKind(kind),
+        acrossUnits: hasSharedNames(kind),
         changes: (base, head) => onlyIn(head, base, kind).map((added) => memberElement(added)),
         texts: () => ({
             explanation: additionText(label(kind)),
@@ -1035,6 +1050,100 @@ const positionKindChanged = rule({
     }),
 });
 
+type RouteChange<Detail> = (was: Member<'route'>, now: Member<'route'>) => Detail | null;
+
+/**
+ * A rule about a route that both commits have, in whatever module. `change` reads what the texts need from the
+ * route at both commits, `null` when the rule has nothing to say about it.
+ */
+function routeRule<Detail extends object, Group extends 'Break' | 'Info'>({
+    change,
+    ...definition
+}: Pick<RuleDefinition<Detail & { name: string }, Group>, 'id' | 'group' | 'texts'> & {
+    change: RouteChange<Detail>;
+}): Rule {
+    return rule({
+        ...definition,
+        acrossUnits: true,
+        changes: (base, head) =>
+            inBoth(base, head, 'route').flatMap((route) => {
+                const detail = change(route.was, route.now);
+
+                return detail === null ? [] : [{ ...keptElement(route), ...detail }];
+            }),
+    });
+}
+
+function parentOf({ ancestors }: Member<'route'>): string | null {
+    return ancestors.at(-1) ?? null;
+}
+
+/** Only a top-level route passes the `routeMiddleware` of a plugin, and a child renders inside its parent. */
+const routeParentChanged = routeRule({
+    id: 'route_parent_changed',
+    group: 'Break',
+    change: (was, now) => {
+        const from = parentOf(was);
+        const to = parentOf(now);
+
+        return (from === null) === (to === null) ? null : { from, to };
+    },
+    texts: ({ name, from, to }) =>
+        to === null
+            ? {
+                  headline: `The route ${name} is no longer a child of ${from}`,
+                  explanation: `The route ${name} is now a top-level route and no longer a child of ${from}, so it no longer renders inside the page of ${from}.`,
+                  fix: `keep the route ${name} below ${from}.`,
+              }
+            : {
+                  headline: `The route ${name} is now a child of ${to}`,
+                  explanation: `The route ${name} is now a child of ${to} and no longer a top-level route, so the routeMiddleware of a plugin no longer gets it and cannot add child routes to it.`,
+                  fix: `keep the route ${name} at the top level.`,
+              },
+});
+
+const routeParamsChanged = routeRule({
+    id: 'route_params_changed',
+    group: 'Break',
+    change: (was, now) => {
+        const lost = lostRouteParameters(was.path, now.path);
+
+        return lost.length === 0 ? null : { lost, to: now.path };
+    },
+    texts: ({ name, lost, to }) => {
+        const parameters = `the ${lost.length === 1 ? 'parameter' : 'parameters'} ${lost.join(', ')}`;
+
+        return {
+            headline: `The route ${name} lost ${parameters}`,
+            explanation: `The path of the route ${name} is now ${to} and no longer has ${parameters}, so plugin code that opens the route with it passes a value that the route ignores.`,
+            fix: `keep ${parameters} in the path of the route.`,
+        };
+    },
+});
+
+/** A path that lost a parameter is the business of `route_params_changed`. */
+const routePathChanged = routeRule({
+    id: 'route_path_changed',
+    group: 'Info',
+    change: (was, now) =>
+        was.path === now.path || lostRouteParameters(was.path, now.path).length > 0
+            ? null
+            : { from: was.path, to: now.path },
+    texts: ({ name, from, to }) => ({
+        explanation: `The path of the route ${name} changed from ${from} to ${to}, so links and bookmarks with the old path no longer open it.`,
+    }),
+});
+
+const routeComponentChanged = routeRule({
+    id: 'route_component_changed',
+    group: 'Info',
+    change: (was, now) =>
+        was.component === now.component || was.component === null ? null : { from: was.component, to: now.component },
+    texts: ({ name, from, to }) => ({
+        explanation: `The route ${name} now renders ${to ?? 'no component'} instead of ${from}, so plugin overrides of ${from} no longer apply to this page.`,
+    }),
+});
+
 function markerText(marker: Marker): string {
     return marker.tag === 'deprecated'
         ? `@deprecated tag:${marker.version}`
@@ -1100,6 +1209,10 @@ export const MEMBER_RULES: readonly Rule[] = [
     methodParamRenamed,
     refTargetChanged,
     positionKindChanged,
+    routeParentChanged,
+    routeParamsChanged,
+    routePathChanged,
+    routeComponentChanged,
     markerAdded('deprecation_added', 'deprecated', 'its removal'),
     markerAdded('bc_change_added', 'bc-change', 'this change'),
 ];

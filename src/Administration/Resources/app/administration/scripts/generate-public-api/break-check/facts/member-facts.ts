@@ -4,8 +4,8 @@
  * What the break check compares about the members of a unit in one flag state.
  */
 import type { FlagState } from '../../model/flag-states';
-import { isKind, isTemplateMember, KINDS, memberId, namePath, SDK_KINDS } from '../../model/members';
-import type { UnitMembers, Member, MemberKind, SdkKind } from '../../model/members';
+import { isKind, isPublicApi, isTemplateMember, KINDS, memberId, namePath, SHARED_NAME_KINDS } from '../../model/members';
+import type { UnitMembers, Member, MemberKind, SharedNameKind } from '../../model/members';
 import type { ComponentUnit } from '../../model/model';
 import type { SourceLine } from '../../model/source-line';
 
@@ -22,7 +22,7 @@ export type MembersByKind = { [Kind in MemberKind]: ReadonlyMap<string, Member<K
  *
  * The members of the kinds whose names all units of a commit share, with the places of a name in every unit.
  */
-export type MembersOfAllUnits = Pick<MembersByKind, SdkKind>;
+export type MembersOfAllUnits = Pick<MembersByKind, SharedNameKind>;
 
 /**
  * @private
@@ -71,12 +71,22 @@ export function memberFactsOf(unit: UnitMembers, state: FlagState): MemberFacts 
     };
 }
 
-/** @private */
-export function membersOfAllUnits(units: MemberFacts[]): MembersOfAllUnits {
-    const kinds = Object.keys(SDK_KINDS) as SdkKind[];
-    const members = units.flatMap((unit) => kinds.flatMap((kind): Member[] => [...unit.members[kind].values()].flat()));
+/**
+ * @private
+ *
+ * What plugin code finds under a name that all units share. A private member is none of it, so a name that moves
+ * into a private unit is gone for plugins.
+ */
+export function membersOfAllUnits(
+    units: { facts: MemberFacts; visibility: ComponentUnit['visibility'] }[],
+): MembersOfAllUnits {
+    const members = units.flatMap(({ facts, visibility }) =>
+        SHARED_NAME_KINDS.flatMap((kind): Member[] =>
+            [...facts.members[kind].values()].flat().filter((member) => isPublicApi(member, visibility)),
+        ),
+    );
 
-    return Object.fromEntries(kinds.map((kind) => [kind, placesOf(members, kind)])) as MembersOfAllUnits;
+    return Object.fromEntries(SHARED_NAME_KINDS.map((kind) => [kind, placesOf(members, kind)])) as MembersOfAllUnits;
 }
 
 /** A data key is overridden as a whole: a child that declares `pagination` drops every `pagination.*` it inherits. */
